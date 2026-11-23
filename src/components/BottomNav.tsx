@@ -8,7 +8,7 @@ import { getWhatsAppUrl } from "@/lib/whatsapp";
 
 type NavItem =
   | { icon: typeof Home; label: string; to: string }
-  | { icon: null; label: "WhatsApp"; to?: never };
+  | { icon: null; label: "Offline"; to?: never };
 
 function navActive(pathname: string, itemTo: string): boolean {
   if (itemTo === "/") return pathname === "/";
@@ -26,7 +26,7 @@ const BottomNav = () => {
   const navItems: NavItem[] = [
     { icon: Home, label: "Home", to: homeTo },
     { icon: Package, label: "Packages", to: packagesTo },
-    { icon: null, label: "WhatsApp" },
+    { icon: null, label: "Offline" },
     { icon: FolderKanban, label: "Journeys", to: projectsTo },
     { icon: Send, label: "Contact", to: "/contact" },
   ];
@@ -47,7 +47,7 @@ const BottomNav = () => {
                 <div className="w-14 h-14 rounded-full bg-[#1f7a5a] flex items-center justify-center shadow-xl transition-colors duration-300 hover:bg-[#176448]">
                   <img
                     src={whatsappIcon.src}
-                    alt="Chat on WhatsApp with Zikhra travel planners"
+                    alt="Currently offline"
                     className="w-7 h-7 brightness-0 invert"
                   />
                 </div>

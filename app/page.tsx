@@ -19,7 +19,7 @@ export const revalidate = 86400;
 
 const homeTitle = "Umrah & Hajj Packages | Zikhra Tours & Travels";
 const homeDescription =
-  "Explore Umrah packages, Hajj guidance and family travel with Zikhra Tours and Travels in RT Nagar, Bangalore. Compare flights, prices and departure batches.";
+  "Explore Umrah packages, Hajj guidance and family travel with Zikhra Tours and Travels in Bangalore. Compare flights, prices and departure batches.";
 
 
 

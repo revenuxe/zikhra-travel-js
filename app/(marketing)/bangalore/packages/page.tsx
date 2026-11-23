@@ -6,7 +6,7 @@ import { absoluteUrl, breadcrumbSchema, pageOpenGraph, seoTitle, toJsonLd, twitt
 
 export const revalidate = 60;
 const title = "Umrah & Hajj Packages from Bangalore";
-const description = "Compare published Umrah packages, airline options, prices, room sharing, and departure batches. Request a personalised quote from Zikhra in RT Nagar, Bangalore.";
+const description = "Compare published Umrah packages, airline options, prices, room sharing, and departure batches. Request a personalised quote from Zikhra in Bangalore.";
 export const metadata: Metadata = {
   title: seoTitle(title), description, alternates: { canonical: "/bangalore/packages" },
   openGraph: pageOpenGraph({ title, description, path: "/bangalore/packages" }),

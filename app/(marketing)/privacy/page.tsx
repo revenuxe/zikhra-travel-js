@@ -8,7 +8,7 @@ export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: seoTitle("Privacy Policy"),
-  description: "How Zikhra handles package enquiries, traveller details, browser storage, and privacy requests. Contact our RT Nagar, Bangalore office.",
+  description: "How Zikhra handles package enquiries, traveller details, browser storage, and privacy requests. We are currently offline.",
   alternates: { canonical: "/privacy" },
   openGraph: pageOpenGraph({
     title: "Privacy Policy | Zikhra",

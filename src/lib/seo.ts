@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { COMPANY, OFFICE_MAP_URL } from "@/lib/company";
 
 /**
  * Must match the final URL after hosting redirects. Apex zikhra.com 301s to www on Vercel — canonicals must use www
@@ -95,10 +94,7 @@ export function organizationSchema() {
     "@id": absoluteUrl("/#organization"),
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),
-    email: COMPANY.email,
-    telephone: COMPANY.phone,
-  };
+    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),  };
 }
 
 export function localBusinessSchema() {
@@ -107,20 +103,7 @@ export function localBusinessSchema() {
     "@type": "TravelAgency",
     "@id": absoluteUrl("/#travel-agency"),
     name: SITE_NAME,
-    url: SITE_URL,
-    email: COMPANY.email,
-    telephone: COMPANY.phone,
-    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),
-    hasMap: OFFICE_MAP_URL,
-    image: DEFAULT_OG_IMAGE,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: COMPANY.streetAddress,
-      addressLocality: COMPANY.city,
-      addressRegion: COMPANY.region,
-      postalCode: COMPANY.postalCode,
-      addressCountry: "IN",
-    },
+    url: SITE_URL,    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),    image: DEFAULT_OG_IMAGE,
     areaServed: [
       "Bangalore",
       "RT Nagar",
@@ -175,10 +158,7 @@ export function localServiceSchema(input: {
       "@type": "TravelAgency",
       "@id": absoluteUrl("/#travel-agency"),
       name: SITE_NAME,
-      url: SITE_URL,
-      telephone: COMPANY.phone,
-      email: COMPANY.email,
-    },
+      url: SITE_URL,    },
   };
 }
 

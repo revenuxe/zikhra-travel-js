@@ -25,7 +25,7 @@ export const metadata: Metadata = {
       "Explore thoughtful pilgrimage and family travel planning from Bangalore.",
     path: "/about",
     imageUrl: DEFAULT_OG_IMAGE_PATH,
-    imageAlt: "Zikhra Tours & Travels in RT Nagar, Bangalore",
+    imageAlt: "Zikhra Tours & Travels in Bangalore",
   }),
   twitter: twitterSummaryLarge(
     "About Zikhra Tours & Travels",

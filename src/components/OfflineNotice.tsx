@@ -1,0 +1,2 @@
+import { OFFLINE_MESSAGE } from "@/lib/availability";
+export default function OfflineNotice() { return <section id="offline" role="status" className="mx-auto max-w-2xl rounded-2xl border border-black/10 bg-white p-6 text-center sm:p-8"><h2 className="text-2xl font-medium">We are currently offline</h2><p className="mt-3 text-base leading-relaxed text-muted-foreground">{OFFLINE_MESSAGE}</p></section>; }

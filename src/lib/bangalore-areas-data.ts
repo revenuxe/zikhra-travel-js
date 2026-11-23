@@ -3,10 +3,10 @@
 export const bangaloreAreas: AreaItem[] = [
   {
     name: "RT Nagar", slug: "rt-nagar", city: "Bangalore", basePath: "/bangalore",
-    tagline: "Umrah packages from our RT Nagar office",
-    description: "Visit Zikhra Tours & Travels in RT Nagar to discuss your Umrah journey to Makkah and Madinah. Our office is at Shop No 1, 1st Floor, 10/1, 10th Cross, LR Bande C L Ramaiah Layout, RT Nagar, Post, Bengaluru, Karnataka 560032. You can also request a quotation online or contact the team before your visit.\n\nCompare published packages, airline options, batch departures, and 4/5 Sharing arrangements. Tell us your traveller count and any child, senior, or accessibility needs so the written quotation can reflect your group.\n\nHajj planning is subject to current official eligibility and authorised arrangements. Confirm all inclusions, exclusions, hotel details, and booking terms before paying.",
+    tagline: "Travel information for RT Nagar",
+    description: "Read about Umrah journeys to Makkah and Madinah. We are currently offline and not accepting orders or enquiries. We will be back soon.  Enquiries and bookings are paused.\n\nCompare published packages, airline options, batch departures, and 4/5 Sharing arrangements. Tell us your traveller count and any child, senior, or accessibility needs so the written quotation can reflect your group.\n\nHajj planning is subject to current official eligibility and authorised arrangements. Confirm all inclusions, exclusions, hotel details, and booking terms before paying.",
     faqs: [
-      { q: "Where is Zikhra's office in RT Nagar?", a: "Shop No 1, 1st Floor, 10/1, 10th Cross, LR Bande C L Ramaiah Layout, RT Nagar, Post, Bengaluru, Karnataka 560032. Contact the team before your visit." },
+      { q: "Is Zikhra currently accepting enquiries?", a: "We are currently offline and not accepting orders or enquiries. We will be back soon." },
       { q: "Can I choose an Umrah departure batch?", a: "Yes. Select a published Umrah package and compare its available airline and batch options. You can also request your own preferred date; availability is confirmed by the travel team." },
       { q: "What should I share for a quotation?", a: "Share your departure city, dates, number of travellers, preferred package, and any room-sharing or accessibility needs. The final price and inclusions are confirmed in writing." },
     ],

@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = catalogue?.packages.find(pkg => pkg.slug === slug);
   if (!item && !pkg && catalogue) return { title: "Package not found", robots: { index: false } };
   const title = pkg ? `${pkg.name} from ${pkg.departure_city}` : item?.metaTitle || "Travel Packages from Bangalore";
-  const description = pkg ? `${pkg.description}. ${pkg.destinations}. ${pkg.sharing}. Compare airline prices and departure batches; final availability confirmed by Zikhra.`.slice(0, 160) : item?.metaDesc || "Compare Zikhra travel packages, flights and departure batches. Contact our RT Nagar team for availability.";
+  const description = pkg ? `${pkg.description}. ${pkg.destinations}. ${pkg.sharing}. Compare airline prices and departure batches; final availability confirmed by Zikhra.`.slice(0, 160) : item?.metaDesc || "Compare Zikhra travel packages, flights and departure batches. We are currently offline and not accepting orders.";
   const path = `/bangalore/packages/${slug === "group-umrah" ? "family-umrah" : slug}`;
   return { title: seoTitle(title), description, alternates: { canonical: path }, openGraph: pageOpenGraph({ title, description, path, imageUrl: pkg?.image_url || item?.heroImage, imageAlt: pkg?.image_alt || item?.title }), twitter: twitterSummaryLarge(title, description, pkg?.image_url || item?.heroImage) };
 }

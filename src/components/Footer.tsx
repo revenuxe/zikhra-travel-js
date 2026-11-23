@@ -1,6 +1,5 @@
 ﻿import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Mail, Phone } from "lucide-react";
-import { COMPANY, OFFICE_MAP_URL } from "@/lib/company";
+import { OFFLINE_MESSAGE } from "@/lib/availability";
 const logo = { src: "/travel/zikhra-travel-logo.svg" };
 
 const studioLinks = [{ label: "About Us", to: "/about" }, { label: "Packages", to: "/bangalore/packages" }, { label: "Destinations", to: "/bangalore/destinations/makkah" }, { label: "Contact", to: "/contact" }];
@@ -15,15 +14,8 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.65fr_0.75fr_0.9fr_0.9fr] lg:gap-10">
           <div className="max-w-sm">
             <Link href="/" className="inline-block"><img src={logo.src} alt="Zikhra Tours & Travels Bangalore" className="h-14 w-auto" /></Link>
-            <p className="mt-6 font-sans text-sm leading-7 text-[#5e5e5e]">Thoughtful Umrah, Hajj enquiries, and Muslim-friendly travel from Bangalore.</p>
-            <address className="mt-3 font-sans text-xs not-italic leading-relaxed text-[#666]">{COMPANY.address}</address>
-            <a href={OFFICE_MAP_URL} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex text-xs font-medium underline underline-offset-4">Visit our RT Nagar office</a>
-            <div className="mt-6 flex items-center gap-3">
-              <a href="/contact" target="_blank" rel="noopener noreferrer" aria-label="Contact the travel team" className="text-[#222] transition-transform hover:-translate-y-0.5"><Instagram className="h-5 w-5" strokeWidth={1.75} /></a>
-              <a href="/contact" target="_blank" rel="noopener noreferrer" aria-label="Enquire about group travel" className="text-[#222] transition-transform hover:-translate-y-0.5"><Facebook className="h-5 w-5" strokeWidth={1.75} /></a>
-              <a href="/contact" target="_blank" rel="noopener noreferrer" aria-label="Enquire about private travel" className="text-[#222] transition-transform hover:-translate-y-0.5"><Linkedin className="h-5 w-5" strokeWidth={1.75} /></a>
-              <a href="mailto:zikhraofficial@gmail.com" aria-label="Email Zikhra" className="text-[#222] transition-transform hover:-translate-y-0.5"><Mail className="h-5 w-5" strokeWidth={1.75} /></a>
-            </div>
+            <p className="mt-6 font-sans text-sm leading-7 text-[#5e5e5e]">{OFFLINE_MESSAGE}</p>
+
           </div>
           <FooterColumn title="Travel" links={studioLinks} />
           <div>
@@ -33,7 +25,6 @@ export default function Footer() {
           <div>
             <h4 className="mb-5 font-sans text-sm font-medium text-[#171717]">Resources</h4>
             <ul className="space-y-3">{resourceLinks.map((link) => <li key={link.label}><Link href={link.to} className={linkClass}>{link.label}</Link></li>)}</ul>
-            <a href="tel:9886579923" className="mt-6 inline-flex items-center gap-2 font-sans text-sm font-medium text-[#171717] transition-colors hover:text-[#1f7a5a]"><Phone className="h-4 w-4" /> 9886579923</a>
           </div>
         </div>
         <div className="my-10 h-px bg-black/10" />

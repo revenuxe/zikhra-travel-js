@@ -1,9 +1,10 @@
+import { OFFLINE_MESSAGE } from "@/lib/availability";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
 import EditorialPageHero from "@/components/EditorialPageHero";
-import { COMPANY, OFFICE_MAP_URL } from "@/lib/company";
+import { COMPANY } from "@/lib/company";
 
 export type LegalSection = { id: string; title: string; content: ReactNode };
 
@@ -12,7 +13,7 @@ export default function LegalDocument({ title, description, sections }: { title:
     <Header />
     <EditorialPageHero title={title} description={description} showCta={false} />
     <main className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
-      <p className="mb-6 text-xs text-muted-foreground">Last updated: 8 October 2026</p>
+      <p className="mb-6 text-xs text-muted-foreground">Last updated: 23 November 2026</p>
       <div className="grid items-start gap-8 lg:grid-cols-[220px_1fr]">
         <nav aria-label={`${title} contents`} className="rounded-2xl border border-black/10 bg-white p-4 lg:sticky lg:top-28">
           <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">On this page</p>
@@ -24,9 +25,7 @@ export default function LegalDocument({ title, description, sections }: { title:
         </section>)}
           <section id="legal-contact" className="scroll-mt-28 rounded-2xl border border-black/10 bg-white p-5">
             <h2 className="text-base font-medium">Questions or requests?</h2>
-            <p className="mt-2 text-sm">{COMPANY.name}</p>
-            <address className="mt-2 text-xs not-italic leading-relaxed text-muted-foreground">{COMPANY.address}</address>
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm"><a href={`mailto:${COMPANY.email}`} className="break-all underline">{COMPANY.email}</a><a href={`tel:${COMPANY.phone}`} className="underline">{COMPANY.phoneLabel}</a><a href={OFFICE_MAP_URL} target="_blank" rel="noopener noreferrer" className="underline">Get directions</a></div>
+            <p className="mt-2 text-sm">{COMPANY.name}</p><p className="mt-3 text-sm">{OFFLINE_MESSAGE}</p>
           </section>
         </div>
       </div>
