@@ -52,12 +52,12 @@ export default function TravelLeadFields({ value, onChange, compact = false }: {
   const menu = "z-[100] max-h-[min(360px,var(--radix-select-content-available-height))] rounded-2xl border-black/10 bg-white p-1.5 font-sans text-[#171717] shadow-[0_12px_40px_rgba(0,0,0,0.14)]";
   const item = "min-h-11 cursor-pointer rounded-lg py-3 pr-4 text-sm focus:bg-[#f3efe6] focus:text-[#171717] data-[state=checked]:bg-[#f3efe6]";
   const journeyOptions = value.projectType && !journeys.includes(value.projectType) ? [value.projectType, ...journeys] : journeys;
-  const field = `w-full rounded-lg border border-black/12 bg-[#fafafa] px-4 ${compact ? "py-2.5 text-xs" : "py-3 text-sm"} font-sans text-foreground placeholder:text-muted-foreground/70 focus:border-black/45 focus:outline-none transition-colors`;
+  const field = `w-full min-w-0 min-h-12 rounded-xl border border-black/15 bg-[#fafafa] px-4 ${compact ? "py-2.5 text-sm" : "py-3 text-base sm:text-sm"} font-sans text-foreground placeholder:text-muted-foreground/70 focus:border-[#b89b60] focus:outline-none focus:ring-2 focus:ring-[#b89b60]/20 focus:ring-offset-0 transition-colors`;
   const set = (key: keyof TravelLeadFormData, next: string) => onChange({ ...value, [key]: next });
   return <>
-    <input aria-label="Your name" autoComplete="name" placeholder="Your Name" required maxLength={120} value={value.name} onChange={e => set("name", e.target.value)} className={field} />
-    <input aria-label="Phone number" type="tel" autoComplete="tel" placeholder="Phone Number" required maxLength={30} value={value.phone} onChange={e => set("phone", e.target.value)} className={field} />
-    <input aria-label="Departure city" autoComplete="address-level2" placeholder="Departure city (e.g. Bangalore)" required maxLength={120} value={value.area} onChange={e => set("area", e.target.value)} className={field} />
+    <label className="block space-y-2"><span className="text-sm font-medium text-[#444]">Full name</span><input aria-label="Your name" autoComplete="name" placeholder="Your Name" required maxLength={120} value={value.name} onChange={e => set("name", e.target.value)} className={field} /></label>
+    <label className="block space-y-2"><span className="text-sm font-medium text-[#444]">Phone number</span><input aria-label="Phone number" type="tel" autoComplete="tel" placeholder="Phone Number" required maxLength={30} value={value.phone} onChange={e => set("phone", e.target.value)} className={field} /></label>
+    <label className="block space-y-2"><span className="text-sm font-medium text-[#444]">Departure city</span><input aria-label="Departure city" autoComplete="address-level2" placeholder="Departure city (e.g. Bangalore)" required maxLength={120} value={value.area} onChange={e => set("area", e.target.value)} className={field} /></label>
     <Select value={value.projectType} onValueChange={next => { if (!next || next === value.projectType) return; setCustomDate(false); onChange({ ...value, projectType: next, packageId: undefined, packageName: undefined, flightId: undefined, airline: undefined, sharing: undefined, pricePerAdult: undefined, travelDate: value.packageId ? "" : value.travelDate }); }} required name="journey">
       <SelectTrigger aria-label="Journey or package" className={field + " h-auto min-h-11 rounded-xl text-left focus:ring-2 focus:ring-[#b89b60]/20 focus:ring-offset-0 data-[placeholder]:text-muted-foreground/70"}>
         <SelectValue placeholder="Choose a journey or package">{value.projectType || undefined}</SelectValue>
@@ -89,16 +89,28 @@ export default function TravelLeadFields({ value, onChange, compact = false }: {
       setCustomDate(!nextDate);
       onChange({ ...value, flightId: id, airline: flight.airline, pricePerAdult: flight.rate, travelDate: nextDate });
     }}><SelectTrigger aria-label="Preferred airline" className={field + " h-auto min-h-11 rounded-xl"}><SelectValue placeholder="Choose your airline" /></SelectTrigger><SelectContent sideOffset={6} collisionPadding={12} className={menu}>{flights.map(flight => <SelectItem key={flight.id} value={flight.id} className={item}>{flight.airline} · ₹{flight.rate.toLocaleString("en-IN")}</SelectItem>)}</SelectContent></Select>}
-    <div className="grid grid-cols-2 gap-3">
-      <div className="min-w-0 text-xs text-muted-foreground">Preferred departure
-        {selectedPackage && dates.length === 0 && <DepartureDatesNotice packageName={selectedPackage.name} airline={selectedFlight?.airline} />}
-        {selectedPackage && dates.length > 0 && <Select value={customDate || !dates.includes(value.travelDate) ? "custom" : value.travelDate} onValueChange={date => { if (!date) return; setCustomDate(date === "custom"); set("travelDate", date === "custom" ? "" : date); }}>
-          <SelectTrigger aria-label="Departure batch" className={field + " mt-1 h-auto min-h-11"}><SelectValue /></SelectTrigger>
-          <SelectContent sideOffset={6} collisionPadding={12} className={menu}>{dates.map(date => <SelectItem key={date} value={date} className={item}>{new Date(date + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</SelectItem>)}<SelectItem value="custom" className={item}>Choose my own date</SelectItem></SelectContent>
-        </Select>}
-        {(!selectedPackage || (dates.length > 0 && (customDate || !dates.includes(value.travelDate)))) && <input aria-label="Preferred departure" type="date" value={value.travelDate} onChange={e => set("travelDate", e.target.value)} className={`${field} mt-1 min-w-0`} />}
+    <div className="rounded-2xl border border-black/8 bg-[#f7f6f2] p-4 sm:p-5">
+      <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.16em] text-[#8b713e]">Your travel plans</p>
+      <div className="grid items-start gap-4 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-2">
+          <p id="departure-label" className="text-sm font-medium text-[#444]">Preferred departure</p>
+          {selectedPackage && dates.length === 0 && <DepartureDatesNotice packageName={selectedPackage.name} airline={selectedFlight?.airline} />}
+          {selectedPackage && dates.length > 0 && <Select value={customDate || !dates.includes(value.travelDate) ? "custom" : value.travelDate} onValueChange={date => { if (!date) return; setCustomDate(date === "custom"); set("travelDate", date === "custom" ? "" : date); }}>
+            <SelectTrigger aria-label="Departure batch" className={field + " h-auto gap-2 bg-white text-left [&>span]:min-w-0 [&>svg]:shrink-0"}><SelectValue /></SelectTrigger>
+            <SelectContent sideOffset={6} collisionPadding={12} className={menu}>{dates.map(date => <SelectItem key={date} value={date} className={item}>{new Date(date + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</SelectItem>)}<SelectItem value="custom" className={item}>Choose another date</SelectItem></SelectContent>
+          </Select>}
+          {(!selectedPackage || (dates.length > 0 && (customDate || !dates.includes(value.travelDate)))) && <div className="space-y-2">
+            {selectedPackage && <label htmlFor="preferred-travel-date" className="block pt-1 text-xs text-[#666]">Choose your preferred date</label>}
+            <input id="preferred-travel-date" aria-label="Preferred departure" type="date" min={today} value={value.travelDate} onChange={e => set("travelDate", e.target.value)} className={field + " block max-w-full bg-white [color-scheme:light]"} />
+          </div>}
+          <p className="text-[11px] leading-5 text-[#777]">{selectedPackage ? "Dates are subject to availability." : "Not decided yet? You can leave this blank."}</p>
+        </div>
+        <div className="min-w-0 space-y-2">
+          <label htmlFor="travel-party-size" className="block text-sm font-medium text-[#444]">Travellers</label>
+          <input id="travel-party-size" aria-label="Number of travellers" type="number" inputMode="numeric" min={1} max={200} step={1} placeholder="e.g. 2" value={value.travellers} onChange={e => set("travellers", e.target.value)} className={field + " bg-white"} />
+          <p className="text-[11px] leading-5 text-[#777]">Include adults, children and infants.</p>
+        </div>
       </div>
-      <label className="min-w-0 text-xs text-muted-foreground">Travellers<input aria-label="Number of travellers" type="number" min={1} max={200} step={1} placeholder="e.g. 2" value={value.travellers} onChange={e => set("travellers", e.target.value)} className={`${field} mt-1`} /></label>
     </div>
     <textarea aria-label="Travel requirements" placeholder="Tell us about your destination, children or seniors, and any travel requirements" rows={compact ? 2 : 3} maxLength={4000} value={value.message} onChange={e => set("message", e.target.value)} className={`${field} resize-none`} />
     <p className="text-[11px] leading-relaxed text-muted-foreground">By submitting, you ask Zikhra to contact you about this enquiry. Read our <Link href="/privacy" className="underline underline-offset-2">Privacy Policy</Link> and <Link href="/terms" className="underline underline-offset-2">booking terms</Link>. An enquiry does not confirm a booking.</p>

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import TravelLeadFields, { emptyTravelLead, type TravelLeadFormData } from "@/components/TravelLeadFields";
 import { getSupabaseClient } from "@/integrations/supabase/client";
@@ -7,12 +7,23 @@ import { insertLead } from "@/lib/lead-insert";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { COMPANY } from "@/lib/company";
 export default function ContactForm() {
+ const sectionRef = useRef<HTMLElement>(null);
  const [value, setValue] = useState<TravelLeadFormData>(emptyTravelLead);
  const [pending, setPending] = useState(false); const [error, setError] = useState(""); const router = useRouter();
  useEffect(() => { const q = new URLSearchParams(window.location.search);
  setValue(v => ({ ...v, projectType: q.get("journey") || q.get("package") || "", packageId: q.get("packageId") || undefined, packageName: q.get("packageName") || undefined, flightId: q.get("flightId") || undefined, airline: q.get("airline") || undefined, sharing: q.get("sharing") || undefined, travelDate: q.get("departure") || "", travellers: q.get("travellers") || "", area: q.get("city") || "", message: q.get("message") || "" })); }, []);
- return <section id="enquiry" className="mx-auto max-w-2xl rounded-2xl border border-black/10 bg-white p-5 sm:p-8">
- <h2 className="mb-3 text-2xl">Request a travel quotation</h2><p className="mb-6 text-sm text-muted-foreground">Tell us your plans. Our Bengaluru team will help you confirm availability and booking details.</p>
+ useEffect(() => {
+   const q = new URLSearchParams(window.location.search);
+   if (window.location.hash !== "#enquiry" && !q.has("package") && !q.has("packageId")) return;
+   const frame = requestAnimationFrame(() => {
+     const firstField = sectionRef.current?.querySelector<HTMLInputElement>('input[autocomplete="name"]');
+     firstField?.focus({ preventScroll: true });
+     sectionRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+   });
+   return () => cancelAnimationFrame(frame);
+ }, []);
+ return <section ref={sectionRef} id="enquiry" className="mx-auto w-full max-w-2xl scroll-mt-28 rounded-3xl border border-black/10 bg-white p-5 shadow-[0_12px_40px_rgba(0,0,0,0.03)] sm:p-8">
+ <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8b713e]">Your journey starts here</p><h2 className="mb-2 font-display text-3xl">Request a travel quotation</h2><p className="mb-6 text-sm leading-6 text-muted-foreground">Share a few details. We will help you with dates, availability and a personalised quote.</p>
  <form className="space-y-4" onSubmit={async e => { e.preventDefault(); if (pending) return; setError("");
  if (!value.name.trim() || !value.area.trim() || !value.projectType || !/^\+?[\d\s()-]{7,30}$/.test(value.phone.trim())) { setError("Please enter your name, valid phone number, departure city and journey."); return; }
  setPending(true); try { const client = getSupabaseClient(); if (!client) throw new Error("Unavailable");
