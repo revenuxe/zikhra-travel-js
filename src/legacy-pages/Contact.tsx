@@ -1,4 +1,5 @@
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone } from "lucide-react";
+import whatsappIcon from "@/assets/whatsapp.svg";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
@@ -23,7 +24,7 @@ export default function Contact() {
               <p className="text-sm font-medium">Call our team</p><p className="mt-1 text-xs text-[#666]">{COMPANY.phone}</p>
             </a>
             <a href={getWhatsAppUrl()} target="_blank" rel="noopener noreferrer" className="rounded-2xl bg-[#1f7a5a] p-4 text-white transition-colors hover:bg-[#176448] sm:p-5">
-              <div className="mb-5 flex items-center justify-between"><MessageCircle size={21} /><ArrowUpRight size={16} /></div>
+              <div className="mb-5 flex items-center justify-between"><img src={whatsappIcon.src} alt="" aria-hidden="true" width={24} height={24} className="h-6 w-6 shrink-0 brightness-0 invert" /><ArrowUpRight size={16} /></div>
               <p className="text-sm font-medium">WhatsApp us</p><p className="mt-1 text-xs text-white/80">Discuss your travel plans</p>
             </a>
           </div>
