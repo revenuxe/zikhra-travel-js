@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { Facebook, Instagram } from "lucide-react";
 import { COMPANY, MAPS_URL } from "@/lib/company";
 const logo = { src: "/travel/zikhra-travel-logo.svg" };
 
@@ -16,6 +17,14 @@ export default function Footer() {
             <Link href="/" className="inline-block"><img src={logo.src} alt="Zikhra Tours & Travels Bangalore" className="h-14 w-auto" /></Link>
             <p className="mt-6 font-sans text-sm leading-7 text-[#5e5e5e]"><><a href={`tel:${COMPANY.telephone}`} className="underline">{COMPANY.phone}</a><br /><a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{COMPANY.address}</a></></p>
 
+            <nav aria-label="Follow Zikhra on social media" className="mt-5 flex items-center gap-3">
+              <a href="https://www.instagram.com/zikhratours/" target="_blank" rel="noopener noreferrer" aria-label="Zikhra on Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#5e5e5e] transition-colors hover:border-[#b89b60] hover:bg-[#f7f4ed] hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b89b60] focus-visible:ring-offset-2">
+                <Instagram size={20} aria-hidden="true" />
+              </a>
+              <a href="https://www.facebook.com/people/Zikhra/61597409756853/" target="_blank" rel="noopener noreferrer" aria-label="Zikhra on Facebook" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#5e5e5e] transition-colors hover:border-[#b89b60] hover:bg-[#f7f4ed] hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b89b60] focus-visible:ring-offset-2">
+                <Facebook size={20} aria-hidden="true" />
+              </a>
+            </nav>
           </div>
           <FooterColumn title="Travel" links={studioLinks} />
           <div>
