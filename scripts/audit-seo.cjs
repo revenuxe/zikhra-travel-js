@@ -53,6 +53,9 @@ for (const url of urls) {
   if (redirectTarget(pathname)) errors.push(pathname + ": sitemap URL redirects.");
   if (doc.querySelector('link[rel="canonical"]')?.href !== url) errors.push(pathname + ": canonical differs from sitemap URL.");
   if (/noindex/i.test(doc.querySelector('meta[name="robots"]')?.content || "")) errors.push(pathname + ": canonical sitemap page is noindex.");
+  if (/currently offline|not accepting (?:orders|bookings|enquiries)/i.test(doc.body.textContent)) errors.push(pathname + ": stale offline notice.");
+  if (!doc.querySelector('a[href="tel:+919886285028"]')) errors.push(pathname + ": missing business call link.");
+  if (!doc.body.textContent.includes("575, 8th Main Rd")) errors.push(pathname + ": missing business address.");
   const title = doc.querySelector("title")?.textContent || "";
   if (!title || (title.match(/Zikhra/gi) || []).length !== 1) errors.push(pathname + ": missing/duplicated title brand.");
   const description = doc.querySelector('meta[name="description"]')?.content;

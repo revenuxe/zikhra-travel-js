@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const catalogue = await getPublicTravelCatalogue();
-  const contentUpdated = new Date("2026-10-08T00:00:00Z");
+  const contentUpdated = new Date("2026-12-07T00:00:00Z");
   return [
     ...staticRoutes.map((route) => ({
       url: absoluteUrl(route || "/"),

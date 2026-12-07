@@ -1,4 +1,4 @@
-import { OFFLINE_MESSAGE } from "@/lib/availability";
+const contactDescription = "Contact Zikhra Tours & Travels in HBR Layout, Nagavara, Bengaluru. Call +91 9886285028 for Umrah packages, Hajj enquiries and travel quotations.";
 import { seoTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import Contact from "@/legacy-pages/Contact";
@@ -11,18 +11,18 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: seoTitle("Contact Zikhra Tours & Travels"),
   description:
-    OFFLINE_MESSAGE,
+    contactDescription,
   alternates: { canonical: "/contact" },
   openGraph: pageOpenGraph({
     title: "Contact Zikhra Tours & Travels",
-    description: OFFLINE_MESSAGE,
+    description: contactDescription,
     path: "/contact",
     imageUrl: DEFAULT_OG_IMAGE_PATH,
     imageAlt: "Zikhra Tours & Travels, Bangalore",
   }),
   twitter: twitterSummaryLarge(
     "Contact Zikhra Tours & Travels",
-    OFFLINE_MESSAGE,
+    contactDescription,
     DEFAULT_OG_IMAGE_PATH,
   ),
 };

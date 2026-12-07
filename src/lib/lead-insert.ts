@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import type { TravelLeadFormData } from "@/components/TravelLeadFields";
-import { OFFLINE_MESSAGE } from "@/lib/availability";
+import { travelLeadMessage } from "@/components/TravelLeadFields";
 
 export type LeadFormInput = {
   name: string;
@@ -14,4 +14,8 @@ export type LeadFormInput = {
   travel?: TravelLeadFormData;
 };
 
-export async function insertLead(_client: SupabaseClient<Database>, _input: LeadFormInput) { return { error: { message: OFFLINE_MESSAGE } }; }
+export async function insertLead(client: SupabaseClient<Database>, input: LeadFormInput) {
+ const t = input.travel;
+ return client.from("leads").insert({ name: input.name.trim(), phone: input.phone.trim(), area: input.area.trim(), project_type: input.projectType || null, source: input.source,
+ message: t ? travelLeadMessage(t) : input.message || null, package_id: t?.packageId || null, package_name: t?.packageName || null, flight_option_id: t?.flightId || null, airline: t?.airline || null, sharing: t?.sharing || null, preferred_departure: t?.travelDate || null, travellers: t?.travellers ? Number(t.travellers) : null, price_per_adult: t?.pricePerAdult ?? null });
+}

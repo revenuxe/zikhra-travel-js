@@ -1,4 +1,4 @@
-import { OFFLINE_MESSAGE } from "@/lib/availability";
+import { MAPS_URL } from "@/lib/company";
 import type { ReactNode } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -13,7 +13,7 @@ export default function LegalDocument({ title, description, sections }: { title:
     <Header />
     <EditorialPageHero title={title} description={description} showCta={false} />
     <main className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
-      <p className="mb-6 text-xs text-muted-foreground">Last updated: 23 November 2026</p>
+      <p className="mb-6 text-xs text-muted-foreground">Last updated: 7 December 2026</p>
       <div className="grid items-start gap-8 lg:grid-cols-[220px_1fr]">
         <nav aria-label={`${title} contents`} className="rounded-2xl border border-black/10 bg-white p-4 lg:sticky lg:top-28">
           <p className="mb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">On this page</p>
@@ -25,7 +25,7 @@ export default function LegalDocument({ title, description, sections }: { title:
         </section>)}
           <section id="legal-contact" className="scroll-mt-28 rounded-2xl border border-black/10 bg-white p-5">
             <h2 className="text-base font-medium">Questions or requests?</h2>
-            <p className="mt-2 text-sm">{COMPANY.name}</p><p className="mt-3 text-sm">{OFFLINE_MESSAGE}</p>
+            <p className="mt-2 text-sm">{COMPANY.name}</p><p className="mt-3 text-sm"><><a href={`tel:${COMPANY.telephone}`} className="underline">{COMPANY.phone}</a><br /><a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{COMPANY.address}</a></></p>
           </section>
         </div>
       </div>

@@ -43,6 +43,7 @@ export default function TravelLeadFields({ value, onChange, compact = false }: {
     if (!pkg) return;
     const options = flightSchema.parse(pkg.options);
     const flight = options.find(f => f.id === value.flightId) || options.find(f => f.airline === value.airline || value.projectType.endsWith(` · ${f.airline}`)) || options.find(f => f.dates.includes(value.travelDate)) || options[0];
+    if (!flight) return;
     const journey = journeys.includes(value.projectType) ? value.projectType : "Umrah";
     if (value.projectType === journey && value.packageId === pkg.id && value.packageName === pkg.name && value.sharing === pkg.sharing && value.flightId === flight.id && value.airline === flight.airline && value.pricePerAdult === flight.rate) return;
     onChange({ ...value, projectType: journey, packageId: pkg.id, packageName: pkg.name, sharing: pkg.sharing, flightId: flight.id, airline: flight.airline, pricePerAdult: flight.rate });

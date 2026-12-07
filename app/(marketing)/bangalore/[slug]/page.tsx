@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const area = getBangaloreAreaBySlug(slug);
   if (!area) return { title: "Area Not Found" };
   const title = `Umrah & Hajj Tours from ${area.name}, Bangalore | Zikhra`;
-  const description = `Explore Umrah packages and Hajj guidance from ${area.name}, Bangalore. Compare departures and flights with Zikhra, currently offline.`;
+  const description = `Explore Umrah packages and Hajj guidance from ${area.name}, Bangalore. Compare departures and flights with Zikhra Tours & Travels in Bengaluru.`;
   const path = `/bangalore/${area.slug}`;
   const keywords = areaSeoKeywords(area.name);
   return {

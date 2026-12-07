@@ -1,5 +1,5 @@
 ﻿import Link from "next/link";
-import { OFFLINE_MESSAGE } from "@/lib/availability";
+import { COMPANY, MAPS_URL } from "@/lib/company";
 const logo = { src: "/travel/zikhra-travel-logo.svg" };
 
 const studioLinks = [{ label: "About Us", to: "/about" }, { label: "Packages", to: "/bangalore/packages" }, { label: "Destinations", to: "/bangalore/destinations/makkah" }, { label: "Contact", to: "/contact" }];
@@ -14,7 +14,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.65fr_0.75fr_0.9fr_0.9fr] lg:gap-10">
           <div className="max-w-sm">
             <Link href="/" className="inline-block"><img src={logo.src} alt="Zikhra Tours & Travels Bangalore" className="h-14 w-auto" /></Link>
-            <p className="mt-6 font-sans text-sm leading-7 text-[#5e5e5e]">{OFFLINE_MESSAGE}</p>
+            <p className="mt-6 font-sans text-sm leading-7 text-[#5e5e5e]"><><a href={`tel:${COMPANY.telephone}`} className="underline">{COMPANY.phone}</a><br /><a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{COMPANY.address}</a></></p>
 
           </div>
           <FooterColumn title="Travel" links={studioLinks} />

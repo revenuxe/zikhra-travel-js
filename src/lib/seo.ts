@@ -1,3 +1,4 @@
+import { COMPANY, MAPS_URL } from "@/lib/company";
 import type { Metadata } from "next";
 
 /**
@@ -94,7 +95,9 @@ export function organizationSchema() {
     "@id": absoluteUrl("/#organization"),
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),  };
+    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),
+    telephone: COMPANY.telephone,
+    address: { "@type": "PostalAddress", streetAddress: COMPANY.streetAddress, addressLocality: COMPANY.city, addressRegion: COMPANY.region, postalCode: COMPANY.postalCode, addressCountry: "IN" },  };
 }
 
 export function localBusinessSchema() {
@@ -103,10 +106,15 @@ export function localBusinessSchema() {
     "@type": "TravelAgency",
     "@id": absoluteUrl("/#travel-agency"),
     name: SITE_NAME,
-    url: SITE_URL,    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),    image: DEFAULT_OG_IMAGE,
+    url: SITE_URL,    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),
+    telephone: COMPANY.telephone,
+    address: { "@type": "PostalAddress", streetAddress: COMPANY.streetAddress, addressLocality: COMPANY.city, addressRegion: COMPANY.region, postalCode: COMPANY.postalCode, addressCountry: "IN" },    image: DEFAULT_OG_IMAGE,
+    description: "Umrah packages, Hajj enquiries and family travel planning from HBR Layout, Nagavara, Bengaluru.",
+    hasMap: MAPS_URL,
+    parentOrganization: { "@id": absoluteUrl("/#organization") },
     areaServed: [
       "Bangalore",
-      "RT Nagar",
+      "Bengaluru", "HBR Layout", "HRBR Layout", "Nagavara", "RT Nagar",
       "Koramangala",
       "Indiranagar",
       "Whitefield",

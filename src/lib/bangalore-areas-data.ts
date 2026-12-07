@@ -4,9 +4,9 @@ export const bangaloreAreas: AreaItem[] = [
   {
     name: "RT Nagar", slug: "rt-nagar", city: "Bangalore", basePath: "/bangalore",
     tagline: "Travel information for RT Nagar",
-    description: "Read about Umrah journeys to Makkah and Madinah. We are currently offline and not accepting orders or enquiries. We will be back soon.  Enquiries and bookings are paused.\n\nCompare published packages, airline options, batch departures, and 4/5 Sharing arrangements. Tell us your traveller count and any child, senior, or accessibility needs so the written quotation can reflect your group.\n\nHajj planning is subject to current official eligibility and authorised arrangements. Confirm all inclusions, exclusions, hotel details, and booking terms before paying.",
+    description: "Read about Umrah journeys to Makkah and Madinah. Contact our Bengaluru team for Umrah package availability, quotations and booking assistance.\n\nCompare published packages, airline options, batch departures, and 4/5 Sharing arrangements. Tell us your traveller count and any child, senior, or accessibility needs so the written quotation can reflect your group.\n\nHajj planning is subject to current official eligibility and authorised arrangements. Confirm all inclusions, exclusions, hotel details, and booking terms before paying.",
     faqs: [
-      { q: "Is Zikhra currently accepting enquiries?", a: "We are currently offline and not accepting orders or enquiries. We will be back soon." },
+      { q: "Is Zikhra currently accepting enquiries?", a: "Yes. Call +91 9886285028 to discuss travel dates and request a quotation." },
       { q: "Can I choose an Umrah departure batch?", a: "Yes. Select a published Umrah package and compare its available airline and batch options. You can also request your own preferred date; availability is confirmed by the travel team." },
       { q: "What should I share for a quotation?", a: "Share your departure city, dates, number of travellers, preferred package, and any room-sharing or accessibility needs. The final price and inclusions are confirmed in writing." },
     ],
@@ -277,7 +277,7 @@ export const bangaloreAreas: AreaItem[] = [
     "tagline": "Umrah packages and travel planning from HBR Layout",
     "city": "Bangalore",
     "basePath": "/bangalore",
-    "description": "Planning Umrah from HBR Layout, Bangalore? Share your preferred dates, departure city, group size, and accommodation preferences with Zikhra Tours & Travels. We help you discuss itinerary options for Makkah and Madinah, including flights, room sharing, transfers, and meal plans.\n\nFamilies can raise questions about children, older relatives, walking distances, and mobility needs before choosing a package. Arrangements vary by departure and must be confirmed in writing.\n\nFor Hajj, ask about the current season and authorised booking route. Eligibility, quota, permits, and approvals determine availability. Prices and inclusions depend on travel dates, airline availability, hotel selection, room sharing, and applicable approvals. Your written quotation confirms what is included.",
+    "description": "Visit Zikhra Tours & Travels at 575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara, Bengaluru, Karnataka 560043. Call +91 9886285028 to discuss Umrah packages from HBR Layout and nearby neighbourhoods. Share your preferred dates, departure city, group size, and accommodation preferences with Zikhra Tours & Travels. We help you discuss itinerary options for Makkah and Madinah, including flights, room sharing, transfers, and meal plans.\n\nFamilies can raise questions about children, older relatives, walking distances, and mobility needs before choosing a package. Arrangements vary by departure and must be confirmed in writing.\n\nFor Hajj, ask about the current season and authorised booking route. Eligibility, quota, permits, and approvals determine availability. Prices and inclusions depend on travel dates, airline availability, hotel selection, room sharing, and applicable approvals. Your written quotation confirms what is included.",
     "faqs": [
       {
         "q": "How do I request an Umrah package?",
