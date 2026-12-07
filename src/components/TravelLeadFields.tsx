@@ -4,6 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useEffect, useState } from "react";
 import { flightSchema, useTravelCatalogue } from "@/lib/travel-cms";
 import Link from "next/link";
+import DepartureDatesNotice from "@/components/DepartureDatesNotice";
 
 const journeys = ["Umrah", "Hajj enquiry", "Ramadan Umrah", "Family Umrah", "Group Umrah", "Private Umrah", "Muslim-friendly holiday", "Visa, flights & transfers"];
 
@@ -90,11 +91,12 @@ export default function TravelLeadFields({ value, onChange, compact = false }: {
     }}><SelectTrigger aria-label="Preferred airline" className={field + " h-auto min-h-11 rounded-xl"}><SelectValue placeholder="Choose your airline" /></SelectTrigger><SelectContent sideOffset={6} collisionPadding={12} className={menu}>{flights.map(flight => <SelectItem key={flight.id} value={flight.id} className={item}>{flight.airline} · ₹{flight.rate.toLocaleString("en-IN")}</SelectItem>)}</SelectContent></Select>}
     <div className="grid grid-cols-2 gap-3">
       <div className="min-w-0 text-xs text-muted-foreground">Preferred departure
-        {selectedPackage && <Select value={customDate || !dates.includes(value.travelDate) ? "custom" : value.travelDate} onValueChange={date => { if (!date) return; setCustomDate(date === "custom"); set("travelDate", date === "custom" ? "" : date); }}>
+        {selectedPackage && dates.length === 0 && <DepartureDatesNotice packageName={selectedPackage.name} airline={selectedFlight?.airline} />}
+        {selectedPackage && dates.length > 0 && <Select value={customDate || !dates.includes(value.travelDate) ? "custom" : value.travelDate} onValueChange={date => { if (!date) return; setCustomDate(date === "custom"); set("travelDate", date === "custom" ? "" : date); }}>
           <SelectTrigger aria-label="Departure batch" className={field + " mt-1 h-auto min-h-11"}><SelectValue /></SelectTrigger>
           <SelectContent sideOffset={6} collisionPadding={12} className={menu}>{dates.map(date => <SelectItem key={date} value={date} className={item}>{new Date(date + "T12:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</SelectItem>)}<SelectItem value="custom" className={item}>Choose my own date</SelectItem></SelectContent>
         </Select>}
-        {(!selectedPackage || customDate || !dates.includes(value.travelDate)) && <input aria-label="Preferred departure" type="date" value={value.travelDate} onChange={e => set("travelDate", e.target.value)} className={`${field} mt-1 min-w-0`} />}
+        {(!selectedPackage || (dates.length > 0 && (customDate || !dates.includes(value.travelDate)))) && <input aria-label="Preferred departure" type="date" value={value.travelDate} onChange={e => set("travelDate", e.target.value)} className={`${field} mt-1 min-w-0`} />}
       </div>
       <label className="min-w-0 text-xs text-muted-foreground">Travellers<input aria-label="Number of travellers" type="number" min={1} max={200} step={1} placeholder="e.g. 2" value={value.travellers} onChange={e => set("travellers", e.target.value)} className={`${field} mt-1`} /></label>
     </div>
