@@ -6,6 +6,7 @@ import DepartureDatesNotice from "@/components/DepartureDatesNotice";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import RamadanUmrahContent from "@/components/RamadanUmrahContent";
 import BottomNav from "@/components/BottomNav";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
@@ -38,9 +39,9 @@ function FlightOptions({ options, selected, onSelect }: { options: FlightOption[
 }
 export default function PackageExplorer({ initialCategory = "all", initialPackageId = "", initialPackageSlug = "", initialCatalogue }: { initialCategory?: Category; initialPackageId?: string; initialPackageSlug?: string; initialCatalogue?: TravelCatalogueData }) {
   const catalogue = useTravelCatalogue(initialCatalogue);
-  if (catalogue.loading || catalogue.error) return <><Header /><main className="min-h-[60vh] px-6 pb-12 pt-32 text-center"><h1 className="mb-4 text-3xl">Umrah &amp; travel packages from Bengaluru</h1><p className="mx-auto mb-4 max-w-xl text-sm">Compare journey options with Zikhra Tours &amp; Travels. Contact our HBR Layout team for current prices, departures and booking assistance.</p><Link href="/contact" className="mb-6 inline-block underline">Request a package quotation</Link><p>{catalogue.loading ? "Loading packages…" : catalogue.error}</p>{catalogue.error && <button className="mt-4 underline" onClick={() => window.location.reload()}>Retry</button>}</main><Footer /><BottomNav /></>;
+  if (catalogue.loading || catalogue.error) return <><Header /><main className="min-h-[60vh] px-6 pb-12 pt-32 text-center"><h1 className="mb-4 text-3xl">{initialCategory === "ramadan" ? "Ramadan Umrah from Bangalore" : "Umrah & travel packages from Bengaluru"}</h1><p className="mx-auto mb-4 max-w-xl text-sm">Compare journey options with Zikhra Tours &amp; Travels. Contact our HBR Layout team for current prices, departures and booking assistance.</p><Link href="/contact" className="mb-6 inline-block underline">Request a package quotation</Link><p>{catalogue.loading ? "Loading packages…" : catalogue.error}</p>{catalogue.error && <button className="mt-4 underline" onClick={() => window.location.reload()}>Retry</button>}</main>{initialCategory === "ramadan" && <div className="bg-[#f8f8f6] px-4 pb-12 text-[#171717]"><div className="mx-auto max-w-6xl"><RamadanUmrahContent /></div></div>}<Footer /><BottomNav /></>;
   const requested = initialPackageSlug ? catalogue.packages.find(pkg => pkg.slug === initialPackageSlug) : undefined;
-  if (initialPackageSlug && !requested) return <><Header /><main className="min-h-[60vh] px-6 pt-32 text-center"><h1 className="text-2xl">Package unavailable</h1><p className="mt-3">This package is no longer published. Explore our current options.</p><Link href="/bangalore/packages" className="mt-4 inline-block underline">Explore Packages</Link></main><Footer /><BottomNav /></>;
+  if (initialPackageSlug && !requested) return <><Header /><main className="min-h-[60vh] px-6 pt-32 text-center"><h1 className="text-2xl">Package unavailable</h1><p className="mt-3">This package is no longer published. Explore our current options.</p><Link href="/bangalore/packages" className="mt-4 inline-block underline">Explore Packages</Link></main>{initialCategory === "ramadan" && <div className="bg-[#f8f8f6] px-4 pb-12 text-[#171717]"><div className="mx-auto max-w-6xl"><RamadanUmrahContent /></div></div>}<Footer /><BottomNav /></>;
   const category = requested ? catalogue.categories.find(c => c.id === requested.category_id)?.slug || initialCategory : initialCategory;
   return <CatalogueExplorer initialCategory={category} initialPackageId={requested?.id || initialPackageId} categories={catalogue.categories} packages={catalogue.packages} />;
 }
@@ -76,7 +77,7 @@ function CatalogueExplorer({initialCategory, initialPackageId, categories, packa
   const dates = option.dates.filter(d => d >= today && (!dateFilter || d === dateFilter)).sort();
   const selectedDate = dates.includes(departure) ? departure : dates[0];
   const journeyCategories = category === "all" ? packageCategories : packageCategories.filter(item => item.id === category);
-  const journeyTitle = category === "all" ? "Your next journey" : category === "classic" ? "Umrah Tour Package" : packageCategories.find(item => item.id === category)?.label ?? "Your journey";
+  const journeyTitle = category === "all" ? "Your next journey" : category === "classic" ? "Umrah Tour Package" : category === "ramadan" ? "Ramadan Umrah" : packageCategories.find(item => item.id === category)?.label ?? "Your journey";
   const available = Boolean(selected) && options.length > 0;
   const filterCount = Number(airlineFilter !== "all") + Number(Boolean(dateFilter));
   const reset = () => { setAirlineFilter("all"); setDateFilter(""); };
@@ -103,7 +104,7 @@ function CatalogueExplorer({initialCategory, initialPackageId, categories, packa
       <div className="mb-3 flex items-center justify-between gap-2 text-xs"><span className="text-black/55">{travellers.adults} {travellers.adults === 1 ? "adult" : "adults"} · adult subtotal</span><strong>{money(option.rate * travellers.adults)}</strong></div>
       <div className="flex gap-2"><Link href={contact + "#enquiry"} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#171717] px-3 py-3 text-sm text-white">Enquire now<ArrowUpRight size={15} /></Link><a href={getWhatsAppUrl(message)} target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp" className="flex items-center rounded-xl border border-black/15 px-3 text-xs">WhatsApp</a></div><p className="mt-2 text-[10px] text-black/50">Availability & final price confirmed before booking.{travellers.children || travellers.infants ? " Child / infant fares extra." : ""}</p></div>
     </article> : <div className="rounded-3xl border border-black/10 bg-white p-6"><h3 className="font-display text-2xl">{selected && options.length === 0 ? "No matching departure" : "Let’s tailor your journey"}</h3><p className="my-3 text-sm text-black/60">{selected && options.length === 0 ? "Try another date or airline for this package." : "Speak with Zikhra about dates and arrangements for this journey."}</p>{selected && options.length === 0 ? <button className="text-sm underline" onClick={reset}>Reset filters</button> : <Link className="inline-flex rounded-xl bg-[#171717] px-4 py-3 text-sm text-white" href={`/contact?${new URLSearchParams({ package: packageCategories.find(c => c.id === category)?.label ?? "Travel enquiry", message: `Please help me plan ${packageCategories.find(c => c.id === category)?.label}. Travellers: ${travellerSummary(travellers)}. Departure city: ${city}.` })}`}>Discuss your journey</Link>}</div>}
-    </section></div></main><Footer /><BottomNav /></>;
+    </section>{category === "ramadan" && <RamadanUmrahContent />}</div></main><Footer /><BottomNav /></>;
 }
 
 
