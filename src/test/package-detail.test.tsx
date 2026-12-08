@@ -71,4 +71,15 @@ describe('dedicated package details', () => {
     expect(bar.getByText('Child / infant fares extra')).toBeInTheDocument();
     expect(screen.getByText('Subtotal for 1 adult')).toBeInTheDocument();
   });
+  it('supports traveller steppers and keeps seniors within the adult count', () => {
+    render(<PackageDetail slug={pkg.slug} initialCatalogue={catalogue}/>);
+    fireEvent.click(screen.getByRole('button', { name: 'Add Adults', exact: true }));
+    expect(screen.getByLabelText('Adults (12+)')).toHaveValue(3);
+    fireEvent.change(screen.getByLabelText('Seniors, within adults'), { target: { value: '3' } });
+    expect(screen.getByRole('button', { name: 'Add Seniors', exact: true })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove Adults', exact: true }));
+    expect(screen.getByLabelText('Seniors, within adults')).toHaveValue(2);
+    expect(screen.getByRole('button', { name: 'Remove Children', exact: true })).toBeDisabled();
+    expect(within(screen.getByLabelText('Quick booking')).getByText('₹1,60,000')).toBeInTheDocument();
+  });
 });

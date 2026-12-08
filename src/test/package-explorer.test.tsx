@@ -4,6 +4,7 @@ import PackageExplorer from '@/views/marketing/PackageExplorer';
 import { brochurePackages } from '@/lib/brochure-packages';
 import type { CmsCategory, CmsPackage } from '@/lib/travel-cms-model';
 import { matchingFlightOptions, sortPackagesByPrice } from '@/lib/package-selection';
+import { readPackageBookingSelection } from '@/lib/package-booking-selection';
 
 vi.mock('@/components/Header', () => ({ default: () => null }));
 vi.mock('@/components/Footer', () => ({ default: () => null }));
@@ -19,6 +20,7 @@ const packages = brochurePackages(category.id).map((p, i) => ({ ...p, id: `packa
 const catalogue = { categories: [category], packages: [...packages].reverse() };
 
 beforeEach(() => {
+  sessionStorage.clear();
   window.history.replaceState(null, '', '/bangalore/packages');
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   HTMLElement.prototype.scrollIntoView = vi.fn();
@@ -67,12 +69,18 @@ describe('package selection and prices', () => {
     const items = [{ ...packages[0], options: flights(80000) }, { ...packages[1], options: flights(100000) }];
     render(<PackageExplorer initialCategory="classic" initialCatalogue={{ categories: [category], packages: items }} />);
     const cards = screen.getAllByRole('article');
-    const enquiryRate = (card: HTMLElement) => new URL(within(card).getByRole('link', { name: /Enquire now/ }).getAttribute('href')!, 'https://example.com').searchParams.get('rate');
-    expect(enquiryRate(cards[0])).toBe('80000');
-    expect(enquiryRate(cards[1])).toBe('100000');
+    const enquiryFlight = (card: HTMLElement, index: number) => {
+      const link = within(card).getByRole('link', { name: /Enquire now/ });
+      expect(link).toHaveAttribute('href', `/bangalore/packages/${items[index].slug}`);
+      link.addEventListener('click', event=>event.preventDefault(), { once: true });
+      fireEvent.click(link);
+      return readPackageBookingSelection(items[index].slug)?.flightId;
+    };
+    expect(enquiryFlight(cards[0], 0)).toBe('indigo');
+    expect(enquiryFlight(cards[1], 1)).toBe('indigo');
     fireEvent.click(within(cards[0]).getByRole('button', { name: /Saudia/ }));
-    expect(enquiryRate(cards[0])).toBe('90000');
-    expect(enquiryRate(cards[1])).toBe('100000');
+    expect(enquiryFlight(cards[0], 0)).toBe('saudia');
+    expect(enquiryFlight(cards[1], 1)).toBe('indigo');
   });
   it('sorts by the cheapest matching option, handles shared flight IDs, and leaves source data unchanged', () => {
     const mixed: CmsPackage[] = [
