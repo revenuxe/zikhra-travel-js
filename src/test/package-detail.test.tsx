@@ -16,6 +16,7 @@ const pkg = { ...brochurePackages(category.id)[0], id: 'package', created_at: ''
 const catalogue = { categories: [category], packages: [pkg] };
 
 beforeEach(() => {
+  sessionStorage.clear();
   window.history.replaceState(null, '', `/bangalore/packages/${pkg.slug}`);
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   HTMLElement.prototype.scrollIntoView = vi.fn();
@@ -53,6 +54,7 @@ describe('dedicated package details', () => {
     expect(url.searchParams.get('flightId')).toBe('saudia');
     expect(url.searchParams.get('city')).toBe('Mysuru');
     expect(url.searchParams.get('travellers')).toBe('5');
+    expect(window.location.search).toBe('');
   });
   it('prevents booking a sold-out departure', () => {
     render(<PackageDetail slug={pkg.slug} initialCatalogue={{ ...catalogue, packages: [{ ...pkg, options: [{ id: 'sold', airline: 'Saudia', rate: 90000, dates: ['2099-01-01'], seatsByDate: { '2099-01-01': 0 } }] }] }}/>);

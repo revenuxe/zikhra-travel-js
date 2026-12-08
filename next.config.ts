@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
  eslint: { ignoreDuringBuilds: true },
  images: { unoptimized: true },
  async headers() { return [
+  { source: "/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+  { source: "/travel/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
   { source: "/admin/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
   { source: "/thank-you", headers: [{ key: "X-Robots-Tag", value: "noindex, noarchive" }] },
   { source: "/all-pages", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] }

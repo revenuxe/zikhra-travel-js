@@ -9,6 +9,7 @@ import DepartureDatesNotice from '@/components/DepartureDatesNotice';
 import { DepartureOption, FlightOptions } from '@/components/PackageFlightSelection';
 import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/ui/select';
 import { useTravelCatalogue, type TravelCatalogueData } from '@/lib/travel-cms';
+import { readPackageBookingSelection, savePackageBookingSelection } from "@/lib/package-booking-selection";
 import { matchingFlightOptions } from '@/lib/package-selection';
 import { serviceImageSrcSet } from '@/lib/travel-images';
 import { travellerSummary, type Travellers } from '@/lib/travel-packages';
@@ -26,6 +27,8 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
   const [travellers, setTravellers] = useState<Travellers>({ adults: 2, children: 0, infants: 0, seniors: 0 });
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
+    const saved = readPackageBookingSelection(slug);
+    if (saved) for (const [key,value] of Object.entries(saved)) if (!query.has(key)) query.set(key,String(value));
     const count = (key: string, fallback: number, min = 0) => {
       const raw = query.get(key); const value = raw === null ? fallback : Number(raw);
       return Number.isInteger(value) ? Math.max(min, Math.min(20, value)) : fallback;
@@ -34,6 +37,10 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
     setFlightId(query.get('flightId') || ''); setDeparture(query.get('departure') || '');
     setCity((query.get('city') || '').slice(0, 80));
     setTravellers({ adults, children: count('children', 0), infants: count('infants', 0), seniors: Math.min(adults, count('seniors', 0)) });
+    savePackageBookingSelection(slug, { flightId: query.get('flightId') || '', departure: query.get('departure') || '', city: (query.get('city') || '').slice(0,80), adults, children: count('children',0), infants: count('infants',0), seniors: Math.min(adults,count('seniors',0)) });
+    const clean = new URL(window.location.href);
+    for (const key of ['flightId','departure','adults','children','infants','seniors','city']) clean.searchParams.delete(key);
+    if (clean.href !== window.location.href) window.history.replaceState(window.history.state, '', clean.pathname + clean.search + clean.hash);
   }, [slug]);
 
   if (!pkg) return <><Header/><main className="mx-auto min-h-[60vh] max-w-3xl px-5 pb-16 pt-36"><Link href="/bangalore/packages" className="text-sm underline">Back to packages</Link><h1 className="mt-6 font-display text-3xl">{catalogue.loading ? 'Loading your journey…' : catalogue.error ? 'Unable to load this package' : 'Package unavailable'}</h1><p className="mt-3 text-sm text-muted-foreground">{catalogue.error || (!catalogue.loading ? 'Explore our current packages or speak with Zikhra for help planning your journey.' : 'Your package details will appear shortly.')}</p>{catalogue.error&&<button onClick={()=>window.location.reload()} className="mt-5 underline">Retry</button>}</main><Footer/></>;
@@ -58,7 +65,7 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
   return <><Header/><main className="bg-[#f8f8f6] pb-32 pt-28 text-[#171717] lg:pb-16"><div className="mx-auto max-w-6xl px-4 sm:px-6">
     <Link href={`/bangalore/packages${category ? `?journey=${category.slug}` : ''}`} className="mb-5 inline-flex items-center gap-2 text-xs text-black/60"><ArrowLeft size={14}/>All {category?.name || 'packages'}</Link>
     <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#152e25]">
-      <img src={pkg.image_url} srcSet={serviceImageSrcSet(pkg.image_url)} sizes="(min-width: 1200px) 1152px, 100vw" width={1200} height={650} alt={pkg.image_alt} className="absolute inset-0 -z-20 h-full w-full object-cover"/>
+      <img src={pkg.image_url} srcSet={serviceImageSrcSet(pkg.image_url)} sizes="(min-width: 1200px) 1152px, 100vw" width={1200} height={650} fetchPriority="high" decoding="async" alt={pkg.image_alt} className="absolute inset-0 -z-20 h-full w-full object-cover"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#091e16]/95 via-[#091e16]/50 to-[#091e16]/10"/>
       <div className="flex min-h-80 flex-col justify-end p-6 text-white sm:min-h-96 sm:p-10"><span className="mb-4 w-fit rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs backdrop-blur-sm">{category?.name || 'Zikhra journeys'}</span><h1 className="max-w-3xl font-display text-4xl leading-tight sm:text-6xl">{pkg.name}</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{pkg.description}</p></div>
     </section>

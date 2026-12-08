@@ -8,25 +8,21 @@ export default function NavigationLoader() {
   const searchParams = useSearchParams();
   const [visible, setVisible] = useState(false);
   const active = useRef(false);
-  const startedAt = useRef(0);
   const fallback = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const finish = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const stop = () => {
     if (!active.current) return;
     if (fallback.current) clearTimeout(fallback.current);
-    const remaining = Math.max(0, 380 - (Date.now() - startedAt.current));
-    finish.current = setTimeout(() => {
-      active.current = false;
-      setVisible(false);
-    }, remaining);
+    if (finish.current) clearTimeout(finish.current);
+    active.current = false;
+    setVisible(false);
   };
 
   const start = () => {
     if (active.current) return;
     active.current = true;
-    startedAt.current = Date.now();
-    setVisible(true);
+    finish.current = setTimeout(() => setVisible(true), 150);
     fallback.current = setTimeout(stop, 8000);
   };
 
@@ -47,16 +43,13 @@ export default function NavigationLoader() {
       if (`${destination.pathname}${destination.search}` === `${window.location.pathname}${window.location.search}`) return;
       start();
     };
-    const onSubmit = () => start();
     const onStart = () => start();
     const onComplete = () => stop();
     document.addEventListener("click", onClick, true);
-    document.addEventListener("submit", onSubmit, true);
     window.addEventListener("zikhra:page-loading", onStart);
     window.addEventListener("zikhra:page-loaded", onComplete);
     return () => {
       document.removeEventListener("click", onClick, true);
-      document.removeEventListener("submit", onSubmit, true);
       window.removeEventListener("zikhra:page-loading", onStart);
       window.removeEventListener("zikhra:page-loaded", onComplete);
       stop();
