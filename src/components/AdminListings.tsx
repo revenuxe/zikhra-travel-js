@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Plus, Pencil, Copy, Trash2, Upload, Loader2, Search } from "lucide-react";
 import { toast } from "sonner";
 import { z } from "zod";
+import { brochurePackages } from "@/lib/brochure-packages";
 import { readAdminStorage, writeAdminStorage } from "@/lib/admin-workspace";
 import { getSupabaseClient } from "@/integrations/supabase/client";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -87,11 +88,28 @@ export default function AdminListings({adminId,active}:{adminId:string;active:bo
   else{const valid=flightSchema.safeParse(options);if(!valid.success)throw Error(valid.error.issues[0]?.message??'Check flight prices and dates.');if(!pkg.category_id)throw Error('Choose a category.');const lines=(s:string)=>s.split('\n').map(v=>v.trim()).filter(Boolean);if(pkg.published&&!lines(pkg.inclusions).length)throw Error('Add package inclusions before publishing.');if(pkg.published&&!categories.find(c=>c.id===pkg.category_id)?.published)throw Error('Publish the category before publishing its package.');const payload={...pkg,name:pkg.name.trim(),duration_days:pkg.duration_days===''?null:Number(pkg.duration_days),inclusions:lines(pkg.inclusions),exclusions:lines(pkg.exclusions),itinerary:lines(pkg.itinerary),options:valid.data};const result=editId?await client.from('travel_packages').update(payload).eq('id',editId).select('id').single():await client.from('travel_packages').insert(payload).select('id').single();if(result.error)throw result.error;}
   toast.success('Listing saved',{duration:2000,position:'top-center'});if(editor)forgetDraft(editor,editId);setEditor(null);await load();
  }catch(e){toast.error((e as {code?:string}).code==='23505'?'That URL slug already exists. Choose another.':(e as {message?:string}).message||'Unable to save listing.');}finally{setBusy(false)}};
+ const importBrochure=async()=>{
+  const client=getSupabaseClient();if(!client||busy)return;
+  const category=categories.find(c=>c.slug==='classic'&&c.published);
+  if(!category){toast.error('Publish the Umrah Packages category before importing.');return;}
+  setBusy(true);
+  try{
+   const listings=brochurePackages(category.id);
+   const {data:existing,error:readError}=await client.from('travel_packages').select('slug').in('slug',listings.map(p=>p.slug));
+   if(readError)throw readError;
+   const missing=listings.filter(p=>!existing?.some(item=>item.slug===p.slug));
+   if(!missing.length){toast.info('All four brochure packages already exist. Edit them to add departures.');return;}
+   const {error}=await client.from('travel_packages').insert(missing);if(error)throw error;
+   toast.success('Brochure packages added. Edit each package to add dates and seats.');await load(true);
+  }catch(e){toast.error((e as {message?:string}).message||'Unable to import brochure packages.');}
+  finally{setBusy(false);}
+ };
  const remove=async()=>{if(!deleting)return;const client=getSupabaseClient();if(!client)return;setBusy(true);try{const result=await client.from(deleting.kind==='categories'?'travel_categories':'travel_packages').delete().eq('id',deleting.id).select('id').single();if(result.error)throw result.error;toast.success('Listing deleted',{duration:2000,position:'top-center'});forgetDraft(deleting.kind,deleting.id);setDeleting(null);await load();}catch(e){toast.error((e as {code?:string}).code==='23503'?'Move or delete packages in this category first.':(e as {message?:string}).message||'Unable to delete listing.');}finally{setBusy(false)}};
  const updateOption=(index:number,patch:Partial<FlightOption>)=>setOptions(values=>values.map((o,i)=>i===index?{...o,...patch}:o));
  const current=editor==='categories'?category:pkg;
  return <section hidden={!active} className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
   <div className="mb-5 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-xl font-medium">Listings</h2><p className="mt-1 text-xs text-muted-foreground">Manage journey categories and packages. Drafts stay private.</p></div><button onClick={()=>tab==='categories'?openCategory():openPackage()} disabled={loading||Boolean(error)||(tab==='packages'&&!categories.length)} className="flex items-center gap-2 rounded-xl bg-[#171717] px-4 py-2.5 text-sm text-white disabled:opacity-40"><Plus size={16}/>Add {tab==='categories'?'category':'package'}</button></div>
+  {tab==='packages'&&<div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#d8d1c5] bg-[#faf9f5] p-4"><div><p className="text-sm font-medium">14-day Umrah collection</p><p className="mt-1 text-xs text-muted-foreground">Zikhra Serenity, Harmony, Radiance & Signature. Add all four with images and inclusions, then set departure dates.</p></div><button type="button" disabled={loading||busy||Boolean(error)} onClick={()=>void importBrochure()} className="rounded-xl bg-[#171717] px-4 py-2.5 text-xs text-white disabled:opacity-40">{busy?'Please wait...':'Add brochure packages'}</button></div>}
   <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground"><span>Unsaved edits are kept on this device.</span><button onClick={()=>void load()} disabled={loading||busy} className="underline">Refresh listings</button></div>
   {storageError&&<p role="alert" className="mb-3 rounded-xl bg-amber-50 p-3 text-xs">Browser storage is unavailable. Keep this page open and save your edits before leaving.</p>}
   {!editor&&Object.keys(drafts).length>0&&<div className="mb-4 rounded-xl border border-black/10 bg-[#f7f5f0] p-3"><p className="mb-2 text-xs font-medium">Continue unsaved edits</p><div className="flex flex-wrap gap-2">{Object.entries(drafts).map(([id,draft])=><button key={id} onClick={()=>resume(draft)} className="rounded-lg border bg-white px-3 py-2 text-xs">{draft.kind==='categories'?draft.category.name||'New category':draft.pkg.name||'New package'}</button>)}</div></div>}

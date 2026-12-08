@@ -23,7 +23,7 @@ export function travelImageSrcSet(src: string): string | undefined {
 }
 
 export function serviceImageSrcSet(src: string): string | undefined {
-  return /^\/travel\/(makkah|madinah|hajj|ramadan)\.webp$/.test(src)
+  return /^\/travel\/(makkah|madinah|hajj|ramadan|private)\.webp$/.test(src)
     ? `${src.replace('.webp', '-320.webp')} 320w, ${src.replace('.webp', '-640.webp')} 640w, ${src} 1200w`
     : undefined;
 }
