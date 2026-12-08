@@ -25,9 +25,22 @@ describe("restored travel enquiries", () => {
     const insert = vi.fn().mockResolvedValue({ error });
     const from = vi.fn().mockReturnValue({ insert });
     const client = { from } as unknown as SupabaseClient<Database>;
-    const result = await insertLead(client, { name: " A Traveller ", phone: " 9886285028 ", area: " Bengaluru ", source: "contact", message: "Umrah enquiry" });
+    const result = await insertLead(client, { submissionId: '03b6cbac-cb6e-4ea9-8d4e-a34b2c9fb0df', name: " A Traveller ", phone: " 9886285028 ", area: " Bengaluru ", source: "contact", message: "Umrah enquiry" });
     expect(from).toHaveBeenCalledWith("leads");
     expect(insert).toHaveBeenCalledWith(expect.objectContaining({ name: "A Traveller", phone: "9886285028", area: "Bengaluru", message: "Umrah enquiry" }));
     expect(result.error).toBe(error);
+  });
+  it('keeps a saved lead successful when the immediate email request fails', async () => {
+    const fetchMock = vi.fn().mockRejectedValue(Error('offline'));
+    vi.stubGlobal('fetch', fetchMock);
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    const client = { from: () => ({ insert }) } as unknown as SupabaseClient<Database>;
+    const submissionId = '03b6cbac-cb6e-4ea9-8d4e-a34b2c9fb0df';
+    try {
+      const result = await insertLead(client, { submissionId, name: 'Traveller', phone: '9886285028', area: 'Bangalore', source: 'contact' });
+      expect(result.error).toBeNull();
+      expect(fetchMock).toHaveBeenCalledWith('/api/lead-notifications', expect.objectContaining({ keepalive: true, body: JSON.stringify({ leadId: submissionId }) }));
+      expect(insert).toHaveBeenCalledWith(expect.objectContaining({ id: submissionId }));
+    } finally { vi.unstubAllGlobals(); }
   });
 });
