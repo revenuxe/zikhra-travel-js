@@ -69,14 +69,14 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#091e16]/95 via-[#091e16]/50 to-[#091e16]/10"/>
       <div className="flex min-h-80 flex-col justify-end p-6 text-white sm:min-h-96 sm:p-10"><span className="mb-4 w-fit rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs backdrop-blur-sm">{category?.name || 'Zikhra journeys'}</span><h1 className="max-w-3xl font-display text-4xl leading-tight sm:text-6xl">{pkg.name}</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{pkg.description}</p></div>
     </section>
-    <div className="my-5 grid grid-cols-2 gap-3 sm:grid-cols-4">{[
+    <div className="mt-5 grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-8">
+      <div className="order-last min-w-0 space-y-5 lg:order-first">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{[
       { Icon: MapPin, label: 'Destinations', value: pkg.destinations },
       { Icon: Plane, label: 'Departure from', value: pkg.departure_city },
       { Icon: CalendarDays, label: 'Duration', value: pkg.duration_days ? `${pkg.duration_days} days` : 'As per travel plan' },
       { Icon: Users, label: 'Room sharing', value: pkg.sharing },
     ].map(({Icon,label,value})=><div key={label} className="rounded-2xl border border-black/10 bg-white p-4"><Icon size={17} className="mb-3 text-[#927447]"/><p className="text-[10px] uppercase tracking-wider text-black/45">{label}</p><p className="mt-1 text-sm font-medium">{value}</p></div>)}</div>
-    <div className="grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-8">
-      <div className="order-last min-w-0 space-y-5 lg:order-first">
         <section className={panel}><p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-[#927447]">Your journey, thoughtfully arranged</p><h2 className="font-display text-2xl">Package overview</h2><p className="mt-4 whitespace-pre-line text-sm leading-7 text-black/65">{pkg.description}</p></section>
         <section className={panel}><h2 className="font-display text-2xl">Hotels & accommodation</h2><p className="mt-4 whitespace-pre-line text-sm leading-7 text-black/65">{pkg.hotel_details || 'Our team will confirm hotel names, locations and distances with your quotation.'}</p><p className="mt-4 inline-block rounded-full bg-[#f3efe6] px-3 py-1.5 text-xs text-[#65512b]">{pkg.sharing}</p></section>
         <section className={panel}><h2 className="font-display text-2xl">What’s included</h2><ul className="mt-5 grid gap-4 sm:grid-cols-2">{pkg.inclusions.map((text,index)=><li key={index} className="flex gap-3 text-sm leading-6 text-black/70"><span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-800"><Check size={12}/></span>{text}</li>)}</ul></section>
