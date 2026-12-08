@@ -29,11 +29,11 @@ describe('dedicated package details', () => {
       expect(screen.getByRole('heading', { name, exact: true })).toBeInTheDocument();
     }
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(pkg.name);
-    expect(within(screen.getByLabelText('Quick booking')).getByText('₹80,000')).toBeInTheDocument();
+    expect(within(screen.getByLabelText('Quick booking')).getByText('₹1,60,000')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Saudia/ }));
     fireEvent.change(screen.getByLabelText('Adults (12+)'), { target: { value: '3' } });
-    expect(within(screen.getByLabelText('Quick booking')).getByText('₹1,00,000')).toBeInTheDocument();
-    expect(screen.getByText('₹3,00,000')).toBeInTheDocument();
+    expect(within(screen.getByLabelText('Quick booking')).getByText('₹3,00,000')).toBeInTheDocument();
+    expect(screen.getByText('₹1,00,000 per adult × 3')).toBeInTheDocument();
     const links = screen.getAllByRole('link', { name: /Book Now/ });
     expect(links).toHaveLength(2);
     expect(links[0].getAttribute('href')).toBe(links[1].getAttribute('href'));
@@ -58,5 +58,15 @@ describe('dedicated package details', () => {
     render(<PackageDetail slug={pkg.slug} initialCatalogue={{ ...catalogue, packages: [{ ...pkg, options: [{ id: 'sold', airline: 'Saudia', rate: 90000, dates: ['2099-01-01'], seatsByDate: { '2099-01-01': 0 } }] }] }}/>);
     expect(screen.queryByRole('link', { name: /Book Now/ })).not.toBeInTheDocument();
     for (const button of screen.getAllByRole('button', { name: 'Sold out', exact: true })) expect(button).toBeDisabled();
+  });
+  it('updates the subtotal for one adult and keeps child fares separate', () => {
+    render(<PackageDetail slug={pkg.slug} initialCatalogue={catalogue}/>);
+    fireEvent.change(screen.getByLabelText('Adults (12+)'), { target: { value: '1' } });
+    fireEvent.change(screen.getByLabelText('Children (2–11)'), { target: { value: '2' } });
+    const bar = within(screen.getByLabelText('Quick booking'));
+    expect(bar.getByText('1 adult · subtotal')).toBeInTheDocument();
+    expect(bar.getByText('₹80,000')).toBeInTheDocument();
+    expect(bar.getByText('Child / infant fares extra')).toBeInTheDocument();
+    expect(screen.getByText('Subtotal for 1 adult')).toBeInTheDocument();
   });
 });
