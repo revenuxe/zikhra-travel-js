@@ -77,7 +77,7 @@ function CatalogueExplorer({initialCategory, initialPackageId, categories, packa
   useEffect(()=>{if(selected)setCity(selected.departure_city);},[selected?.id]);
   useEffect(()=>{const read=()=>{const slug=new URLSearchParams(window.location.search).get("package");const item=packages.find(p=>p.slug===slug);setSelectedId(item?.id ?? initialPackageId);};read();window.addEventListener("popstate",read);return()=>window.removeEventListener("popstate",read);},[packages,initialPackageId]);
   const choose = (id: Category) => { if (id === category) return; showPackageLoader(); setCategory(id); setSelectedId(""); setAirlineFilter("all"); setDateFilter(""); const url = new URL(window.location.href); url.searchParams.delete("package"); if (id === "all") url.searchParams.delete("journey"); else url.searchParams.set("journey", id); window.history.replaceState(null, "", url); };
-  const journeyCategories = category === "all" ? packageCategories : packageCategories.filter(item => item.id === category);
+  const journeyCategories = packageCategories.filter(item => item.id === "all" || packages.some(pkg => categories.find(c => c.id === pkg.category_id)?.slug === item.id));
   const journeyTitle = category === "all" ? "Your next journey" : category === "classic" ? "Umrah Tour Package" : category === "ramadan" ? "Ramadan Umrah" : packageCategories.find(item => item.id === category)?.label ?? "Your journey";
   const available = visiblePackages.length > 0;
   const filterCount = Number(airlineFilter !== "all") + Number(Boolean(dateFilter));

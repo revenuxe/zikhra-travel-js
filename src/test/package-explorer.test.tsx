@@ -26,6 +26,18 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
 describe('package selection and prices', () => {
+  it('shows populated journeys and hides empty categories, including after choosing a journey', () => {
+    const ramadan = { ...category, id: 'ramadan', slug: 'ramadan', name: 'Ramadan Umrah' };
+    const hajj = { ...category, id: 'hajj', slug: 'hajj', name: 'Hajj Packages' };
+    render(<PackageExplorer initialCatalogue={{ categories: [category, hajj, ramadan], packages: [...packages, { ...packages[0], id: 'ramadan-package', category_id: ramadan.id }] }} />);
+    const journeys = screen.getByTestId('journey-scroll');
+    expect(within(journeys).getByRole('button', { name: /Umrah Packages/ })).toBeInTheDocument();
+    expect(within(journeys).getByRole('button', { name: /Ramadan Umrah/ })).toBeInTheDocument();
+    expect(within(journeys).queryByRole('button', { name: /Hajj Packages/ })).not.toBeInTheDocument();
+    fireEvent.click(within(journeys).getByRole('button', { name: /Umrah Packages/ }));
+    expect(within(journeys).getByRole('button', { name: /Ramadan Umrah/ })).toBeInTheDocument();
+    expect(within(journeys).queryByRole('button', { name: /Hajj Packages/ })).not.toBeInTheDocument();
+  });
   it('defaults to All and renders every card and package button cheapest first', () => {
     render(<PackageExplorer initialCategory="classic" initialCatalogue={catalogue} />);
     expect(screen.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
