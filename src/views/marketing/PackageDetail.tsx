@@ -67,9 +67,9 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
     <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#152e25]">
       <img src={pkg.image_url} srcSet={serviceImageSrcSet(pkg.image_url)} sizes="(min-width: 1200px) 1152px, 100vw" width={1200} height={650} fetchPriority="high" decoding="async" alt={pkg.image_alt} className="absolute inset-0 -z-20 h-full w-full object-cover"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#091e16]/95 via-[#091e16]/50 to-[#091e16]/10"/>
-      <div className="flex min-h-80 flex-col justify-end p-6 text-white sm:min-h-96 sm:p-10"><span className="mb-4 w-fit rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs backdrop-blur-sm">{category?.name || 'Zikhra journeys'}</span><h1 className="max-w-full whitespace-nowrap font-display text-[clamp(1rem,5.5vw,2.5rem)] leading-tight sm:text-[clamp(1.5rem,4.5vw,3.75rem)]">{pkg.name}</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{pkg.description}</p></div>
+      <div className="flex min-h-80 flex-col justify-end p-6 pb-14 text-white sm:min-h-96 sm:p-10 sm:pb-16 lg:pb-10"><span className="mb-4 w-fit rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs backdrop-blur-sm">{category?.name || 'Zikhra journeys'}</span><h1 className="max-w-full whitespace-nowrap font-display text-[clamp(1rem,5.5vw,2.5rem)] leading-tight sm:text-[clamp(1.5rem,4.5vw,3.75rem)]">{pkg.name}</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{pkg.description}</p></div>
     </section>
-    <div className="mt-5 grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-8">
+    <div className="relative z-10 -mt-8 grid min-w-0 lg:mt-6 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-8">
       <div className="order-last min-w-0 space-y-5 lg:order-first">
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{[
       { Icon: MapPin, label: 'Destinations', value: pkg.destinations },
@@ -84,7 +84,7 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
         {pkg.exclusions.length>0&&<section className={panel}><h2 className="font-display text-2xl">Not included</h2><ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-6 text-black/65">{pkg.exclusions.map((text,index)=><li key={index}>{text}</li>)}</ul></section>}
         <section className={panel}><h2 className="font-display text-2xl">Before you book</h2><p className="mt-4 whitespace-pre-line text-sm leading-7 text-black/65">{pkg.terms || 'Please confirm final availability, hotels, flight routing and booking terms with our team.'}</p></section>
       </div>
-      <aside id="booking" aria-label="Plan your booking" className={`${panel} order-first scroll-mt-28 lg:order-last lg:sticky lg:top-28`}>
+      <aside id="booking" aria-label="Plan your booking" className={`${panel} order-first mx-2 scroll-mt-28 !border-[#c7b697] !shadow-[0_12px_36px_rgba(24,51,39,0.12)] ring-4 ring-[#f8f8f6] lg:mx-0 lg:order-last lg:sticky lg:top-28`}>
         <h2 className="mb-4 font-display text-2xl">Plan your journey</h2>
         <div className="mb-6 rounded-2xl bg-[#eef5ef] p-4"><p className="text-xs text-black/55">Subtotal for {adultLabel}</p><p className="mt-1 text-3xl font-semibold tracking-tight text-[#173d2d]">{money(adultSubtotal)}</p><p className="mt-2 text-xs text-black/60">{money(option.rate)} per adult × {travellers.adults}</p><p className="mt-2 text-[11px] leading-relaxed text-black/50">{pkg.sharing}. Child and infant fares quoted separately.</p></div>
         <h3 className="mb-3 font-sans text-sm font-medium">Choose your flight <span className="font-normal text-black/50">· per adult</span></h3><FlightOptions layout="grid" options={options} selected={option.id} onSelect={id=>{setFlightId(id);setDeparture('');}}/>
