@@ -25,3 +25,20 @@ describe("departure dates to be announced", () => {
     expect(url.searchParams.get("text")).toContain("Family Umrah with Example airline");
   });
 });
+
+
+describe("departure seat counts", () => {
+  const flight = { id: "flight", airline: "Saudia", rate: 125000, dates: ["2027-01-15"] };
+  it("preserves optional counts including sold-out departures", () => {
+    for (const seats of [0, 1, 25]) {
+      expect(flightSchema.parse([{ ...flight, seatsByDate: { "2027-01-15": seats } }])[0].seatsByDate).toEqual({ "2027-01-15": seats });
+    }
+    expect(flightSchema.parse([flight])[0].seatsByDate).toBeUndefined();
+  });
+  it("rejects invalid counts and counts for missing departures", () => {
+    for (const seats of [-1, 1.5, 1000000]) {
+      expect(flightSchema.safeParse([{ ...flight, seatsByDate: { "2027-01-15": seats } }]).success).toBe(false);
+    }
+    expect(flightSchema.safeParse([{ ...flight, seatsByDate: { "2027-02-01": 10 } }]).success).toBe(false);
+  });
+});
