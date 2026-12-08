@@ -1,0 +1,77 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import PackageExplorer from '@/views/marketing/PackageExplorer';
+import { brochurePackages } from '@/lib/brochure-packages';
+import type { CmsCategory, CmsPackage } from '@/lib/travel-cms-model';
+import { matchingFlightOptions, sortPackagesByPrice } from '@/lib/package-selection';
+
+vi.mock('@/components/Header', () => ({ default: () => null }));
+vi.mock('@/components/Footer', () => ({ default: () => null }));
+vi.mock('@/components/BottomNav', () => ({ default: () => null }));
+vi.mock('@/components/RamadanUmrahContent', () => ({ default: () => null }));
+vi.mock('@/lib/travel-cms', async () => {
+  const model = await import('@/lib/travel-cms-model');
+  return { ...model, useTravelCatalogue: (initial: object) => ({ ...initial, loading: false, error: '' }) };
+});
+
+const category: CmsCategory = { id: 'classic', slug: 'classic', name: 'Umrah Packages', description: '', image_url: '/travel/makkah.webp', image_alt: 'Makkah', sort_order: 0, published: true, created_at: '', updated_at: '' };
+const packages = brochurePackages(category.id).map((p, i) => ({ ...p, id: `package-${i}`, created_at: '', updated_at: '' })) as CmsPackage[];
+const catalogue = { categories: [category], packages: [...packages].reverse() };
+
+beforeEach(() => {
+  window.history.replaceState(null, '', '/bangalore/packages');
+  vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+  HTMLElement.prototype.scrollIntoView = vi.fn();
+});
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+
+describe('package selection and prices', () => {
+  it('defaults to All and renders every card and package button cheapest first', () => {
+    render(<PackageExplorer initialCategory="classic" initialCatalogue={catalogue} />);
+    expect(screen.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('heading', { level: 3 }).map(el => el.textContent)).toEqual(packages.map(p => p.name));
+    const selection = screen.getByLabelText('Package selection');
+    expect(within(selection).getAllByRole('button').map(el => el.textContent)).toEqual(['All', ...packages.map(p => p.name)]);
+  });
+  it('selects one package, then restores every card with All', () => {
+    render(<PackageExplorer initialCategory="classic" initialCatalogue={catalogue} />);
+    fireEvent.click(screen.getByRole('button', { name: packages[2].name, exact: true }));
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
+    expect(window.location.search).toContain(packages[2].slug);
+    fireEvent.click(screen.getByRole('button', { name: 'All', exact: true }));
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
+    expect(window.location.search).toBe('');
+  });
+  it('preserves direct package links', () => {
+    render(<PackageExplorer initialCategory="classic" initialPackageSlug={packages[1].slug} initialCatalogue={catalogue} />);
+    expect(screen.getAllByRole('heading', { level: 3 }).map(el => el.textContent)).toEqual([packages[1].name]);
+  });
+  it('keeps flight selection and enquiry prices independent between cards', () => {
+    const flights = (base: number) => [
+      { id: 'saudia', airline: 'Saudia', rate: base + 10000, dates: [] },
+      { id: 'indigo', airline: 'IndiGo', rate: base, dates: [] },
+    ];
+    const items = [{ ...packages[0], options: flights(80000) }, { ...packages[1], options: flights(100000) }];
+    render(<PackageExplorer initialCategory="classic" initialCatalogue={{ categories: [category], packages: items }} />);
+    const cards = screen.getAllByRole('article');
+    const enquiryRate = (card: HTMLElement) => new URL(within(card).getByRole('link', { name: /Enquire now/ }).getAttribute('href')!, 'https://example.com').searchParams.get('rate');
+    expect(enquiryRate(cards[0])).toBe('80000');
+    expect(enquiryRate(cards[1])).toBe('100000');
+    fireEvent.click(within(cards[0]).getByRole('button', { name: /Saudia/ }));
+    expect(enquiryRate(cards[0])).toBe('90000');
+    expect(enquiryRate(cards[1])).toBe('100000');
+  });
+  it('sorts by the cheapest matching option, handles shared flight IDs, and leaves source data unchanged', () => {
+    const mixed: CmsPackage[] = [
+      { ...packages[0], options: [{ id: 'shared', airline: 'Saudia', rate: 150000, dates: ['2027-01-01'] }, { id: 'cheap', airline: 'IndiGo', rate: 80000, dates: [] }] },
+      { ...packages[1], options: [{ id: 'shared', airline: 'Saudia', rate: 100000, dates: ['2027-01-01'] }] },
+    ];
+    const snapshot = JSON.stringify(mixed);
+    expect(sortPackagesByPrice(mixed).map(p => p.id)).toEqual([mixed[0].id, mixed[1].id]);
+    expect(sortPackagesByPrice(mixed, 'Saudia').map(p => p.id)).toEqual([mixed[1].id, mixed[0].id]);
+    expect(sortPackagesByPrice(mixed, 'all', '2027-01-01').map(p => p.id)).toEqual([mixed[1].id, mixed[0].id]);
+    expect(sortPackagesByPrice(mixed, 'all', '2027-02-01')).toEqual([]);
+    expect(matchingFlightOptions(mixed[0])[0].rate).toBe(80000);
+    expect(JSON.stringify(mixed)).toBe(snapshot);
+  });
+});
