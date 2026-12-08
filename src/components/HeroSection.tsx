@@ -18,7 +18,7 @@ const HeroSection = ({ market = "bangalore" }: Props) => {
       <HeroBackdrop />
       <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <div className="max-w-[52rem] text-left">
-          <h1 className="mb-6 font-sans text-[clamp(1.625rem,7.8vw,2.5rem)] font-normal leading-[1.14] tracking-[-0.035em] text-[#171717] animate-fade-in-up sm:text-5xl sm:font-light lg:text-[5.5rem] lg:leading-[1.02] lg:tracking-[-0.05em]">
+          <h1 className="mb-6 font-sans text-[clamp(2rem,9.3vw,3rem)] font-normal leading-[1.12] tracking-[-0.045em] text-[#171717] animate-fade-in-up sm:text-5xl sm:font-light lg:text-[5.5rem] lg:leading-[1.02] lg:tracking-[-0.05em]">
             {market === "bangalore" ? (
               <>
                 <span className="block whitespace-nowrap">Umrah &amp; Hajj</span>
