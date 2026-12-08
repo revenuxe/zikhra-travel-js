@@ -1,40 +1,42 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { POST } from '../../app/api/lead-notifications/route';
-import { GET } from '../../app/api/cron/lead-notifications/route';
-
-const worker = vi.hoisted(() => ({ process: vi.fn() }));
-vi.mock('@/lib/lead-email.server', () => ({ processLeadNotifications: worker.process, NotificationConfigurationError: class extends Error {} }));
-const leadId = '03b6cbac-cb6e-4ea9-8d4e-a34b2c9fb0df';
-const request = (body: unknown, origin = 'https://www.zikhra.com') => new Request('https://www.zikhra.com/api/lead-notifications', { method: 'POST', headers: { origin, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-
-beforeEach(() => { worker.process.mockReset(); vi.spyOn(console, 'error').mockImplementation(()=>{}); });
-afterEach(() => { vi.unstubAllEnvs(); vi.restoreAllMocks(); });
-
-describe('email notification endpoints', () => {
-  it('accepts only a stored lead ID and does not reveal delivery or customer data', async () => {
-    worker.process.mockResolvedValue({ sent: 1 });
-    const response = await POST(request({ leadId }));
-    expect(response.status).toBe(202);
-    expect(await response.json()).toEqual({ accepted: true });
-    expect(worker.process).toHaveBeenCalledWith(leadId);
-  });
-  it('rejects arbitrary email payloads, invalid IDs and cross-origin requests', async () => {
-    expect((await POST(request({ leadId, to: 'another@example.com' }))).status).toBe(400);
-    expect((await POST(request({ leadId: 'bad' }))).status).toBe(400);
-    expect((await POST(request({ leadId }, 'https://untrusted.example'))).status).toBe(403);
-    expect(worker.process).not.toHaveBeenCalled();
-  });
-  it('returns a retry response instead of claiming an email was sent during an outage', async () => {
-    worker.process.mockRejectedValue(Error('unavailable'));
-    expect((await POST(request({ leadId }))).status).toBe(503);
-  });
-  it('protects the scheduled batch with the cron secret', async () => {
-    vi.stubEnv('CRON_SECRET', 'a-secret-with-at-least-32-characters');
-    expect((await GET(new Request('https://www.zikhra.com/api/cron/lead-notifications'))).status).toBe(401);
-    expect(worker.process).not.toHaveBeenCalled();
-    worker.process.mockResolvedValue({ claimed: 2, sent: 2, failed: 0 });
-    const response = await GET(new Request('https://www.zikhra.com/api/cron/lead-notifications', { headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } }));
-    expect(response.status).toBe(200);
-    expect(worker.process).toHaveBeenCalledWith(undefined, 50);
-  });
+﻿import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { POST } from '../../app/api/enquiries/route';
+const mail = vi.hoisted(() => ({ send: vi.fn() }));
+vi.mock('@/lib/lead-email.server', () => ({ sendLeadNotification: mail.send }));
+const lead = { id: '03b6cbac-cb6e-4ea9-8d4e-a34b2c9fb0df', name: ' Traveller ', phone: '9886285028', area: 'Bangalore', project_type: 'Umrah', message: 'Details', source: 'contact', package_id: null, package_name: null, flight_option_id: null, airline: null, sharing: null, preferred_departure: null, travellers: 2, price_per_adult: null };
+const fetchMock = vi.fn();
+const request = (body: unknown, origin='https://www.zikhra.com') => new Request('https://www.zikhra.com/api/enquiries', { method: 'POST', headers: { origin }, body: JSON.stringify(body) });
+beforeEach(() => { fetchMock.mockReset(); mail.send.mockReset(); vi.stubGlobal('fetch', fetchMock); vi.stubGlobal('AbortSignal', { timeout: () => new AbortController().signal }); vi.spyOn(console, 'error').mockImplementation(()=>{}); });
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+describe('enquiry submission API', () => {
+ it('saves validated enquiries before sending email, without a service key', async () => {
+  fetchMock.mockResolvedValue(new Response(null, { status: 201 })); mail.send.mockResolvedValue('email-id');
+  const response = await POST(request(lead));
+  expect(await response.json()).toEqual({ saved: true, emailSent: true });
+  expect(fetchMock.mock.calls[0][0]).toContain('/rest/v1/leads');
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body).name).toBe('Traveller');
+  expect(mail.send).toHaveBeenCalledWith(expect.objectContaining({ id: lead.id, phone: lead.phone }));
+ });
+ it('never sends email if the lead was not saved', async () => {
+  fetchMock.mockResolvedValue(Response.json({ code: 'failure' }, { status: 500 }));
+  expect((await POST(request(lead))).status).toBe(503);
+  expect(mail.send).not.toHaveBeenCalled();
+ });
+ it('preserves saved enquiries during an email failure', async () => {
+  fetchMock.mockResolvedValue(new Response(null, { status: 201 })); mail.send.mockRejectedValue(Error('offline'));
+  const response = await POST(request(lead));
+  expect(response.status).toBe(200);
+  expect(await response.json()).toEqual({ saved: true, emailSent: false });
+ });
+ it('rejects invalid fields, recipient overrides and untrusted origins', async () => {
+  expect((await POST(request({ ...lead, to: 'other@example.com' }))).status).toBe(400);
+  expect((await POST(request({ ...lead, phone: 'bad' }))).status).toBe(400);
+  expect((await POST(request(lead, 'https://bad.example'))).status).toBe(403);
+  expect(fetchMock).not.toHaveBeenCalled();
+ });
+ it('allows a retry of the same saved enquiry with the same provider idempotency key', async () => {
+  fetchMock.mockResolvedValue(Response.json({ code: '23505', message: 'duplicate key value violates unique constraint leads_pkey' }, { status: 409 }));
+  mail.send.mockResolvedValue('same-email-id');
+  expect((await POST(request(lead))).status).toBe(200);
+  expect(mail.send).toHaveBeenCalledWith(expect.objectContaining({ id: lead.id }));
+ });
 });

@@ -4,7 +4,6 @@ export type NotificationLead = Database['public']['Tables']['leads']['Row'];
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!);
 
 export function leadEmailContent(lead: NotificationLead) {
-  const received = new Date(lead.created_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' });
   const fields = [
     ['Name', lead.name], ['Phone', lead.phone], ['Email', lead.email],
     ['Departure city', lead.area], ['Journey', lead.project_type], ['Package', lead.package_name],
@@ -12,7 +11,7 @@ export function leadEmailContent(lead: NotificationLead) {
     ['Preferred departure', lead.preferred_departure || 'Flexible / to discuss'],
     ['Travellers', lead.travellers == null ? 'To discuss' : String(lead.travellers)],
     ['Indicative price per adult', lead.price_per_adult == null ? null : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(lead.price_per_adult)],
-    ['Source', lead.source || 'website'], ['Received (India time)', received], ['Enquiry ID', lead.id],
+    ['Source', lead.source || 'website'], ['Enquiry ID', lead.id],
   ].filter((pair): pair is [string, string] => pair[1] != null && pair[1] !== '');
   const subject = `New Zikhra enquiry: ${lead.name} — ${lead.package_name || lead.project_type || 'Travel enquiry'}`.replace(/[\r\n]/g, ' ').slice(0, 180);
   const text = ['New website enquiry — Zikhra Tours & Travels', '', ...fields.map(([key,value])=>`${key}: ${value}`), '', 'Message / travel requirements', lead.message || 'No additional message.', '', 'Manage enquiries: https://www.zikhra.com/admin/dashboard'].join('\n');

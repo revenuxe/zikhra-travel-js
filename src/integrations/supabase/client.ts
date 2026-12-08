@@ -1,9 +1,7 @@
 ﻿// Public browser connection for Zikhra Tours. Database access is controlled by RLS.
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
-
-const SUPABASE_URL = "https://plfpezgkkrmwknaqffux.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_iz7GcucAgm5DPvw8pu458w_12zeNQ4W";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '@/lib/supabase-public-config';
 
 // Import the supabase client like this:
 // import { supabase } from "@/integrations/supabase/client";

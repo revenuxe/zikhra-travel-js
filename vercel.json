@@ -1,20 +1,29 @@
 {
   "framework": "nextjs",
-  "crons": [
-    { "path": "/api/cron/lead-notifications", "schedule": "0 1 * * *" }
-  ],
   "redirects": [
     {
       "source": "/(.*)",
-      "has": [{ "type": "host", "value": "zikhra.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "zikhra.com"
+        }
+      ],
       "destination": "https://www.zikhra.com/$1",
       "permanent": true
     },
     {
       "source": "/(.*)",
       "has": [
-        { "type": "host", "value": "www.zikhra.com" },
-        { "type": "header", "key": "x-forwarded-proto", "value": "http" }
+        {
+          "type": "host",
+          "value": "www.zikhra.com"
+        },
+        {
+          "type": "header",
+          "key": "x-forwarded-proto",
+          "value": "http"
+        }
       ],
       "destination": "https://www.zikhra.com/$1",
       "permanent": true
