@@ -14,7 +14,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl rounded-[2rem] border border-black/10 bg-white px-6 py-10 shadow-[0_16px_45px_rgba(0,0,0,0.06)] sm:px-10 sm:py-12 lg:px-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.65fr_0.75fr_0.9fr_0.9fr] lg:gap-10">
           <div className="max-w-sm">
-            <Link href="/" className="inline-block"><img src={logo.src} alt="Zikhra Tours & Travels Bangalore" className="h-14 w-auto" /></Link>
+            <Link prefetch={false} href="/" className="inline-block"><img src={logo.src} alt="Zikhra Tours & Travels Bangalore" className="h-14 w-auto" /></Link>
             <p className="mt-6 font-sans text-sm leading-7 text-[#5e5e5e]"><><a href={`tel:${COMPANY.telephone}`} className="underline">{COMPANY.phone}</a><br /><a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{COMPANY.address}</a></></p>
 
             <nav aria-label="Follow Zikhra on social media" className="mt-5 flex items-center gap-3">
@@ -29,17 +29,17 @@ export default function Footer() {
           <FooterColumn title="Travel" links={studioLinks} />
           <div>
             <FooterColumn title="Services" links={serviceLinks} />
-            <Link href="/bangalore/services" className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Explore more services</Link>
+            <Link prefetch={false} href="/bangalore/services" className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Explore more services</Link>
           </div>
           <div>
             <h4 className="mb-5 font-sans text-sm font-medium text-[#171717]">Resources</h4>
-            <ul className="space-y-3">{resourceLinks.map((link) => <li key={link.label}><Link href={link.to} className={linkClass}>{link.label}</Link></li>)}</ul>
+            <ul className="space-y-3">{resourceLinks.map((link) => <li key={link.label}><Link prefetch={false} href={link.to} className={linkClass}>{link.label}</Link></li>)}</ul>
           </div>
         </div>
         <div className="my-10 h-px bg-black/10" />
         <div className="flex flex-col gap-4 font-sans text-xs text-[#777] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Zikhra Tours & Travels. All rights reserved.</p>
-          <div className="hide-scrollbar flex min-w-0 shrink-0 flex-nowrap gap-4 overflow-x-auto whitespace-nowrap pb-1 text-[11px] sm:gap-6 sm:text-xs"><Link href="/blog" className="hover:text-black">Blog</Link><Link href="/privacy" className="hover:text-black">Privacy Policy</Link><Link href="/terms" className="hover:text-black">Terms & Conditions</Link><Link href="/contact" className="hover:text-black">Contact</Link></div>
+          <div className="hide-scrollbar flex min-w-0 shrink-0 flex-nowrap gap-4 overflow-x-auto whitespace-nowrap pb-1 text-[11px] sm:gap-6 sm:text-xs"><Link prefetch={false} href="/blog" className="hover:text-black">Blog</Link><Link prefetch={false} href="/privacy" className="hover:text-black">Privacy Policy</Link><Link prefetch={false} href="/terms" className="hover:text-black">Terms & Conditions</Link><Link prefetch={false} href="/contact" className="hover:text-black">Contact</Link></div>
         </div>
       </div>
     </footer>
@@ -47,6 +47,6 @@ export default function Footer() {
 }
 
 function FooterColumn({ title, links }: { title: string; links: { label: string; to: string }[] }) {
-  return <div><h4 className="mb-5 font-sans text-sm font-medium text-[#171717]">{title}</h4><ul className="space-y-3">{links.map((link) => <li key={link.label}><Link href={link.to} className={linkClass}>{link.label}</Link></li>)}</ul></div>;
+  return <div><h4 className="mb-5 font-sans text-sm font-medium text-[#171717]">{title}</h4><ul className="space-y-3">{links.map((link) => <li key={link.label}><Link prefetch={false} href={link.to} className={linkClass}>{link.label}</Link></li>)}</ul></div>;
 }
 

@@ -232,12 +232,9 @@
 .navigation-loader {
   position: fixed;
   z-index: 200;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.42);
-  backdrop-filter: blur(2px);
+  top: 5.5rem;
+  right: 1rem;
+  pointer-events: none;
   animation: nav-overlay-in 180ms ease-out both;
 }
 

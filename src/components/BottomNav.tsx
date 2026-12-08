@@ -60,7 +60,7 @@ const BottomNav = () => {
           const isActive = navActive(pathname, item.to);
 
           return (
-            <Link key={`${item.label}-${item.to}`} href={item.to} className="flex flex-col items-center py-1 px-3 group">
+            <Link key={`${item.label}-${item.to}`} href={item.to} prefetch={item.to === packagesTo} className="flex flex-col items-center py-1 px-3 group">
               <Icon className={`w-5 h-5 transition-colors ${isActive ? "text-gold" : "text-muted-foreground group-hover:text-gold"}`} />
               <span
                 className={`text-[10px] font-sans mt-1 transition-colors ${isActive ? "text-gold" : "text-muted-foreground group-hover:text-gold"}`}
