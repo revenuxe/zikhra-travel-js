@@ -43,13 +43,14 @@ describe('package selection and prices', () => {
     expect(screen.getByRole('button', { name: 'All', exact: true })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getAllByRole('heading', { level: 3 }).map(el => el.textContent)).toEqual(packages.map(p => p.name));
     const selection = screen.getByLabelText('Package selection');
-    expect(within(selection).getAllByRole('button').map(el => el.textContent)).toEqual(['All', ...packages.map(p => p.name)]);
+    expect(within(selection).getAllByRole('link').map(el => el.textContent)).toEqual(packages.map(p => p.name));
+    expect(within(selection).getAllByRole('link')[0]).toHaveAttribute('href', `/bangalore/packages/${packages[0].slug}`);
   });
-  it('selects one package, then restores every card with All', () => {
-    render(<PackageExplorer initialCategory="classic" initialCatalogue={catalogue} />);
-    fireEvent.click(screen.getByRole('button', { name: packages[2].name, exact: true }));
+  it('links packages to their own pages, and All restores every card from a focused view', () => {
+    render(<PackageExplorer initialCategory="classic" initialPackageId={packages[2].id} initialCatalogue={catalogue} />);
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
-    expect(window.location.search).toContain(packages[2].slug);
+    const selection = screen.getByLabelText('Package selection');
+    expect(within(selection).getByRole('link', { name: packages[2].name, exact: true })).toHaveAttribute('href', `/bangalore/packages/${packages[2].slug}`);
     fireEvent.click(screen.getByRole('button', { name: 'All', exact: true }));
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
     expect(window.location.search).toBe('');

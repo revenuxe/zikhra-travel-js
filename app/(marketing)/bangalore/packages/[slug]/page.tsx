@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getProjectTypeBySlug, projectTypes } from "@/lib/project-types-data";
+import PackageDetail from "@/views/marketing/PackageDetail";
 import PackageExplorer from "@/views/marketing/PackageExplorer";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import { getPublicTravelCatalogue } from "@/lib/travel-cms-server";
@@ -32,7 +33,7 @@ export default async function PackageRoute({ params }: Props) {
   const catalogue = await getPublicTravelCatalogue();
   const pkg = catalogue?.packages.find(pkg => pkg.slug === slug);
   if (!item && !pkg && catalogue) notFound();
-  if (!item && !pkg) return <PackageExplorer initialPackageSlug={slug} />;
+  if (!item && !pkg) return <PackageDetail slug={slug} />;
   const category = pkg ? catalogue!.categories.find(category => category.id === pkg.category_id)?.slug || "all" : categoryMap[slug] || "all";
   const title = pkg?.name || item!.title;
   const description = pkg?.description || item!.metaDesc;
@@ -40,6 +41,6 @@ export default async function PackageRoute({ params }: Props) {
   return <>
     <SeoJsonLd id="package-breadcrumb" json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Packages", path: "/bangalore/packages" }, { name: title, path }]))} />
     <SeoJsonLd id="package-service" json={toJsonLd(localServiceSchema({ name: title, description, path, serviceType: "Travel package planning" }))} />
-    <PackageExplorer initialCategory={category} initialPackageId={pkg?.id} initialCatalogue={catalogue} />
+    {pkg ? <PackageDetail slug={pkg.slug} initialCatalogue={catalogue} /> : <PackageExplorer initialCategory={category} initialCatalogue={catalogue} />}
   </>;
 }
