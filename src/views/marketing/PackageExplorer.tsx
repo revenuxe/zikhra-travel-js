@@ -18,7 +18,7 @@ const money = (n: number) => new Intl.NumberFormat("en-IN", { style: "currency",
 const dateLabel = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const field = "mt-1 w-full rounded-xl border border-black/10 bg-white p-2.5 text-sm text-[#171717] focus:ring-2 focus:ring-gold/40";
 function DepartureOption({ date, seats }: { date: string; seats?: number }) {
-  return <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-left"><span className="whitespace-nowrap">{dateLabel(date)}</span>{seats !== undefined && <span className={"inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium " + (seats === 0 ? "bg-black/5 text-black/60" : "bg-emerald-50 text-emerald-800")}><Users size={13} aria-hidden="true" />{seats === 0 ? "Sold out" : seats + (seats === 1 ? " seat available" : " seats available")}</span>}</span>;
+  return <span className="flex w-full min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 pr-2 text-left"><span className="whitespace-nowrap">{dateLabel(date)}</span>{seats !== undefined && <span className={"inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-medium " + (seats === 0 ? "bg-black/5 text-black/60" : "bg-emerald-50 text-emerald-800")}><Users size={13} aria-hidden="true" />{seats === 0 ? "Sold out" : seats + (seats === 1 ? " seat available" : " seats available")}</span>}</span>;
 }
 function FlightOptions({ options, selected, onSelect }: { options: FlightOption[]; selected: string; onSelect: (id: string) => void }) {
   const row = useRef<HTMLDivElement>(null);
