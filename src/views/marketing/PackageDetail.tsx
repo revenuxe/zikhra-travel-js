@@ -67,7 +67,7 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
     <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#152e25]">
       <img src={pkg.image_url} srcSet={serviceImageSrcSet(pkg.image_url)} sizes="(min-width: 1200px) 1152px, 100vw" width={1200} height={650} fetchPriority="high" decoding="async" alt={pkg.image_alt} className="absolute inset-0 -z-20 h-full w-full object-cover"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#091e16]/95 via-[#091e16]/50 to-[#091e16]/10"/>
-      <div className="flex min-h-80 flex-col justify-end p-6 text-white sm:min-h-96 sm:p-10"><span className="mb-4 w-fit rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs backdrop-blur-sm">{category?.name || 'Zikhra journeys'}</span><h1 className="max-w-3xl font-display text-4xl leading-tight sm:text-6xl">{pkg.name}</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{pkg.description}</p></div>
+      <div className="flex min-h-80 flex-col justify-end p-6 text-white sm:min-h-96 sm:p-10"><span className="mb-4 w-fit rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs backdrop-blur-sm">{category?.name || 'Zikhra journeys'}</span><h1 className="max-w-full whitespace-nowrap font-display text-[clamp(1rem,5.5vw,2.5rem)] leading-tight sm:text-[clamp(1.5rem,4.5vw,3.75rem)]">{pkg.name}</h1><p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">{pkg.description}</p></div>
     </section>
     <div className="mt-5 grid min-w-0 grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.85fr)] lg:gap-8">
       <div className="order-last min-w-0 space-y-5 lg:order-first">
