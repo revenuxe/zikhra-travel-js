@@ -5,7 +5,7 @@ import Providers from "./providers";
 
 import { DEFAULT_OG_IMAGE_PATH, pageOpenGraph, SITE_NAME, SITE_URL, twitterSummaryLarge } from "@/lib/seo";
 
-const defaultTitle = "Travel Agency in Bangalore | Umrah & Holidays | Zikhra";
+const defaultTitle = "Travel Agency in Bangalore | Zikhra Tours & Travels";
 const defaultDescription =
   "Plan Umrah, Hajj enquiries, India holidays, international trips and corporate travel with Zikhra in Bengaluru. WhatsApp us for a personalised travel quote.";
 
