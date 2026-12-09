@@ -1,2 +1,9 @@
 @import "../src/app/globals.css";
 
+/* Use the requested compact scale consistently across mobile pages and portals. */
+@media screen and (max-width: 767px) {
+  html {
+    zoom: 0.8;
+  }
+}
+
