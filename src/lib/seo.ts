@@ -95,7 +95,7 @@ export function organizationSchema() {
     "@id": absoluteUrl("/#organization"),
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),
+    logo: absoluteUrl("/travel/zikhra-travel-company-logo.webp"),
     telephone: COMPANY.telephone,
     address: { "@type": "PostalAddress", streetAddress: COMPANY.streetAddress, addressLocality: COMPANY.city, addressRegion: COMPANY.region, postalCode: COMPANY.postalCode, addressCountry: "IN" },  };
 }
@@ -106,7 +106,7 @@ export function localBusinessSchema() {
     "@type": "TravelAgency",
     "@id": absoluteUrl("/#travel-agency"),
     name: SITE_NAME,
-    url: SITE_URL,    logo: absoluteUrl("/travel/zikhra-travel-logo.svg"),
+    url: SITE_URL,    logo: absoluteUrl("/travel/zikhra-travel-company-logo.webp"),
     telephone: COMPANY.telephone,
     address: { "@type": "PostalAddress", streetAddress: COMPANY.streetAddress, addressLocality: COMPANY.city, addressRegion: COMPANY.region, postalCode: COMPANY.postalCode, addressCountry: "IN" },    image: DEFAULT_OG_IMAGE,
     description: "Umrah packages, Hajj enquiries and family travel planning from HBR Layout, Nagavara, Bengaluru.",

@@ -27,7 +27,7 @@ export default function Header() {
   return <header className="fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur-xl">
     <div className="relative z-30 mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-6 bg-white/95 px-5 sm:h-[88px] sm:px-10 lg:px-16">
       <Link href={base || "/"} prefetch={false} aria-label={religious ? "Zikhra Umrah and Hajj home" : "Zikhra home"} className="shrink-0">
-        <img src="/travel/zikhra-travel-logo.svg" alt="Zikhra Tours & Travels" width={150} height={54} className="h-auto w-[132px] sm:w-[150px]" />
+        <img src="/travel/zikhra-travel-company-logo.webp" alt="Zikhra - The Travel Company" width={1080} height={410} className="h-auto w-[150px] sm:w-[170px]" />
       </Link>
       <nav aria-label="Page navigation" className="hidden items-center gap-7 text-sm text-[#51604e] md:flex">
         {links.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className="whitespace-nowrap py-3 transition-colors hover:text-[#1d3b2a] aria-[current=page]:text-[#1d3b2a]">{link.label}</Link>)}

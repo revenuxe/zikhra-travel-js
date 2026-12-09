@@ -3,7 +3,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
 import { COMPANY, MAPS_URL } from "@/lib/company";
-const logo = { src: "/travel/zikhra-travel-logo.svg" };
+const logo = { src: "/travel/zikhra-travel-company-logo.webp" };
 
 const studioLinks = [{ label: "About Us", to: "/about" }, { label: "Packages", to: "/religious/umrah-hajj/packages" }, { label: "Destinations", to: "/religious/umrah-hajj/destinations/makkah" }, { label: "Contact", to: "/contact" }];
 const serviceLinks = [{ label: "Umrah Packages", to: "/religious/umrah-hajj/packages/umrah" }, { label: "Hajj Enquiries", to: "/religious/umrah-hajj/services/hajj-enquiries" }, { label: "Family Umrah", to: "/religious/umrah-hajj/packages/family-umrah" }, { label: "Ramadan Umrah", to: "/religious/umrah-hajj/services/ramadan-umrah" }];
@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl rounded-[2rem] border border-black/10 bg-white px-6 py-10 shadow-[0_16px_45px_rgba(0,0,0,0.06)] sm:px-10 sm:py-12 lg:px-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.65fr_0.75fr_0.9fr_0.9fr] lg:gap-10">
           <div className="max-w-sm">
-            <Link prefetch={false} href="/" className="inline-block"><img src={logo.src} alt="Zikhra Tours & Travels Bangalore" className="h-14 w-auto" /></Link>
+            <Link prefetch={false} href="/" className="inline-block"><img src={logo.src} alt="Zikhra - The Travel Company, Bangalore" width={1080} height={410} className="h-auto w-[190px] max-w-full" /></Link>
             <p className="mt-6 font-sans text-sm leading-7 text-[#5e5e5e]"><><a href={`tel:${COMPANY.telephone}`} className="underline">{COMPANY.phone}</a><br /><a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{COMPANY.address}</a></></p>
 
             <nav aria-label="Follow Zikhra on social media" className="mt-5 flex items-center gap-3">
