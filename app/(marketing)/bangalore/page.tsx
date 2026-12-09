@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   title: seoTitle(title),
   description,
   keywords,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/bangalore" },
   openGraph: pageOpenGraph({
     title,
     description,

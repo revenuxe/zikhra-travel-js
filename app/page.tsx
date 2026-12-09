@@ -17,9 +17,9 @@ import { BANGALORE_CORE_KEYWORDS, BANGALORE_COST_KEYWORDS, BANGALORE_SERVICE_KEY
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
-const homeTitle = "Umrah & Hajj Packages in Bangalore | Zikhra Tours & Travels";
+const homeTitle = "Umrah, Holidays & Corporate Travel | Zikhra Tours & Travels";
 const homeDescription =
-  "Explore Umrah packages, Hajj guidance and family travel from HBR Layout, Bengaluru. Call Zikhra on +91 9886285028 for availability and quotations.";
+  "Plan Umrah and Hajj journeys, domestic holidays, international escapes and corporate travel with Zikhra Tours & Travels in Bengaluru. Get a personalised travel quotation.";
 
 
 
