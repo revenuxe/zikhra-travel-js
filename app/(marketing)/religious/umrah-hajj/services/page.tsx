@@ -44,7 +44,7 @@ export default function BangaloreServicesPage() {
         json={toJsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Bangalore", path: "/bangalore" },
+            { name: "Bangalore", path: "/religious/umrah-hajj" },
             { name: "Services", path: "/religious/umrah-hajj/services" },
           ]),
         )}
@@ -67,7 +67,7 @@ export default function BangaloreServicesPage() {
             services.map((service) => ({
               name: `${service.title} in Bangalore`,
               description: service.description,
-              path: `/bangalore/services/${service.id}`,
+              path: `/religious/umrah-hajj/services/${service.id}`,
             })),
           ),
         )}

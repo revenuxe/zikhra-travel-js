@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!area) return { title: "Area Not Found" };
   const title = `Umrah & Hajj Tours from ${area.name}, Bangalore | Zikhra`;
   const description = `Explore Umrah packages and Hajj guidance from ${area.name}, Bangalore. Compare departures and flights with Zikhra Tours & Travels in Bengaluru.`;
-  const path = `/bangalore/${area.slug}`;
+  const path = `/religious/umrah-hajj/${area.slug}`;
   const keywords = areaSeoKeywords(area.name);
   return {
     title: seoTitle(title),
@@ -60,8 +60,8 @@ export default async function BangaloreAreaPage({ params }: Props) {
         json={toJsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Bangalore", path: "/bangalore" },
-            { name: area.name, path: `/bangalore/${area.slug}` },
+            { name: "Bangalore", path: "/religious/umrah-hajj" },
+            { name: area.name, path: `/religious/umrah-hajj/${area.slug}` },
           ]),
         )}
       />
@@ -71,7 +71,7 @@ export default async function BangaloreAreaPage({ params }: Props) {
           webPageSchema({
             name: `Umrah & Hajj Tours from ${area.name}, Bangalore`,
             description: area.description.split(/\n\n+/)[0],
-            path: `/bangalore/${area.slug}`,
+            path: `/religious/umrah-hajj/${area.slug}`,
             keywords: areaSeoKeywords(area.name),
           }),
         )}
@@ -82,7 +82,7 @@ export default async function BangaloreAreaPage({ params }: Props) {
           localServiceSchema({
             name: `Umrah & Hajj travel from ${area.name}, Bangalore`,
             description: area.description.split(/\n\n+/)[0],
-            path: `/bangalore/${area.slug}`,
+            path: `/religious/umrah-hajj/${area.slug}`,
             areaServed: [area.name, "Bangalore", "Bengaluru"],
             serviceType: "Umrah and Hajj travel planning",
           }),

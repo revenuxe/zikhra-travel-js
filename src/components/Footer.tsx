@@ -5,14 +5,14 @@ import { Facebook, Instagram } from "lucide-react";
 import { COMPANY, MAPS_URL } from "@/lib/company";
 const logo = { src: "/travel/zikhra-travel-logo.svg" };
 
-const studioLinks = [{ label: "About Us", to: "/about" }, { label: "Packages", to: "/bangalore/packages" }, { label: "Destinations", to: "/bangalore/destinations/makkah" }, { label: "Contact", to: "/contact" }];
-const serviceLinks = [{ label: "Umrah Packages", to: "/bangalore/services/umrah-packages" }, { label: "Hajj Enquiries", to: "/bangalore/services/hajj-enquiries" }, { label: "Family Umrah", to: "/bangalore/services/family-umrah" }, { label: "Ramadan Umrah", to: "/bangalore/services/ramadan-umrah" }];
-const resourceLinks = [{ label: "Travel Package Guide", to: "/bangalore/travel-package-guide" }, { label: "Umrah Cost", to: "/umrah-package-guide-bangalore" }, { label: "Family Umrah Cost", to: "/family-umrah-package-guide-bangalore" }, { label: "Travel Journal", to: "/blog" }];
+const studioLinks = [{ label: "About Us", to: "/about" }, { label: "Packages", to: "/religious/umrah-hajj/packages" }, { label: "Destinations", to: "/religious/umrah-hajj/destinations/makkah" }, { label: "Contact", to: "/contact" }];
+const serviceLinks = [{ label: "Umrah Packages", to: "/religious/umrah-hajj/packages/umrah" }, { label: "Hajj Enquiries", to: "/religious/umrah-hajj/services/hajj-enquiries" }, { label: "Family Umrah", to: "/religious/umrah-hajj/packages/family-umrah" }, { label: "Ramadan Umrah", to: "/religious/umrah-hajj/services/ramadan-umrah" }];
+const resourceLinks = [{ label: "Travel Package Guide", to: "/religious/umrah-hajj/travel-package-guide" }, { label: "Umrah Cost", to: "/religious/umrah-hajj/umrah-package-guide" }, { label: "Family Umrah Cost", to: "/religious/umrah-hajj/family-umrah-package-guide" }, { label: "Travel Journal", to: "/blog" }];
 const linkClass = "font-sans text-sm leading-relaxed text-[#666] transition-colors hover:text-black";
 
 export default function Footer() {
   const pathname = usePathname() || "";
-  const religious = pathname.startsWith("/religious/") || pathname.startsWith("/bangalore");
+  const religious = pathname.startsWith("/religious/umrah-hajj");
   const base = religious ? "/religious/umrah-hajj" : "";
   const travelLinks = religious ? studioLinks.map(link => ({...link,to:link.to === "/about" || link.to === "/contact" ? base + link.to : link.to})) : [{label:"About us",to:"/about"},{label:"Services",to:"/services"},{label:"Explore destinations",to:"/#destinations"},{label:"Contact",to:"/contact"}];
   const visibleResources = religious ? resourceLinks : [{label:"Travel journal",to:"/blog"},{label:"Plan your journey",to:"/contact"},{label:"About Zikhra",to:"/about"},{label:"Travel services",to:"/services"}];

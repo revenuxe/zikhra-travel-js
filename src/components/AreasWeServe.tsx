@@ -15,7 +15,7 @@ const AreasWeServe = ({ market = "bangalore" }: Props) => {
 
   const displayAreas = useMemo(
     () =>
-      bangaloreAreas.map((a) => ({ name: a.name, slug: a.slug, hrefBase: "/bangalore" as const })),
+      bangaloreAreas.map((a) => ({ name: a.name, slug: a.slug, hrefBase: "/religious/umrah-hajj" as const })),
     [],
   );
 
@@ -32,7 +32,7 @@ const AreasWeServe = ({ market = "bangalore" }: Props) => {
         <p className="font-sans text-muted-foreground text-sm">{copy.areasSectionSub}</p>
         <p className="font-sans text-muted-foreground text-xs mt-3 max-w-md mx-auto leading-relaxed">
           Compare{" "}
-          <Link href="/bangalore/travel-package-guide" className="text-gold hover:underline">
+          <Link href="/religious/umrah-hajj/travel-package-guide" className="text-gold hover:underline">
             Bangalore travel package costs
           </Link>{" "}
           or explore{" "}
@@ -74,7 +74,7 @@ const AreasWeServe = ({ market = "bangalore" }: Props) => {
         </button>
       </div>
       <div className="mt-7 text-center">
-        <Link href="/bangalore/locations" className="inline-flex items-center gap-2 rounded-[1rem] bg-[#171717] px-6 py-4 font-sans text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_12px_24px_rgba(0,0,0,0.16)]">
+        <Link href="/religious/umrah-hajj/locations" className="inline-flex items-center gap-2 rounded-[1rem] bg-[#171717] px-6 py-4 font-sans text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_12px_24px_rgba(0,0,0,0.16)]">
           Explore more locations <ArrowUpRight className="h-4 w-4" />
         </Link>
       </div>

@@ -9,7 +9,7 @@ export default function Header() {
   const pathname = usePathname() || "";
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
-  const religious = pathname.startsWith("/religious/") || pathname.startsWith("/bangalore");
+  const religious = pathname.startsWith("/religious/umrah-hajj");
   const base = religious ? "/religious/umrah-hajj" : "";
   const links = [
     { label: "About", href: base + "/about" },

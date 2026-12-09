@@ -9,7 +9,7 @@ import InteriorCostGuideView from "@/views/marketing/InteriorCostGuideView";
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
-const config = getCostGuideConfig("all", "all", "/travel-package-guide");
+const config = getCostGuideConfig("bangalore", "all", "/religious/umrah-hajj/travel-package-guide");
 
 export const metadata: Metadata = {
   title: seoTitle(config.title),
@@ -20,19 +20,25 @@ export const metadata: Metadata = {
     title: config.title,
     description: config.description,
     path: config.canonicalPath,
-    imageAlt: "Umrah package planning by Zikhra",
+    imageAlt: "Travel package guide from Bangalore by Zikhra",
   }),
   twitter: twitterSummaryLarge(config.title, config.description),
 };
 
-export default function InteriorDesignCostPage() {
+export default function BangaloreInteriorDesignCostPage() {
   return (
     <>
       <SeoJsonLd
-        id="interior-cost-breadcrumb"
-        json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Travel Package Guide", path: config.canonicalPath }]))}
+        id="bangalore-interior-cost-breadcrumb"
+        json={toJsonLd(
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Bangalore", path: "/religious/umrah-hajj" },
+            { name: "Travel Package Guide Bangalore", path: config.canonicalPath },
+          ]),
+        )}
       />
-      <SeoJsonLd id="interior-cost-faq" json={toJsonLd(faqPageSchema(config.faqs))} />
+      <SeoJsonLd id="bangalore-interior-cost-faq" json={toJsonLd(faqPageSchema(config.faqs))} />
       <InteriorCostGuideView config={config} />
     </>
   );

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default async function AllPagesRoute() {
   const sections = getStaticSiteIndexSections();
   const catalogue = await getPublicTravelCatalogue();
-  if (catalogue?.packages.length) sections.splice(1, 0, { title: "Published packages", links: catalogue.packages.map(pkg => ({ label: pkg.name, href: `/bangalore/packages/${pkg.slug}` })) });
+  if (catalogue?.packages.length) sections.splice(1, 0, { title: "Published packages", links: catalogue.packages.map(pkg => ({ label: pkg.name, href: `/religious/umrah-hajj/packages/${pkg.slug}` })) });
 
   let blogSection: SiteIndexSection | null = {
     title: "Blog posts",

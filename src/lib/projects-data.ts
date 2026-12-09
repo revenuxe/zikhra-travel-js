@@ -1,5 +1,5 @@
 
-/** Bangalore funnel copy with real neighbourhoods for /bangalore/journeys. */
+/** Bangalore funnel copy with real neighbourhoods for /religious/umrah-hajj/journeys. */
 export type ProjectBangaloreCopy = {
   location: string;
   description: string;

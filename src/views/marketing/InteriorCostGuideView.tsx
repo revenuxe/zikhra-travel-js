@@ -12,8 +12,8 @@ type Props = {
 };
 
 export default function InteriorCostGuideView({ config }: Props) {
-  const servicesPath = "/bangalore/services";
-  const projectTypeBase = "/bangalore/packages";
+  const servicesPath = "/religious/umrah-hajj/services";
+  const projectTypeBase = "/religious/umrah-hajj/packages";
 
   return (
     <div className="min-h-screen bg-background">

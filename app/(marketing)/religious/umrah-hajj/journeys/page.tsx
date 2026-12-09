@@ -26,11 +26,11 @@ export const metadata: Metadata = {
     BANGALORE_CORE_KEYWORDS,
     BANGALORE_SERVICE_KEYWORDS,
   ),
-  alternates: { canonical: "/bangalore/journeys" },
+  alternates: { canonical: "/religious/umrah-hajj/journeys" },
   openGraph: pageOpenGraph({
     title,
     description,
-    path: "/bangalore/journeys",
+    path: "/religious/umrah-hajj/journeys",
     imageUrl: DEFAULT_OG_IMAGE_PATH,
     imageAlt: "Illustrative Umrah and travel itineraries from Bangalore",
   }),
@@ -45,8 +45,8 @@ export default function BangaloreProjectsPage() {
         json={toJsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Bangalore", path: "/bangalore" },
-            { name: "Projects", path: "/bangalore/journeys" },
+            { name: "Bangalore", path: "/religious/umrah-hajj" },
+            { name: "Projects", path: "/religious/umrah-hajj/journeys" },
           ]),
         )}
       />

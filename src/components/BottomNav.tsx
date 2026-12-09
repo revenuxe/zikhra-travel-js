@@ -12,17 +12,17 @@ type NavItem =
 
 function navActive(pathname: string, itemTo: string): boolean {
   if (itemTo === "/") return pathname === "/";
-  if (itemTo === "/bangalore") return pathname === "/bangalore" || pathname.startsWith("/bangalore/");
+  if (itemTo === "/religious/umrah-hajj") return pathname === "/religious/umrah-hajj" || pathname.startsWith("/religious/umrah-hajj/");
   return pathname === itemTo || pathname.startsWith(`${itemTo}/`);
 }
 
 const BottomNav = () => {
   const pathname = usePathname() ?? "";
 
-  const religious = pathname.startsWith("/religious/") || pathname.startsWith("/bangalore");
+  const religious = pathname.startsWith("/religious/umrah-hajj");
   const homeTo = religious ? "/religious/umrah-hajj" : "/";
-  const projectsTo = "/bangalore/journeys";
-  const packagesTo = "/bangalore/packages";
+  const projectsTo = "/religious/umrah-hajj/journeys";
+  const packagesTo = "/religious/umrah-hajj/packages";
 
   const navItems: NavItem[] = [
     { icon: Home, label: "Home", to: homeTo },

@@ -43,11 +43,11 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
     if (clean.href !== window.location.href) window.history.replaceState(window.history.state, '', clean.pathname + clean.search + clean.hash);
   }, [slug]);
 
-  if (!pkg) return <><Header/><main className="mx-auto min-h-[60vh] max-w-3xl px-5 pb-16 pt-36"><Link href="/bangalore/packages" className="text-sm underline">Back to packages</Link><h1 className="mt-6 font-display text-3xl">{catalogue.loading ? 'Loading your journey…' : catalogue.error ? 'Unable to load this package' : 'Package unavailable'}</h1><p className="mt-3 text-sm text-muted-foreground">{catalogue.error || (!catalogue.loading ? 'Explore our current packages or speak with Zikhra for help planning your journey.' : 'Your package details will appear shortly.')}</p>{catalogue.error&&<button onClick={()=>window.location.reload()} className="mt-5 underline">Retry</button>}</main><Footer/></>;
+  if (!pkg) return <><Header/><main className="mx-auto min-h-[60vh] max-w-3xl px-5 pb-16 pt-36"><Link href="/religious/umrah-hajj/packages" className="text-sm underline">Back to packages</Link><h1 className="mt-6 font-display text-3xl">{catalogue.loading ? 'Loading your journey…' : catalogue.error ? 'Unable to load this package' : 'Package unavailable'}</h1><p className="mt-3 text-sm text-muted-foreground">{catalogue.error || (!catalogue.loading ? 'Explore our current packages or speak with Zikhra for help planning your journey.' : 'Your package details will appear shortly.')}</p>{catalogue.error&&<button onClick={()=>window.location.reload()} className="mt-5 underline">Retry</button>}</main><Footer/></>;
 
   const options = matchingFlightOptions(pkg);
   const option = options.find(item => item.id === flightId) || options[0];
-  if (!option) return <><Header/><main className="px-5 pb-16 pt-36"><h1 className="font-display text-3xl">Package options unavailable</h1><Link href="/bangalore/packages" className="mt-5 inline-block underline">Explore packages</Link></main><Footer/></>;
+  if (!option) return <><Header/><main className="px-5 pb-16 pt-36"><h1 className="font-display text-3xl">Package options unavailable</h1><Link href="/religious/umrah-hajj/packages" className="mt-5 inline-block underline">Explore packages</Link></main><Footer/></>;
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const dates = option.dates.filter(date => date >= today).sort();
   const selectedDate = dates.includes(departure) ? departure : dates[0];
@@ -63,7 +63,7 @@ export default function PackageDetail({ slug, initialCatalogue }: { slug: string
   const panel = 'min-w-0 max-w-full [overflow-wrap:anywhere] rounded-3xl border border-[#ddd5c7] bg-white p-5 shadow-[0_4px_20px_rgba(55,43,23,0.05)] sm:p-7';
 
   return <><Header/><main className="bg-[#f8f8f6] pb-32 pt-28 text-[#171717] lg:pb-16"><div className="mx-auto w-full min-w-0 max-w-6xl px-4 sm:px-6">
-    <Link href={`/bangalore/packages${category ? `?journey=${category.slug}` : ''}`} className="mb-5 inline-flex items-center gap-2 text-xs text-black/60"><ArrowLeft size={14}/>All {category?.name || 'packages'}</Link>
+    <Link href={`/religious/umrah-hajj/packages${category ? `?journey=${category.slug}` : ''}`} className="mb-5 inline-flex items-center gap-2 text-xs text-black/60"><ArrowLeft size={14}/>All {category?.name || 'packages'}</Link>
     <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#152e25]">
       <img src={pkg.image_url} srcSet={serviceImageSrcSet(pkg.image_url)} sizes="(min-width: 1200px) 1152px, 100vw" width={1200} height={650} fetchPriority="high" decoding="async" alt={pkg.image_alt} className="absolute inset-0 -z-20 h-full w-full object-cover"/>
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#091e16]/95 via-[#091e16]/50 to-[#091e16]/10"/>

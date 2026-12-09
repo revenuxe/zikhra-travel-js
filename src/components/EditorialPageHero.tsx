@@ -26,7 +26,7 @@ export default function EditorialPageHero({ title, description, meta, showCta = 
           {meta ? <div className="mt-5 font-sans text-sm text-[#5b5b5b]">{meta}</div> : null}
           {showCta ? <div className="mt-8 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center"><Link href="/religious/umrah-hajj/contact" className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-lg bg-[#171717] px-2 py-3.5 text-center font-sans text-xs font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_12px_24px_rgba(0,0,0,0.16)] active:translate-y-0 sm:gap-2 sm:px-5 sm:text-sm">
             Get Free Consultation <ArrowUpRight className="h-4 w-4" />
-          </Link><Link href="/bangalore/packages" className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-lg border border-black/20 bg-white/60 px-2 py-3.5 text-center font-sans text-xs font-medium text-[#171717] transition-colors hover:bg-white sm:gap-2 sm:px-4 sm:text-sm">Explore Packages<ArrowUpRight size={16}/></Link></div> : null}
+          </Link><Link href="/religious/umrah-hajj/packages" className="inline-flex min-w-0 items-center justify-center gap-1.5 rounded-lg border border-black/20 bg-white/60 px-2 py-3.5 text-center font-sans text-xs font-medium text-[#171717] transition-colors hover:bg-white sm:gap-2 sm:px-4 sm:text-sm">Explore Packages<ArrowUpRight size={16}/></Link></div> : null}
         </div>
       </div>
     </section>

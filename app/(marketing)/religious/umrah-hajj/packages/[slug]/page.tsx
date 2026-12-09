@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!item && !pkg && catalogue) return { title: "Package not found", robots: { index: false } };
   const title = pkg ? `${pkg.name} from ${pkg.departure_city}` : item?.metaTitle || "Travel Packages from Bangalore";
   const description = pkg ? `${pkg.description}. ${pkg.destinations}. ${pkg.sharing}. Compare airline prices and departure batches; final availability confirmed by Zikhra.`.slice(0, 160) : item?.metaDesc || "Compare Zikhra travel packages, flights and departure batches. Contact our Bengaluru team for booking assistance.";
-  const path = `/bangalore/packages/${slug === "group-umrah" ? "family-umrah" : slug}`;
+  const path = `/religious/umrah-hajj/packages/${slug === "group-umrah" ? "family-umrah" : slug}`;
   return { title: seoTitle(title), description, alternates: { canonical: path }, openGraph: pageOpenGraph({ title, description, path, imageUrl: pkg?.image_url || item?.heroImage, imageAlt: pkg?.image_alt || item?.title }), twitter: twitterSummaryLarge(title, description, pkg?.image_url || item?.heroImage) };
 }
 export default async function PackageRoute({ params }: Props) {
@@ -37,9 +37,9 @@ export default async function PackageRoute({ params }: Props) {
   const category = pkg ? catalogue!.categories.find(category => category.id === pkg.category_id)?.slug || "all" : categoryMap[slug] || "all";
   const title = pkg?.name || item!.title;
   const description = pkg?.description || item!.metaDesc;
-  const path = `/bangalore/packages/${slug}`;
+  const path = `/religious/umrah-hajj/packages/${slug}`;
   return <>
-    <SeoJsonLd id="package-breadcrumb" json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Packages", path: "/bangalore/packages" }, { name: title, path }]))} />
+    <SeoJsonLd id="package-breadcrumb" json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Packages", path: "/religious/umrah-hajj/packages" }, { name: title, path }]))} />
     <SeoJsonLd id="package-service" json={toJsonLd(localServiceSchema({ name: title, description, path, serviceType: "Travel package planning" }))} />
     {pkg ? <PackageDetail slug={pkg.slug} initialCatalogue={catalogue} /> : <PackageExplorer initialCategory={category} initialCatalogue={catalogue} />}
   </>;

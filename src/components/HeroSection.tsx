@@ -43,7 +43,7 @@ const HeroSection = ({ market = "bangalore" }: Props) => {
             <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/bangalore/packages"
+            href="/religious/umrah-hajj/packages"
             className="inline-flex items-center gap-2 px-1 py-3.5 font-sans text-sm font-medium text-[#171717] transition-colors duration-300 hover:text-gold"
           >
             View Packages

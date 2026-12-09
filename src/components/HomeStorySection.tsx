@@ -33,13 +33,13 @@ const HomeStorySection = ({ market = "bangalore", areaName }: Props) => {
         <nav aria-label="Travel planning resources" className="mt-9 border-t border-border/50 pt-7">
           <p className="mb-4 text-xs font-sans font-medium uppercase tracking-[0.22em] text-[#626262]">Explore travel planning resources</p>
           <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            <Link href="/bangalore/packages/private-umrah" className="font-sans text-sm text-gold hover:underline">Private Umrah from Bangalore</Link>
-            <Link href="/bangalore/packages/umrah" className="font-sans text-sm text-gold hover:underline">Umrah Economy packages</Link>
-            <Link href="/bangalore/services/muslim-friendly-holidays" className="font-sans text-sm text-gold hover:underline">Muslim-friendly holidays</Link>
-            <Link href="/bangalore/destinations/madinah" className="font-sans text-sm text-gold hover:underline">Madinah travel guide</Link>
-            <Link href="/bangalore/destinations/family-travel" className="font-sans text-sm text-gold hover:underline">Family travel guide</Link>
-            <Link href="/bangalore/destinations/travel-preparation" className="font-sans text-sm text-gold hover:underline">Travel preparation guide</Link>
-            <Link href="/bangalore/destinations/ziyarat-visits" className="font-sans text-sm text-gold hover:underline">Ziyarat visits guide</Link>
+            <Link href="/religious/umrah-hajj/packages/private-umrah" className="font-sans text-sm text-gold hover:underline">Private Umrah from Bangalore</Link>
+            <Link href="/religious/umrah-hajj/packages/umrah" className="font-sans text-sm text-gold hover:underline">Umrah Economy packages</Link>
+            <Link href="/religious/umrah-hajj/services/muslim-friendly-holidays" className="font-sans text-sm text-gold hover:underline">Muslim-friendly holidays</Link>
+            <Link href="/religious/umrah-hajj/destinations/madinah" className="font-sans text-sm text-gold hover:underline">Madinah travel guide</Link>
+            <Link href="/religious/umrah-hajj/destinations/family-travel" className="font-sans text-sm text-gold hover:underline">Family travel guide</Link>
+            <Link href="/religious/umrah-hajj/destinations/travel-preparation" className="font-sans text-sm text-gold hover:underline">Travel preparation guide</Link>
+            <Link href="/religious/umrah-hajj/destinations/ziyarat-visits" className="font-sans text-sm text-gold hover:underline">Ziyarat visits guide</Link>
           </div>
         </nav>
       </div>

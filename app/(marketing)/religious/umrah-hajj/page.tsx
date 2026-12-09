@@ -61,7 +61,7 @@ export default function BangaloreHubPage() {
       "@type": "ListItem",
       position: index + 1,
       name: `Umrah & Hajj Tours from ${area.name}, Bangalore`,
-      item: absoluteUrl(`/bangalore/${area.slug}`),
+      item: absoluteUrl(`/religious/umrah-hajj/${area.slug}`),
     })),
   };
 

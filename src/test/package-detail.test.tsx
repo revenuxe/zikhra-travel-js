@@ -17,7 +17,7 @@ const catalogue = { categories: [category], packages: [pkg] };
 
 beforeEach(() => {
   sessionStorage.clear();
-  window.history.replaceState(null, '', `/bangalore/packages/${pkg.slug}`);
+  window.history.replaceState(null, '', `/religious/umrah-hajj/packages/${pkg.slug}`);
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   HTMLElement.prototype.scrollIntoView = vi.fn();
 });
