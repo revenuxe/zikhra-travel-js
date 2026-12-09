@@ -14,6 +14,7 @@ export default function Header() {
   const links = [
     { label: "About", href: base + "/about" },
     { label: "Services", href: religious ? base + "/services" : "/services" },
+    ...(!religious ? [{ label: "Travel essentials", href: "/travel-essentials" }] : []),
     { label: "Contact", href: base + "/contact" },
   ];
   useEffect(() => { setOpen(false); }, [pathname]);

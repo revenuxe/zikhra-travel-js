@@ -1,0 +1,28 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { Headphones, Menu, X } from "lucide-react";
+import { COMPANY } from "@/lib/company";
+
+export default function TravelHeader({ essentials = false }: { essentials?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpen(false); button.current?.focus(); } };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
+  return <header className="th-header">
+    <Link href="/" aria-label="Zikhra home"><img src="/travel/zikhra-travel-company-logo.webp" alt="Zikhra - The Travel Company" width={1080} height={410} /></Link>
+    <nav id="travel-navigation" aria-label="Main navigation" className={open ? "th-nav open" : "th-nav"}>
+      <Link href="/services" onClick={() => setOpen(false)}>Our services</Link>
+      <Link href="/travel-essentials" aria-current={essentials ? "page" : undefined} onClick={() => setOpen(false)}>Travel essentials</Link>
+      <Link href="/about" onClick={() => setOpen(false)}>About Zikhra</Link>
+      <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
+    </nav>
+    <a className="th-help" href={`tel:${COMPANY.telephone}`}><Headphones size={19}/><span>Let's plan your trip<small>{COMPANY.phone}</small></span></a>
+    <button ref={button} type="button" className="th-menu" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="travel-navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
+  </header>;
+}

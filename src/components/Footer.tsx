@@ -16,7 +16,7 @@ export default function Footer() {
   const base = religious ? "/religious/umrah-hajj/bangalore" : "";
   const travelLinks = religious ? studioLinks.map(link => ({...link,to:link.to === "/about" || link.to === "/contact" ? base + link.to : link.to})) : [{label:"About us",to:"/about"},{label:"Services",to:"/services"},{label:"Explore destinations",to:"/#destinations"},{label:"Contact",to:"/contact"}];
   const visibleResources = religious ? resourceLinks : [{label:"Travel journal",to:"/blog"},{label:"Plan your journey",to:"/contact"},{label:"About Zikhra",to:"/about"},{label:"Travel services",to:"/services"}];
-  const agencyLinks = [{label:"Domestic holidays",to:"/contact?journey=Domestic+holidays"},{label:"International holidays",to:"/contact?journey=International+holidays"},{label:"Corporate travel",to:"/contact?journey=Corporate+travel"},{label:"Flights & visa assistance",to:"/contact?journey=Flights"}];
+  const agencyLinks = [{label:"Domestic holidays",to:"/contact?journey=Domestic+holidays"},{label:"International holidays",to:"/contact?journey=International+holidays"},{label:"Corporate travel",to:"/contact?journey=Corporate+travel"},{label:"Flight tickets",to:"/travel-essentials/flight-tickets"},{label:"Visa assistance",to:"/travel-essentials/visa-assistance"},{label:"Hotels & transfers",to:"/travel-essentials"}];
   return (
     <footer data-footer={religious ? "religious" : "agency"} className="bg-[#f3f3f1] px-5 pb-24 pt-8 sm:px-8 sm:pt-12">
       <div className="mx-auto max-w-7xl rounded-[2rem] border border-black/10 bg-white px-6 py-10 shadow-[0_16px_45px_rgba(0,0,0,0.06)] sm:px-10 sm:py-12 lg:px-12">

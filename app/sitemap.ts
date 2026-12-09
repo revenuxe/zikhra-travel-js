@@ -7,6 +7,7 @@ import { projectTypes } from "@/lib/project-types-data";
 import { absoluteUrl } from "@/lib/seo";
 import { getPublicTravelCatalogue } from "@/lib/travel-cms-server";
 import { localBlogPosts } from "@/lib/local-blog-posts";
+import { essentialsBase, travelEssentials } from "@/lib/travel-essentials";
 
 export const revalidate = 60;
 
@@ -15,6 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/about",
     "/services",
+    essentialsBase,
+    ...travelEssentials.map(service => `${essentialsBase}/${service.slug}`),
     "/religious/umrah-hajj/bangalore",
     "/religious/umrah-hajj/bangalore/about",
     "/religious/umrah-hajj/bangalore/contact",

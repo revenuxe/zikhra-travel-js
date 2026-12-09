@@ -4,6 +4,7 @@ import { portfolioItems } from "@/lib/portfolio-data";
 import { projectTypes } from "@/lib/project-types-data";
 import { projects } from "@/lib/projects-data";
 import { services } from "@/lib/services-data";
+import { essentialsBase, travelEssentials } from "@/lib/travel-essentials";
 
 export type SiteIndexLink = { label: string; href: string };
 
@@ -13,6 +14,7 @@ const mainPages: SiteIndexLink[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Travel essentials", href: essentialsBase },
   { label: "Bangalore services", href: "/religious/umrah-hajj/bangalore/services" },
   { label: "Umrah & Hajj packages", href: "/religious/umrah-hajj/bangalore/packages" },
   { label: "Bangalore travel package costs", href: "/religious/umrah-hajj/bangalore/travel-package-guide" },
@@ -26,6 +28,11 @@ const mainPages: SiteIndexLink[] = [
 
 export function getStaticSiteIndexSections(): SiteIndexSection[] {
   return [
+    {
+      title: "Travel essentials",
+      description: "Visa assistance, flights, stays and airport transfers.",
+      links: travelEssentials.map(service => ({ label: service.name, href: `${essentialsBase}/${service.slug}` })),
+    },
     {
       title: "Main pages",
       description: "Core pages across the Zikhra website.",

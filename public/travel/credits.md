@@ -1,5 +1,14 @@
 # Travel imagery
 
+Travel Essentials photographs are served locally in 800px and 1600px WebP sizes from Unsplash:
+
+- Visa / passport: [original image](https://images.unsplash.com/photo-1586441133374-ed1cb4007a47), Unsplash License.
+- Flight wing: [original image](https://images.unsplash.com/photo-1436491865332-7a61a109cc05), Unsplash License.
+- Hotel / resort: [original image](https://images.unsplash.com/photo-1566073771259-6a8506099945), Unsplash License.
+- Transfer / driver: [original image](https://images.unsplash.com/photo-1449965408869-eaa3f722e40d), Unsplash License.
+
+These images illustrate the service and do not represent a specific booked vehicle, hotel or airline partnership.
+
 - Makkah: Sam Riz, [Kaaba at Masjid al-Haram](https://unsplash.com/photos/kaaba-at-masjid-al-haram-in-mecca-ceNCWYqL8DY), Unsplash License.
 - Madinah: Haidan, [Masjid an-Nabawi](https://unsplash.com/photos/Qec3HPaHWTI), Unsplash License.
 
