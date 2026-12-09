@@ -1,8 +1,8 @@
 # Travel imagery
 
-Travel Essentials photographs are served locally in 800px and 1600px WebP sizes from Unsplash:
+Travel Essentials photographs are served locally in 320px, 480px, 800px and 1600px compressed WebP sizes from Unsplash:
 
-- Visa / passport: [original image](https://images.unsplash.com/photo-1586441133374-ed1cb4007a47), Unsplash License.
+- Indian passport: Sourav Debnath, [passport, watch and pen](https://unsplash.com/photos/a-passport-watch-and-pen-on-a-table-tSOz_Hg2pgc), Unsplash License.
 - Flight wing: [original image](https://images.unsplash.com/photo-1436491865332-7a61a109cc05), Unsplash License.
 - Hotel / resort: [original image](https://images.unsplash.com/photo-1566073771259-6a8506099945), Unsplash License.
 - Transfer / driver: [original image](https://images.unsplash.com/photo-1449965408869-eaa3f722e40d), Unsplash License.
