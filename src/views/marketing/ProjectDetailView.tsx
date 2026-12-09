@@ -44,7 +44,7 @@ export default function ProjectDetailView({ project, market = "bangalore" }: Pro
               <Link href="/blog" className="text-gold hover:underline">
                 Read Travel Notes
               </Link>
-              <Link href="/religious/umrah-hajj/contact" className="text-gold hover:underline">
+              <Link href="/religious/umrah-hajj/bangalore/contact" className="text-gold hover:underline">
                 Start Your Journey
               </Link>
             </div>
@@ -59,7 +59,7 @@ export default function ProjectDetailView({ project, market = "bangalore" }: Pro
             <h2 className="font-sans text-3xl font-light tracking-[-0.045em] text-[#171717] md:text-4xl">Planned around the way you travel</h2>
             <p className="mt-6 font-sans text-[1rem] leading-[1.75] text-[#585858]">An illustrative itinerary is a starting point for discussion. Your confirmed journey depends on dates, hotel and flight availability, group needs, and the arrangements in your written quotation.</p>
             <p className="mt-4 font-sans text-[1rem] leading-[1.75] text-[#585858]">For {project.title.toLowerCase()}, discuss your dates, group size, accommodation preferences, and travel pace. Hotel and transport options are checked before a personalised itinerary is confirmed.</p>
-            <Link href="/religious/umrah-hajj/contact" className="mt-7 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Discuss your journey</Link>
+            <Link href="/religious/umrah-hajj/bangalore/contact" className="mt-7 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Discuss your journey</Link>
           </div>
         </div>
       </section>

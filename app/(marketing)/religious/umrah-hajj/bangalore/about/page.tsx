@@ -18,12 +18,12 @@ export const metadata: Metadata = {
   title: seoTitle("About Our Umrah & Hajj Travel Planning | Zikhra"),
   description:
     "Learn about Zikhra Tours & Travels and our approach to Umrah planning, Hajj enquiries, and family journeys from Bangalore.",
-  alternates: { canonical: "/religious/umrah-hajj/about" },
+  alternates: { canonical: "/religious/umrah-hajj/bangalore/about" },
   openGraph: pageOpenGraph({
     title: "About Our Umrah & Hajj Travel Planning | Zikhra",
     description:
       "Explore thoughtful pilgrimage and family travel planning from Bangalore.",
-    path: "/religious/umrah-hajj/about",
+    path: "/religious/umrah-hajj/bangalore/about",
     imageUrl: DEFAULT_OG_IMAGE_PATH,
     imageAlt: "Zikhra Tours & Travels in Bangalore",
   }),
@@ -39,7 +39,7 @@ export default function AboutRoute() {
     <>
       <SeoJsonLd
         id="about-breadcrumb-schema"
-        json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/religious/umrah-hajj/about" }]))}
+        json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "About", path: "/religious/umrah-hajj/bangalore/about" }]))}
       />
       <SeoJsonLd id="about-business-schema" json={toJsonLd(localBusinessSchema())} />
       <About />

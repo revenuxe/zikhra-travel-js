@@ -5,19 +5,19 @@ import type { MarketId } from "@/lib/market-types";
 const packages = [
   {
     "name": "Umrah Packages",
-    "href": "/religious/umrah-hajj/umrah-package-guide",
+    "href": "/religious/umrah-hajj/bangalore/umrah-package-guide",
     "price": "Request a quote",
     "desc": "A considered journey to Makkah and Madinah. Plan your Umrah around your dates, budget, and pace. Compare accommodation, transport, and practical support before choosing the itinerary that suits you."
   },
   {
     "name": "Family Umrah",
-    "href": "/religious/umrah-hajj/family-umrah-package-guide",
+    "href": "/religious/umrah-hajj/bangalore/family-umrah-package-guide",
     "price": "Request a quote",
     "desc": "Travel together with thoughtful planning. Plan a family Umrah with room arrangements, manageable transfers, and a pace suited to children and older relatives. Tell us about your group so the practical details can be discussed early."
   },
   {
     "name": "Private Umrah",
-    "href": "/religious/umrah-hajj/travel-package-guide",
+    "href": "/religious/umrah-hajj/bangalore/travel-package-guide",
     "price": "Request a quote",
     "desc": "A journey planned around your pace. Discuss a private itinerary for your household or small group, with flexible travel dates and preferred accommodation. Each requested service is checked for availability before confirmation."
   }
@@ -55,13 +55,13 @@ export default function PricingPreview({ market = "bangalore" }: Props) {
 
         <div className="mt-8 grid grid-cols-2 gap-3">
           <Link
-            href="/religious/umrah-hajj/travel-package-guide"
+            href="/religious/umrah-hajj/bangalore/travel-package-guide"
             className="inline-flex min-w-0 items-center justify-center gap-2 rounded-lg border border-black/15 bg-white px-3 py-3.5 text-center font-sans text-xs font-medium text-[#171717] transition-colors hover:border-black/40 sm:px-5 sm:text-sm"
           >
             View Package Guide <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/religious/umrah-hajj/contact"
+            href="/religious/umrah-hajj/bangalore/contact"
             className="inline-flex min-w-0 items-center justify-center gap-2 rounded-lg bg-[#171717] px-3 py-3.5 text-center font-sans text-xs font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_10px_22px_rgba(0,0,0,0.16)] sm:px-5 sm:text-sm"
           >
             Request Travel Quote <ArrowUpRight className="h-4 w-4" />

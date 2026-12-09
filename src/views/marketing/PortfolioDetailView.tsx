@@ -64,7 +64,7 @@ export default function PortfolioDetailView({ item, market = "bangalore" }: Prop
           <aside className="rounded-[1.5rem] border border-black/10 bg-[#f5f5f3] p-6 sm:p-7">
             <h3 className="font-sans text-lg font-medium tracking-[-0.035em] text-[#171717]">Key planning conversations</h3>
             <ul className="mt-5 space-y-4">{item.features.slice(0, 4).map((feature) => <li key={feature} className="flex gap-3 font-sans text-sm leading-relaxed text-[#555]"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-black/70" />{applyMarketToCopy(feature, market)}</li>)}</ul>
-            <Link href="/religious/umrah-hajj/contact" className="mt-7 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Plan your journey</Link>
+            <Link href="/religious/umrah-hajj/bangalore/contact" className="mt-7 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Plan your journey</Link>
           </aside>
         </div>
       </section>
@@ -92,7 +92,7 @@ export default function PortfolioDetailView({ item, market = "bangalore" }: Prop
         <div className="mx-auto max-w-4xl rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_10px_24px_rgba(0,0,0,0.045)] sm:p-8">
           <h2 className="font-sans text-2xl font-light tracking-[-0.04em] text-[#171717]">Ready to plan your journey?</h2>
           <p className="mt-3 font-sans text-sm leading-relaxed text-[#5b5b5b]">Share your preferred travel dates, departure city, number of travellers, and budget. We can help you compare options and identify the next steps.</p>
-          <Link href="/religious/umrah-hajj/contact" className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Book a consultation</Link>
+          <Link href="/religious/umrah-hajj/bangalore/contact" className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Book a consultation</Link>
         </div>
       </section>
 

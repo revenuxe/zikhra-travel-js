@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { location, description: body } = getProjectDisplayFields(project, "bangalore");
   const title = `${project.title} - Pilgrimage Journeys in Bangalore | Zikhra`;
   const description = body.slice(0, 160);
-  const path = `/religious/umrah-hajj/journeys/${project.slug}`;
+  const path = `/religious/umrah-hajj/bangalore/journeys/${project.slug}`;
   return {
     title: seoTitle(title),
     description,
@@ -71,8 +71,8 @@ export default async function BangaloreProjectDetailPage({ params }: Props) {
         json={toJsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Bangalore", path: "/religious/umrah-hajj" },
-            { name: "Projects", path: "/religious/umrah-hajj/journeys" },
+            { name: "Bangalore", path: "/religious/umrah-hajj/bangalore" },
+            { name: "Projects", path: "/religious/umrah-hajj/bangalore/journeys" },
             { name: project.title, path: projectDetailPath("bangalore", project.slug) },
           ]),
         )}
@@ -86,7 +86,7 @@ export default async function BangaloreProjectDetailPage({ params }: Props) {
           description: display.description,
           locationCreated: display.location,
           about: "Premium travel planning project — Bangalore funnel",
-          url: absoluteUrl(`/religious/umrah-hajj/journeys/${project.slug}`),
+          url: absoluteUrl(`/religious/umrah-hajj/bangalore/journeys/${project.slug}`),
         })}
       />
       <ProjectDetailView project={project} market="bangalore" />

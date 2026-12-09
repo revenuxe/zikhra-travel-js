@@ -41,11 +41,11 @@ export const metadata: Metadata = {
   title: seoTitle(title),
   description,
   keywords,
-  alternates: { canonical: "/religious/umrah-hajj" },
+  alternates: { canonical: "/religious/umrah-hajj/bangalore" },
   openGraph: pageOpenGraph({
     title,
     description,
-    path: "/religious/umrah-hajj",
+    path: "/religious/umrah-hajj/bangalore",
     imageUrl: DEFAULT_OG_IMAGE_PATH,
     imageAlt: "Umrah & travel enquiries from Bangalore - Zikhra",
   }),
@@ -61,7 +61,7 @@ export default function BangaloreHubPage() {
       "@type": "ListItem",
       position: index + 1,
       name: `Umrah & Hajj Tours from ${area.name}, Bangalore`,
-      item: absoluteUrl(`/religious/umrah-hajj/${area.slug}`),
+      item: absoluteUrl(`/religious/umrah-hajj/bangalore/${area.slug}`),
     })),
   };
 
@@ -70,10 +70,10 @@ export default function BangaloreHubPage() {
       <SeoJsonLd id="bangalore-org-schema" json={toJsonLd(organizationSchema())} />
       <SeoJsonLd id="bangalore-local-schema" json={toJsonLd(localBusinessSchema())} />
       <SeoJsonLd id="bangalore-website-schema" json={toJsonLd(websiteSchema())} />
-      <SeoJsonLd id="bangalore-webpage-schema" json={toJsonLd(webPageSchema({ name: title, description, path: "/religious/umrah-hajj", keywords }))} />
+      <SeoJsonLd id="bangalore-webpage-schema" json={toJsonLd(webPageSchema({ name: title, description, path: "/religious/umrah-hajj/bangalore", keywords }))} />
       <SeoJsonLd
         id="bangalore-breadcrumb"
-        json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Umrah & Hajj", path: "/religious/umrah-hajj" }]))}
+        json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Umrah & Hajj", path: "/religious/umrah-hajj/bangalore" }]))}
       />
       <SeoJsonLd id="bangalore-area-itemlist" json={toJsonLd(itemList)} />
       <CityLandingPage market="bangalore" />

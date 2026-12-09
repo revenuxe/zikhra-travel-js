@@ -5,7 +5,7 @@ import { Compass, Globe2, BriefcaseBusiness, Plane, Heart, ArrowUpRight } from "
 import ReligiousIcon from "@/components/ReligiousIcon";
 
 export const agencyServices = [
- {name:"Religious travel", icon:ReligiousIcon, text:"Thoughtful Umrah planning and Hajj enquiry support for individuals, families and groups.", href:"/religious/umrah-hajj"},
+ {name:"Religious travel", icon:ReligiousIcon, text:"Thoughtful Umrah planning and Hajj enquiry support for individuals, families and groups.", href:"/religious/umrah-hajj/bangalore"},
  {name:"Domestic holidays", icon:Compass, text:"Kerala backwaters, Kashmir mountains, Goa beaches and more. Plan an itinerary around your pace.", href:"/contact?journey=Domestic+holidays#enquiry"},
  {name:"International holidays", icon:Globe2, text:"Discover Dubai, Bali and beyond with help coordinating your route, stays and experiences.", href:"/contact?journey=International+holidays#enquiry"},
  {name:"Honeymoon", icon:Heart, text:"Time together, thoughtfully planned. Tell us about the destination and atmosphere you have in mind.", href:"/contact?journey=Honeymoon#enquiry"},

@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!service) return { title: "Service Not Found" };
 
   const canonicalPackages: Record<string, string> = { "umrah-packages": "umrah", "family-umrah": "family-umrah", "group-umrah": "family-umrah", "private-umrah": "private-umrah" };
-  const canonicalPath = canonicalPackages[slug] ? `/religious/umrah-hajj/packages/${canonicalPackages[slug]}` : `/religious/umrah-hajj/services/${slug}`;
+  const canonicalPath = canonicalPackages[slug] ? `/religious/umrah-hajj/bangalore/packages/${canonicalPackages[slug]}` : `/religious/umrah-hajj/bangalore/services/${slug}`;
   const title = `${service.title} from Bangalore | Zikhra Tours & Travels`;
   const description = applyMarketToCopy(service.description, "bangalore").slice(0, 160);
 
@@ -67,7 +67,7 @@ export default async function BangaloreServiceDetailPage({ params }: Props) {
         json={toJsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Bangalore", path: "/religious/umrah-hajj" },
+            { name: "Bangalore", path: "/religious/umrah-hajj/bangalore" },
             { name: "Services", path: servicesIndexPath("bangalore") },
             { name: service.title, path: serviceDetailPath("bangalore", slug) },
           ]),

@@ -44,13 +44,13 @@ export default function BlogPostView({ post }: { post: BlogPost }) {
             Planning travel from Bangalore? Explore itinerary options and request a personalised quotation for your dates and group.
           </p>
           <div className="flex flex-wrap gap-3 text-sm font-sans">
-            <Link href="/religious/umrah-hajj/services" className="text-gold hover:underline">
+            <Link href="/religious/umrah-hajj/bangalore/services" className="text-gold hover:underline">
               Travel Services
             </Link>
-            <Link href="/religious/umrah-hajj/travel-package-guide" className="text-gold hover:underline">
+            <Link href="/religious/umrah-hajj/bangalore/travel-package-guide" className="text-gold hover:underline">
               Travel Package Guide
             </Link>
-            <Link href="/religious/umrah-hajj/journeys" className="text-gold hover:underline">
+            <Link href="/religious/umrah-hajj/bangalore/journeys" className="text-gold hover:underline">
               Illustrative Itineraries
             </Link>
             <Link href="/contact" className="text-gold hover:underline">

@@ -12,8 +12,8 @@ type Props = {
 };
 
 export default function InteriorCostGuideView({ config }: Props) {
-  const servicesPath = "/religious/umrah-hajj/services";
-  const projectTypeBase = "/religious/umrah-hajj/packages";
+  const servicesPath = "/religious/umrah-hajj/bangalore/services";
+  const projectTypeBase = "/religious/umrah-hajj/bangalore/packages";
 
   return (
     <div className="min-h-screen bg-background">
@@ -26,7 +26,7 @@ export default function InteriorCostGuideView({ config }: Props) {
         <p className="mt-8 max-w-xl font-sans text-[1.03rem] font-light leading-[1.72] tracking-[-0.02em] text-[#525252] md:text-[1.15rem]">{config.intro}</p>
         <div className="mt-10 flex flex-row items-center gap-4">
           <Link
-            href="/religious/umrah-hajj/contact"
+            href="/religious/umrah-hajj/bangalore/contact"
             className="rounded-lg bg-[#171717] px-5 py-3.5 font-sans text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-black"
           >
             Plan Your Journey
@@ -75,7 +75,7 @@ export default function InteriorCostGuideView({ config }: Props) {
           <aside className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_10px_24px_rgba(0,0,0,0.045)] sm:p-7">
             <h3 className="font-sans text-lg font-medium tracking-[-0.035em] text-[#171717]">What your travel quotation should clarify</h3>
             <ul className="mt-5 space-y-4">{["Which flights, hotels, meals, and transfers are included", "How hotel choice and room sharing affect the budget", "Which activities are included and which are optional", "What payment, change, and cancellation terms apply"].map((point) => <li key={point} className="flex gap-3 font-sans text-sm leading-relaxed text-[#555]"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-black/70" />{point}</li>)}</ul>
-            <Link href="/religious/umrah-hajj/contact" className="mt-7 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Request a travel quotation</Link>
+            <Link href="/religious/umrah-hajj/bangalore/contact" className="mt-7 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Request a travel quotation</Link>
           </aside>
         </div>
       </section>

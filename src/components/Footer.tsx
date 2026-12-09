@@ -5,15 +5,15 @@ import { Facebook, Instagram } from "lucide-react";
 import { COMPANY, MAPS_URL } from "@/lib/company";
 const logo = { src: "/travel/zikhra-travel-company-logo.webp" };
 
-const studioLinks = [{ label: "About Us", to: "/about" }, { label: "Packages", to: "/religious/umrah-hajj/packages" }, { label: "Destinations", to: "/religious/umrah-hajj/destinations/makkah" }, { label: "Contact", to: "/contact" }];
-const serviceLinks = [{ label: "Umrah Packages", to: "/religious/umrah-hajj/packages/umrah" }, { label: "Hajj Enquiries", to: "/religious/umrah-hajj/services/hajj-enquiries" }, { label: "Family Umrah", to: "/religious/umrah-hajj/packages/family-umrah" }, { label: "Ramadan Umrah", to: "/religious/umrah-hajj/services/ramadan-umrah" }];
-const resourceLinks = [{ label: "Travel Package Guide", to: "/religious/umrah-hajj/travel-package-guide" }, { label: "Umrah Cost", to: "/religious/umrah-hajj/umrah-package-guide" }, { label: "Family Umrah Cost", to: "/religious/umrah-hajj/family-umrah-package-guide" }, { label: "Travel Journal", to: "/blog" }];
+const studioLinks = [{ label: "About Us", to: "/about" }, { label: "Packages", to: "/religious/umrah-hajj/bangalore/packages" }, { label: "Destinations", to: "/religious/umrah-hajj/bangalore/destinations/makkah" }, { label: "Contact", to: "/contact" }];
+const serviceLinks = [{ label: "Umrah Packages", to: "/religious/umrah-hajj/bangalore/packages/umrah" }, { label: "Hajj Enquiries", to: "/religious/umrah-hajj/bangalore/services/hajj-enquiries" }, { label: "Family Umrah", to: "/religious/umrah-hajj/bangalore/packages/family-umrah" }, { label: "Ramadan Umrah", to: "/religious/umrah-hajj/bangalore/services/ramadan-umrah" }];
+const resourceLinks = [{ label: "Travel Package Guide", to: "/religious/umrah-hajj/bangalore/travel-package-guide" }, { label: "Umrah Cost", to: "/religious/umrah-hajj/bangalore/umrah-package-guide" }, { label: "Family Umrah Cost", to: "/religious/umrah-hajj/bangalore/family-umrah-package-guide" }, { label: "Travel Journal", to: "/blog" }];
 const linkClass = "font-sans text-sm leading-relaxed text-[#666] transition-colors hover:text-black";
 
 export default function Footer() {
   const pathname = usePathname() || "";
-  const religious = pathname.startsWith("/religious/umrah-hajj");
-  const base = religious ? "/religious/umrah-hajj" : "";
+  const religious = pathname.startsWith("/religious/umrah-hajj/bangalore");
+  const base = religious ? "/religious/umrah-hajj/bangalore" : "";
   const travelLinks = religious ? studioLinks.map(link => ({...link,to:link.to === "/about" || link.to === "/contact" ? base + link.to : link.to})) : [{label:"About us",to:"/about"},{label:"Services",to:"/services"},{label:"Explore destinations",to:"/#destinations"},{label:"Contact",to:"/contact"}];
   const visibleResources = religious ? resourceLinks : [{label:"Travel journal",to:"/blog"},{label:"Plan your journey",to:"/contact"},{label:"About Zikhra",to:"/about"},{label:"Travel services",to:"/services"}];
   const agencyLinks = [{label:"Domestic holidays",to:"/contact?journey=Domestic+holidays"},{label:"International holidays",to:"/contact?journey=International+holidays"},{label:"Corporate travel",to:"/contact?journey=Corporate+travel"},{label:"Flights & visa assistance",to:"/contact?journey=Flights"}];
@@ -37,7 +37,7 @@ export default function Footer() {
           <FooterColumn title="Travel" links={travelLinks} />
           <div>
             <FooterColumn title="Services" links={religious ? serviceLinks : agencyLinks} />
-            <Link prefetch={false} href={religious ? "/religious/umrah-hajj/services" : "/services"} className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Explore more services</Link>
+            <Link prefetch={false} href={religious ? "/religious/umrah-hajj/bangalore/services" : "/services"} className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Explore more services</Link>
           </div>
           <div>
             <h4 className="mb-5 font-sans text-sm font-medium text-[#171717]">Resources</h4>

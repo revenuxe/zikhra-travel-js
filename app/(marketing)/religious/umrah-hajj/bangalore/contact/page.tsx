@@ -12,11 +12,11 @@ export const metadata: Metadata = {
   title: seoTitle("Contact Zikhra for Umrah & Hajj"),
   description:
     contactDescription,
-  alternates: { canonical: "/religious/umrah-hajj/contact" },
+  alternates: { canonical: "/religious/umrah-hajj/bangalore/contact" },
   openGraph: pageOpenGraph({
     title: "Contact Zikhra for Umrah & Hajj",
     description: contactDescription,
-    path: "/religious/umrah-hajj/contact",
+    path: "/religious/umrah-hajj/bangalore/contact",
     imageUrl: DEFAULT_OG_IMAGE_PATH,
     imageAlt: "Zikhra Tours & Travels, Bangalore",
   }),
@@ -32,7 +32,7 @@ export default function ContactRoute() {
     <>
       <SeoJsonLd
         id="contact-breadcrumb-schema"
-        json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/religious/umrah-hajj/contact" }]))}
+        json={toJsonLd(breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Contact", path: "/religious/umrah-hajj/bangalore/contact" }]))}
       />
       <SeoJsonLd id="contact-business-schema" json={toJsonLd(localBusinessSchema())} />
       <Contact religious />

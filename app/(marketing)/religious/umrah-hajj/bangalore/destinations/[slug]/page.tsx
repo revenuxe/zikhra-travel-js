@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!item) return { title: "Destinations Not Found" };
   const desc = applyMarketToCopy(item.description, "bangalore").slice(0, 160);
   const title = `${item.title} Travel Guide | Zikhra Tours & Travels`;
-  const path = `/religious/umrah-hajj/destinations/${item.slug}`;
+  const path = `/religious/umrah-hajj/bangalore/destinations/${item.slug}`;
   return {
     title: seoTitle(title),
     description: desc,
@@ -61,7 +61,7 @@ export default async function BangalorePortfolioPage({ params }: Props) {
         json={toJsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Bangalore", path: "/religious/umrah-hajj" },
+            { name: "Bangalore", path: "/religious/umrah-hajj/bangalore" },
             { name: item.title, path: portfolioDetailPath("bangalore", item.slug) },
           ]),
         )}

@@ -60,7 +60,7 @@ export default function ServiceDetailView({ service, market = "bangalore", initi
               <ul className="mt-5 space-y-4">
                 {detail.planningPoints.map((point) => <li key={point} className="flex gap-3 font-sans text-sm leading-relaxed text-[#555]"><CheckCircle2 className="mt-0.5 h-4 w-4 flex-shrink-0 text-black/70" />{point}</li>)}
               </ul>
-              <Link href="/religious/umrah-hajj/contact" className="mt-7 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Discuss your journey</Link>
+              <Link href="/religious/umrah-hajj/bangalore/contact" className="mt-7 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Discuss your journey</Link>
             </aside>
           </div>
         </section>
@@ -92,7 +92,7 @@ export default function ServiceDetailView({ service, market = "bangalore", initi
             <Link href={portfolioDetailPath(market, "umrah-journeys")} className="text-gold hover:underline">
               Explore Umrah Journeys
             </Link>
-            <Link href="/religious/umrah-hajj/contact" className="text-gold hover:underline">
+            <Link href="/religious/umrah-hajj/bangalore/contact" className="text-gold hover:underline">
               Get a Free Consultation
             </Link>
           </div>

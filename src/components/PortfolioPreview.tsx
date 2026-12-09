@@ -24,7 +24,7 @@ const PortfolioPreview = ({ market = "bangalore" }: Props) => {
         {categories.map((cat) => (
           <Link
             key={cat.name}
-              href={`/religious/umrah-hajj/packages?journey=${cat.slug}`}
+              href={`/religious/umrah-hajj/bangalore/packages?journey=${cat.slug}`}
             className="relative block w-[72vw] max-w-56 flex-shrink-0 aspect-[4/5] cursor-pointer snap-center overflow-hidden rounded-[1.2rem] bg-white shadow-[0_12px_28px_rgba(0,0,0,0.1)] group md:w-auto md:max-w-none"
           >
             <img

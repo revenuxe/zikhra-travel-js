@@ -36,14 +36,14 @@ const HeroSection = ({ market = "bangalore" }: Props) => {
 
           <div className="flex flex-row items-center gap-4 animate-fade-in-up" style={{ animationDelay: '0.35s' }}>
           <Link
-            href="/religious/umrah-hajj/contact"
+            href="/religious/umrah-hajj/bangalore/contact"
             className="inline-flex items-center gap-2 rounded-lg bg-[#171717] px-5 py-3.5 font-sans text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_12px_24px_rgba(0,0,0,0.16)] active:translate-y-0"
           >
             Plan Your Journey
             <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/religious/umrah-hajj/packages"
+            href="/religious/umrah-hajj/bangalore/packages"
             className="inline-flex items-center gap-2 px-1 py-3.5 font-sans text-sm font-medium text-[#171717] transition-colors duration-300 hover:text-gold"
           >
             View Packages

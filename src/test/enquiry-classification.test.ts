@@ -18,7 +18,7 @@ describe('service-specific enquiries', () => {
   it('rejects query strings and external URLs in the recorded form path', () => {
     const path = enquirySchema.shape.page_path;
     expect(path.safeParse('/contact').success).toBe(true);
-    expect(path.safeParse('/religious/umrah-hajj/contact').success).toBe(true);
+    expect(path.safeParse('/religious/umrah-hajj/bangalore/contact').success).toBe(true);
     expect(path.safeParse('/contact?phone=9999999999').success).toBe(false);
     expect(path.safeParse('https://example.com').success).toBe(false);
     expect(path.safeParse('//example.com').success).toBe(false);

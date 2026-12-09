@@ -12,7 +12,7 @@ export function applyMarketToCopy(text: string, market: MarketId): string {
 
 export function servicesIndexPath(market: MarketId): string {
   void market;
-  return "/religious/umrah-hajj/services";
+  return "/religious/umrah-hajj/bangalore/services";
 }
 
 export function serviceDetailPath(market: MarketId, slug: string): string {
@@ -22,22 +22,22 @@ export function serviceDetailPath(market: MarketId, slug: string): string {
 
 export function projectTypeDetailPath(market: MarketId, slug: string): string {
   void market;
-  return `/religious/umrah-hajj/packages/${slug === "group-umrah" ? "family-umrah" : slug}`;
+  return `/religious/umrah-hajj/bangalore/packages/${slug === "group-umrah" ? "family-umrah" : slug}`;
 }
 
 export function portfolioDetailPath(market: MarketId, slug: string): string {
   void market;
-  return `/religious/umrah-hajj/destinations/${slug}`;
+  return `/religious/umrah-hajj/bangalore/destinations/${slug}`;
 }
 
 export function projectsIndexPath(market: MarketId): string {
   void market;
-  return "/religious/umrah-hajj/journeys";
+  return "/religious/umrah-hajj/bangalore/journeys";
 }
 
 export function projectDetailPath(market: MarketId, slug: string): string {
   void market;
-  return `/religious/umrah-hajj/journeys/${slug}`;
+  return `/religious/umrah-hajj/bangalore/journeys/${slug}`;
 }
 
 export function cityLabel(market: MarketId): string {
@@ -52,5 +52,5 @@ export function cityLabelSeo(market: MarketId): string {
 
 export function backHubPath(market: MarketId): string {
   void market;
-  return "/religious/umrah-hajj";
+  return "/religious/umrah-hajj/bangalore";
 }

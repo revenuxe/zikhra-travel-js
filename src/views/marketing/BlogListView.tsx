@@ -89,13 +89,13 @@ export default function BlogListView({ posts }: { posts: BlogListItem[] }) {
             Continue planning with our travel services, destination guides, and illustrative itineraries.
           </p>
           <div className="flex flex-wrap gap-4 text-sm font-sans">
-            <Link href="/religious/umrah-hajj/services" className="text-gold hover:underline">
+            <Link href="/religious/umrah-hajj/bangalore/services" className="text-gold hover:underline">
               Travel Services
             </Link>
-            <Link href="/religious/umrah-hajj/travel-package-guide" className="text-gold hover:underline">
+            <Link href="/religious/umrah-hajj/bangalore/travel-package-guide" className="text-gold hover:underline">
               Travel Package Guide
             </Link>
-            <Link href="/religious/umrah-hajj/journeys" className="text-gold hover:underline">
+            <Link href="/religious/umrah-hajj/bangalore/journeys" className="text-gold hover:underline">
               Umrah & Travel Itineraries
             </Link>
             <Link href="/contact" className="text-gold hover:underline">

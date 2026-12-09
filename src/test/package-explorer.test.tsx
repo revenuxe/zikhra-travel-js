@@ -21,7 +21,7 @@ const catalogue = { categories: [category], packages: [...packages].reverse() };
 
 beforeEach(() => {
   sessionStorage.clear();
-  window.history.replaceState(null, '', '/religious/umrah-hajj/packages');
+  window.history.replaceState(null, '', '/religious/umrah-hajj/bangalore/packages');
   vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
   HTMLElement.prototype.scrollIntoView = vi.fn();
 });
@@ -46,13 +46,13 @@ describe('package selection and prices', () => {
     expect(screen.getAllByRole('heading', { level: 3 }).map(el => el.textContent)).toEqual(packages.map(p => p.name));
     const selection = screen.getByLabelText('Package selection');
     expect(within(selection).getAllByRole('link').map(el => el.textContent)).toEqual(packages.map(p => p.name));
-    expect(within(selection).getAllByRole('link')[0]).toHaveAttribute('href', `/religious/umrah-hajj/packages/${packages[0].slug}`);
+    expect(within(selection).getAllByRole('link')[0]).toHaveAttribute('href', `/religious/umrah-hajj/bangalore/packages/${packages[0].slug}`);
   });
   it('links packages to their own pages, and All restores every card from a focused view', () => {
     render(<PackageExplorer initialCategory="classic" initialPackageId={packages[2].id} initialCatalogue={catalogue} />);
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(1);
     const selection = screen.getByLabelText('Package selection');
-    expect(within(selection).getByRole('link', { name: packages[2].name, exact: true })).toHaveAttribute('href', `/religious/umrah-hajj/packages/${packages[2].slug}`);
+    expect(within(selection).getByRole('link', { name: packages[2].name, exact: true })).toHaveAttribute('href', `/religious/umrah-hajj/bangalore/packages/${packages[2].slug}`);
     fireEvent.click(screen.getByRole('button', { name: 'All', exact: true }));
     expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(4);
     expect(window.location.search).toBe('');
@@ -71,7 +71,7 @@ describe('package selection and prices', () => {
     const cards = screen.getAllByRole('article');
     const enquiryFlight = (card: HTMLElement, index: number) => {
       const link = within(card).getByRole('link', { name: /Enquire now/ });
-      expect(link).toHaveAttribute('href', `/religious/umrah-hajj/packages/${items[index].slug}`);
+      expect(link).toHaveAttribute('href', `/religious/umrah-hajj/bangalore/packages/${items[index].slug}`);
       link.addEventListener('click', event=>event.preventDefault(), { once: true });
       fireEvent.click(link);
       return readPackageBookingSelection(items[index].slug)?.flightId;

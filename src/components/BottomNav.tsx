@@ -12,24 +12,24 @@ type NavItem =
 
 function navActive(pathname: string, itemTo: string): boolean {
   if (itemTo === "/") return pathname === "/";
-  if (itemTo === "/religious/umrah-hajj") return pathname === "/religious/umrah-hajj" || pathname.startsWith("/religious/umrah-hajj/");
+  if (itemTo === "/religious/umrah-hajj/bangalore") return pathname === "/religious/umrah-hajj/bangalore" || pathname.startsWith("/religious/umrah-hajj/bangalore/");
   return pathname === itemTo || pathname.startsWith(`${itemTo}/`);
 }
 
 const BottomNav = () => {
   const pathname = usePathname() ?? "";
 
-  const religious = pathname.startsWith("/religious/umrah-hajj");
-  const homeTo = religious ? "/religious/umrah-hajj" : "/";
-  const projectsTo = "/religious/umrah-hajj/journeys";
-  const packagesTo = "/religious/umrah-hajj/packages";
+  const religious = pathname.startsWith("/religious/umrah-hajj/bangalore");
+  const homeTo = religious ? "/religious/umrah-hajj/bangalore" : "/";
+  const projectsTo = "/religious/umrah-hajj/bangalore/journeys";
+  const packagesTo = "/religious/umrah-hajj/bangalore/packages";
 
   const navItems: NavItem[] = [
     { icon: Home, label: "Home", to: homeTo },
     { icon: Package, label: "Packages", to: packagesTo },
     { icon: null, label: "WhatsApp" },
     { icon: FolderKanban, label: "Journeys", to: projectsTo },
-    { icon: Send, label: "Contact", to: religious ? "/religious/umrah-hajj/contact" : "/contact" },
+    { icon: Send, label: "Contact", to: religious ? "/religious/umrah-hajj/bangalore/contact" : "/contact" },
   ];
 
   return (

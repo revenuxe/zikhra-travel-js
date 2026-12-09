@@ -1,6 +1,6 @@
 import { bangaloreAreas } from "@/lib/bangalore-areas-data";
 
-export type AreaBasePath = "/area" | "/religious/umrah-hajj";
+export type AreaBasePath = "/area" | "/religious/umrah-hajj/bangalore";
 
 export type AreaItem = {
   name: string;
@@ -16,7 +16,7 @@ export type AreaItem = {
 
 export const areas: AreaItem[] = bangaloreAreas.map((area) => ({
   ...area,
-  basePath: "/religious/umrah-hajj",
+  basePath: "/religious/umrah-hajj/bangalore",
 }));
 
 export function getAreaBySlug(slug: string) {

@@ -25,11 +25,11 @@ export const metadata: Metadata = {
   title: seoTitle(title),
   description,
   keywords: uniqueKeywords(BANGALORE_CORE_KEYWORDS, BANGALORE_SERVICE_KEYWORDS),
-  alternates: { canonical: "/religious/umrah-hajj/services" },
+  alternates: { canonical: "/religious/umrah-hajj/bangalore/services" },
   openGraph: pageOpenGraph({
     title,
     description,
-    path: "/religious/umrah-hajj/services",
+    path: "/religious/umrah-hajj/bangalore/services",
     imageUrl: DEFAULT_OG_IMAGE_PATH,
     imageAlt: "Zikhra premium travel planning services in Bangalore",
   }),
@@ -44,8 +44,8 @@ export default function BangaloreServicesPage() {
         json={toJsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Bangalore", path: "/religious/umrah-hajj" },
-            { name: "Services", path: "/religious/umrah-hajj/services" },
+            { name: "Bangalore", path: "/religious/umrah-hajj/bangalore" },
+            { name: "Services", path: "/religious/umrah-hajj/bangalore/services" },
           ]),
         )}
       />
@@ -55,7 +55,7 @@ export default function BangaloreServicesPage() {
           webPageSchema({
             name: title,
             description,
-            path: "/religious/umrah-hajj/services",
+            path: "/religious/umrah-hajj/bangalore/services",
             keywords: uniqueKeywords(BANGALORE_CORE_KEYWORDS, BANGALORE_SERVICE_KEYWORDS),
           }),
         )}
@@ -67,7 +67,7 @@ export default function BangaloreServicesPage() {
             services.map((service) => ({
               name: `${service.title} in Bangalore`,
               description: service.description,
-              path: `/religious/umrah-hajj/services/${service.id}`,
+              path: `/religious/umrah-hajj/bangalore/services/${service.id}`,
             })),
           ),
         )}
