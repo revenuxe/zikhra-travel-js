@@ -314,3 +314,12 @@
 .th-december-cta{font-size:11px;margin-top:18px;gap:18px}
 .th-december-note{display:none}
 }
+
+/* Keep the empty date prompt visible on mobile Safari as well as Chromium. */
+.th-date-control{position:relative;min-width:0;min-height:26px;color-scheme:light}
+.th-date-display{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px;font-size:14px;color:#282e29;line-height:1.4;pointer-events:none}
+.th-date-display>span{white-space:nowrap}
+.th-date-display>svg{flex-shrink:0}
+.th-search .th-date-control input[type=date]{position:absolute;inset:0;z-index:1;width:100%;max-width:100%;height:100%;min-height:26px;margin:0;padding:0;opacity:0;cursor:pointer}
+.th-date-control input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+@media(max-width:700px){.th-search .th-date-control input[type=date]{font-size:16px}}
