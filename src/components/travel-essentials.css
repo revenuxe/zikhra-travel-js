@@ -344,5 +344,6 @@
 /* Scale titles against each card so full service names stay on one line. */
 .te-service-card{container-type:inline-size}
 .te-card-content h3{white-space:nowrap;font-size:20px;font-size:clamp(18px,10.5cqi,34px);letter-spacing:-.035em}
+.te-card-content p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:20ch;min-height:3em;line-height:1.5}
 
 .te-hero-inner>.te-eyebrow:first-child{padding-top:22px}
