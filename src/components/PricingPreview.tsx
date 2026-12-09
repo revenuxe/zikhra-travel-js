@@ -61,7 +61,7 @@ export default function PricingPreview({ market = "bangalore" }: Props) {
             View Package Guide <ArrowUpRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/contact"
+            href="/religious/umrah-hajj/contact"
             className="inline-flex min-w-0 items-center justify-center gap-2 rounded-lg bg-[#171717] px-3 py-3.5 text-center font-sans text-xs font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black hover:shadow-[0_10px_22px_rgba(0,0,0,0.16)] sm:px-5 sm:text-sm"
           >
             Request Travel Quote <ArrowUpRight className="h-4 w-4" />

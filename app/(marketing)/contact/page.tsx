@@ -1,4 +1,4 @@
-const contactDescription = "Contact Zikhra Tours & Travels in HBR Layout, Nagavara, Bengaluru. Call +91 9886285028 for Umrah packages, Hajj enquiries and travel quotations.";
+const contactDescription = "Contact Zikhra Tours & Travels in HBR Layout, Nagavara, Bengaluru. Plan holidays, Umrah, corporate travel, flights and visa assistance. Request a quote.";
 import { seoTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 import Contact from "@/legacy-pages/Contact";

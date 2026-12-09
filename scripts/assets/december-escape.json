@@ -1,0 +1,8 @@
+{
+  "tool": "Built-in image_gen",
+  "prompt": "Use case: ads-marketing. Asset type: premium travel agency website December campaign background photograph, very wide landscape composition 3:1. Primary request: inviting December holiday escape imagery for a Bengaluru travel agency. Scene: serene tropical Indian coastal lagoon at golden hour, gently curving pale sand beach, coconut palms and lush emerald headland toward the right, warm sunlit turquoise sea and distant hazy hills. Editorial travel photography, refined and natural, realistic water textures, softly warm highlights, deep forest green shadows. Composition: panoramic with visual interest on the right half and calm darker green water and soft foliage across the left third so website headline can be overlaid in HTML. Beautiful, peaceful, aspirational and understated. No people close up, no buildings or monuments, no collage, no logos, no typography, no text, no watermark. A finished photographic image, not a website mockup.",
+  "outputs": [
+    "public/travel/december-escape-1280.webp",
+    "public/travel/december-escape-640.webp"
+  ]
+}

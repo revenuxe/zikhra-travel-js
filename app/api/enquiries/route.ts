@@ -1,3 +1,4 @@
+import { classifyEnquiry } from '@/lib/enquiry-classification';
 import { enquirySchema } from '@/lib/enquiry-schema';
 import { sendLeadNotification } from '@/lib/lead-email.server';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from '@/lib/supabase-public-config';
@@ -16,7 +17,7 @@ export async function POST(request: Request) {
   catch { return Response.json({ error: 'Invalid enquiry' }, { status: 400 }); }
   if (!parsed.success) return Response.json({ error: 'Please check your enquiry details.' }, { status: 400 });
 
-  const lead = { ...parsed.data, email: null, status: 'new', created_at: new Date().toISOString() };
+  const lead = { ...parsed.data, ...classifyEnquiry(parsed.data), destination: parsed.data.destination || null, page_path: parsed.data.page_path || null, email: null, status: 'new', created_at: new Date().toISOString() };
   try {
     // The existing public insert policy saves leads; no service-role key is needed.
     const saved = await fetch(`${SUPABASE_URL}/rest/v1/leads`, {

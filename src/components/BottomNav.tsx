@@ -19,7 +19,8 @@ function navActive(pathname: string, itemTo: string): boolean {
 const BottomNav = () => {
   const pathname = usePathname() ?? "";
 
-  const homeTo = "/";
+  const religious = pathname.startsWith("/religious/") || pathname.startsWith("/bangalore");
+  const homeTo = religious ? "/religious/umrah-hajj" : "/";
   const projectsTo = "/bangalore/journeys";
   const packagesTo = "/bangalore/packages";
 
@@ -28,7 +29,7 @@ const BottomNav = () => {
     { icon: Package, label: "Packages", to: packagesTo },
     { icon: null, label: "WhatsApp" },
     { icon: FolderKanban, label: "Journeys", to: projectsTo },
-    { icon: Send, label: "Contact", to: "/contact" },
+    { icon: Send, label: "Contact", to: religious ? "/religious/umrah-hajj/contact" : "/contact" },
   ];
 
   return (

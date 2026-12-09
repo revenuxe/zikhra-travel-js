@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
-const enquiry = "/contact?journey=Ramadan+Umrah#enquiry";
+const enquiry = "/religious/umrah-hajj/contact?journey=Ramadan+Umrah#enquiry";
 const faqs = [
   { question: "Can I enquire for the first weeks or the last ten nights?", answer: "Yes. Tell us which part of Ramadan you prefer, your travel window and your intended length of stay. We will discuss suitable options and confirm dates and availability in your quotation." },
   { question: "Can I request a hotel close to the Haram?", answer: "Share your preferred location, room type and budget. Ask us to confirm the named hotel, distance, access and transport arrangements before booking, especially if you are travelling with children or older family members." },

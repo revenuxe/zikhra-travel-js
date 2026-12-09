@@ -16,7 +16,7 @@ export default function LocationsView() {
         <div className="relative mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
           <h1 className="max-w-[12ch] font-sans text-[3.35rem] font-light leading-[0.97] tracking-[-0.07em] text-[#171717] sm:text-6xl md:max-w-[15ch] md:text-7xl lg:text-[5.8rem]">Umrah & Hajj Tours from Bangalore</h1>
           <p className="mt-8 max-w-xl font-sans text-[1.03rem] font-light leading-[1.72] tracking-[-0.02em] text-[#525252] md:text-[1.15rem]">Explore Umrah packages, Hajj guidance and family travel from your neighbourhood.</p>
-          <Link href="/contact" className="mt-10 inline-flex items-center rounded-lg bg-[#171717] px-5 py-3.5 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Plan Your Journey</Link>
+          <Link href="/religious/umrah-hajj/contact" className="mt-10 inline-flex items-center rounded-lg bg-[#171717] px-5 py-3.5 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Plan Your Journey</Link>
         </div>
       </section>
       <TrustedPartners />
@@ -28,7 +28,7 @@ export default function LocationsView() {
           </div>
         </div>
       </section>
-      <section className="section-padding bg-[#f5f5f3]"><div className="mx-auto max-w-4xl rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_10px_24px_rgba(0,0,0,0.045)] sm:p-8"><h2 className="font-sans text-2xl font-light tracking-[-0.04em] text-[#171717]">Not sure where to begin?</h2><p className="mt-3 font-sans text-sm leading-relaxed text-[#5b5b5b]">Share your travel dates, departure city, group size, and budget. We can help you compare suitable options and plan the next steps.</p><Link href="/contact" className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Talk to our team</Link></div></section>
+      <section className="section-padding bg-[#f5f5f3]"><div className="mx-auto max-w-4xl rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_10px_24px_rgba(0,0,0,0.045)] sm:p-8"><h2 className="font-sans text-2xl font-light tracking-[-0.04em] text-[#171717]">Not sure where to begin?</h2><p className="mt-3 font-sans text-sm leading-relaxed text-[#5b5b5b]">Share your travel dates, departure city, group size, and budget. We can help you compare suitable options and plan the next steps.</p><Link href="/religious/umrah-hajj/contact" className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Talk to our team</Link></div></section>
       <ContactForm />
       <Footer /><BottomNav />
     </div>

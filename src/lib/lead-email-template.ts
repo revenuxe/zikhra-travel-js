@@ -1,3 +1,4 @@
+import { scopeLabels, serviceLabels } from './enquiry-classification';
 import type { Database } from '@/integrations/supabase/types';
 
 export type NotificationLead = Database['public']['Tables']['leads']['Row'];
@@ -6,6 +7,7 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': 
 export function leadEmailContent(lead: NotificationLead) {
   const fields = [
     ['Name', lead.name], ['Phone', lead.phone], ['Email', lead.email],
+    ['Form', lead.enquiry_scope ? scopeLabels[lead.enquiry_scope] : null], ['Service', lead.service_type ? serviceLabels[lead.service_type] : null], ['Destination', lead.destination], ['Page', lead.page_path],
     ['Departure city', lead.area], ['Journey', lead.project_type], ['Package', lead.package_name],
     ['Airline / flight option', lead.airline], ['Room sharing', lead.sharing],
     ['Preferred departure', lead.preferred_departure || 'Flexible / to discuss'],

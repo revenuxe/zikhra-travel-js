@@ -7,14 +7,14 @@ import ContactForm from "@/components/ContactForm";
 import { COMPANY, MAPS_URL } from "@/lib/company";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 
-export default function Contact() {
+export default function Contact({ religious = false }: { religious?: boolean }) {
   return <div className="min-h-screen bg-[#f7f7f4] text-[#171717]">
     <Header />
     <main className="mx-auto max-w-6xl px-5 pb-16 pt-28 sm:px-8 sm:pt-32">
       <div className="mb-7 max-w-2xl sm:mb-10">
         <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.24em] text-[#8b713e]">Let us plan your journey</p>
         <h1 className="font-display text-4xl leading-tight sm:text-5xl">Contact Zikhra Tours &amp; Travels in Bengaluru</h1>
-        <p className="mt-4 max-w-lg text-sm leading-6 text-[#666]">Umrah, Hajj enquiries or your next family trip. Tell us what you have in mind.</p>
+        <p className="mt-4 max-w-lg text-sm leading-6 text-[#666]">{religious ? "Tell us about your Umrah plans or Hajj enquiry. Our team will help you explore the next steps." : "Holidays, pilgrimages, business trips or the details in between. Choose a service and tell us where you want to go."}</p>
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
         <aside aria-label="Contact our Bengaluru team" className="space-y-4">
@@ -37,7 +37,7 @@ export default function Contact() {
           </section>
           <p className="px-1 text-xs leading-5 text-[#777]">Serving HBR Layout, HRBR Layout, Nagavara, Hebbal, RT Nagar and travellers across Bengaluru.</p>
         </aside>
-        <ContactForm />
+        <ContactForm scope={religious ? "religious" : "agency"} />
       </div>
     </main>
     <Footer /><BottomNav />

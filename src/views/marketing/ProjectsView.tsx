@@ -70,7 +70,7 @@ export default function ProjectsView({ market = "bangalore" }: Props) {
             <Link href={servicesIndexPath(market)} className="text-gold hover:underline">
               Explore Travel Services
             </Link>
-            <Link href="/contact" className="text-gold hover:underline">
+            <Link href="/religious/umrah-hajj/contact" className="text-gold hover:underline">
               Discuss Your Journey
             </Link>
           </div>

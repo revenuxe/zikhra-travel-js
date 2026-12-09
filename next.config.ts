@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
   { source: "/all-pages", headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] }
  ]; },
  async redirects() { return [
+  { source: "/bangalore/services", destination: "/religious/umrah-hajj/services", permanent: true },
+  { source: "/bangalore", destination: "/religious/umrah-hajj", permanent: true },
   { source: "/bangalore/destinations", destination: "/bangalore/destinations/makkah", permanent: true },
   { source: "/services/full-home", destination: "/bangalore/services/umrah-packages", permanent: true },
   { source: "/bangalore/services/full-home", destination: "/bangalore/services/umrah-packages", permanent: true },
@@ -80,8 +82,8 @@ const nextConfig: NextConfig = {
   { source: "/bengaluru", destination: "/bangalore", permanent: true },
   { source: "/bengaluru/:path*", destination: "/bangalore/:path*", permanent: true },
   { source: "/area/:path*", destination: "/bangalore/:path*", permanent: true },
-  { source: "/services", destination: "/bangalore/services", permanent: true },
-  { source: "/services/:path*", destination: "/bangalore/services/:path*", permanent: true },
+
+  { source: "/services/:slug", destination: "/bangalore/services/:slug", permanent: true },
   { source: "/journeys", destination: "/bangalore/journeys", permanent: true },
   { source: "/journeys/:path*", destination: "/bangalore/journeys/:path*", permanent: true },
   { source: "/destinations", destination: "/bangalore/destinations/makkah", permanent: true },

@@ -40,7 +40,7 @@ export default function AreaDetailView({ area }: Props) {
         </h1>
         <p className="mt-8 max-w-xl font-sans text-[1.03rem] font-light leading-[1.72] tracking-[-0.02em] text-[#525252] md:text-[1.15rem]">Umrah packages, Hajj guidance and family travel from {area.name}, {area.city}.</p>
         <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link href="/contact" className="inline-flex items-center rounded-lg bg-[#171717] px-4 py-3.5 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Plan Your Journey</Link>
+          <Link href="/religious/umrah-hajj/contact" className="inline-flex items-center rounded-lg bg-[#171717] px-4 py-3.5 font-sans text-sm font-medium text-white transition-colors hover:bg-black">Plan Your Journey</Link>
           <Link href="/bangalore/packages" className="inline-flex items-center gap-2 rounded-lg border border-black/20 bg-white/60 px-4 py-3.5 font-sans text-sm font-medium text-[#171717] transition-colors hover:bg-white">Explore Packages<ArrowUpRight size={16}/></Link>
         </div>
         <p className="mt-4 max-w-xl font-sans text-xs text-muted-foreground">

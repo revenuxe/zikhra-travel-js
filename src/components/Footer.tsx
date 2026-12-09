@@ -1,4 +1,6 @@
-﻿import Link from "next/link";
+"use client";
+import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { Facebook, Instagram } from "lucide-react";
 import { COMPANY, MAPS_URL } from "@/lib/company";
 const logo = { src: "/travel/zikhra-travel-logo.svg" };
@@ -9,8 +11,14 @@ const resourceLinks = [{ label: "Travel Package Guide", to: "/bangalore/travel-p
 const linkClass = "font-sans text-sm leading-relaxed text-[#666] transition-colors hover:text-black";
 
 export default function Footer() {
+  const pathname = usePathname() || "";
+  const religious = pathname.startsWith("/religious/") || pathname.startsWith("/bangalore");
+  const base = religious ? "/religious/umrah-hajj" : "";
+  const travelLinks = religious ? studioLinks.map(link => ({...link,to:link.to === "/about" || link.to === "/contact" ? base + link.to : link.to})) : [{label:"About us",to:"/about"},{label:"Services",to:"/services"},{label:"Explore destinations",to:"/#destinations"},{label:"Contact",to:"/contact"}];
+  const visibleResources = religious ? resourceLinks : [{label:"Travel journal",to:"/blog"},{label:"Plan your journey",to:"/contact"},{label:"About Zikhra",to:"/about"},{label:"Travel services",to:"/services"}];
+  const agencyLinks = [{label:"Domestic holidays",to:"/contact?journey=Domestic+holidays"},{label:"International holidays",to:"/contact?journey=International+holidays"},{label:"Corporate travel",to:"/contact?journey=Corporate+travel"},{label:"Flights & visa assistance",to:"/contact?journey=Flights"}];
   return (
-    <footer className="bg-[#f3f3f1] px-5 pb-24 pt-8 sm:px-8 sm:pt-12">
+    <footer data-footer={religious ? "religious" : "agency"} className="bg-[#f3f3f1] px-5 pb-24 pt-8 sm:px-8 sm:pt-12">
       <div className="mx-auto max-w-7xl rounded-[2rem] border border-black/10 bg-white px-6 py-10 shadow-[0_16px_45px_rgba(0,0,0,0.06)] sm:px-10 sm:py-12 lg:px-12">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.65fr_0.75fr_0.9fr_0.9fr] lg:gap-10">
           <div className="max-w-sm">
@@ -26,20 +34,20 @@ export default function Footer() {
               </a>
             </nav>
           </div>
-          <FooterColumn title="Travel" links={studioLinks} />
+          <FooterColumn title="Travel" links={travelLinks} />
           <div>
-            <FooterColumn title="Services" links={serviceLinks} />
-            <Link prefetch={false} href="/bangalore/services" className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Explore more services</Link>
+            <FooterColumn title="Services" links={religious ? serviceLinks : agencyLinks} />
+            <Link prefetch={false} href={religious ? "/religious/umrah-hajj/services" : "/services"} className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Explore more services</Link>
           </div>
           <div>
             <h4 className="mb-5 font-sans text-sm font-medium text-[#171717]">Resources</h4>
-            <ul className="space-y-3">{resourceLinks.map((link) => <li key={link.label}><Link prefetch={false} href={link.to} className={linkClass}>{link.label}</Link></li>)}</ul>
+            <ul className="space-y-3">{visibleResources.map((link) => <li key={link.label}><Link prefetch={false} href={link.to} className={linkClass}>{link.label}</Link></li>)}</ul>
           </div>
         </div>
         <div className="my-10 h-px bg-black/10" />
         <div className="flex flex-col gap-4 font-sans text-xs text-[#777] sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Zikhra Tours & Travels. All rights reserved.</p>
-          <div className="hide-scrollbar flex min-w-0 shrink-0 flex-nowrap gap-4 overflow-x-auto whitespace-nowrap pb-1 text-[11px] sm:gap-6 sm:text-xs"><Link prefetch={false} href="/blog" className="hover:text-black">Blog</Link><Link prefetch={false} href="/privacy" className="hover:text-black">Privacy Policy</Link><Link prefetch={false} href="/terms" className="hover:text-black">Terms & Conditions</Link><Link prefetch={false} href="/contact" className="hover:text-black">Contact</Link></div>
+          <div className="hide-scrollbar flex min-w-0 shrink-0 flex-nowrap gap-4 overflow-x-auto whitespace-nowrap pb-1 text-[11px] sm:gap-6 sm:text-xs"><Link prefetch={false} href="/blog" className="hover:text-black">Blog</Link><Link prefetch={false} href="/privacy" className="hover:text-black">Privacy Policy</Link><Link prefetch={false} href="/terms" className="hover:text-black">Terms & Conditions</Link><Link prefetch={false} href={base + "/contact"} className="hover:text-black">Contact</Link></div>
         </div>
       </div>
     </footer>

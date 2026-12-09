@@ -5,9 +5,9 @@ import Providers from "./providers";
 
 import { DEFAULT_OG_IMAGE_PATH, pageOpenGraph, SITE_NAME, SITE_URL, twitterSummaryLarge } from "@/lib/seo";
 
-const defaultTitle = "Umrah & Hajj Packages in Bangalore | Zikhra Tours & Travels";
+const defaultTitle = "Travel Agency in Bangalore | Umrah & Holidays | Zikhra";
 const defaultDescription =
-  "Explore Umrah packages, Hajj guidance and family travel from HBR Layout, Bengaluru. Call Zikhra on +91 9886285028 for availability and quotations.";
+  "Plan Umrah, Hajj enquiries, India holidays, international trips and corporate travel with Zikhra in Bengaluru. WhatsApp us for a personalised travel quote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

@@ -14,6 +14,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
     "",
     "/about",
+    "/services",
+    "/religious/umrah-hajj",
+    "/religious/umrah-hajj/about",
+    "/religious/umrah-hajj/contact",
     "/contact",
     "/bangalore/travel-package-guide",
     "/umrah-package-guide-bangalore",
@@ -42,7 +46,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.82,
     })),
     {
-      url: absoluteUrl("/bangalore/services"),
+      url: absoluteUrl("/religious/umrah-hajj/services"),
       lastModified: contentUpdated,
       changeFrequency: "weekly" as const,
       priority: 0.88,

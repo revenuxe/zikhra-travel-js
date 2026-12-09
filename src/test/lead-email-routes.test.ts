@@ -8,6 +8,15 @@ const request = (body: unknown, origin='https://www.zikhra.com') => new Request(
 beforeEach(() => { fetchMock.mockReset(); mail.send.mockReset(); vi.stubGlobal('fetch', fetchMock); vi.stubGlobal('AbortSignal', { timeout: () => new AbortController().signal }); vi.spyOn(console, 'error').mockImplementation(()=>{}); });
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 describe('enquiry submission API', () => {
+ it('stores agency service and destination separately while keeping religious package enquiries compatible', async () => {
+  fetchMock.mockResolvedValue(new Response(null, { status: 201 })); mail.send.mockResolvedValue('email-id');
+  const response = await POST(request({ ...lead, source: 'agency-contact', project_type: 'Domestic holidays', destination: ' Kerala ', page_path: '/contact' }));
+  expect(response.status).toBe(200);
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ enquiry_scope: 'agency', service_type: 'domestic', destination: 'Kerala', page_path: '/contact' });
+  expect(mail.send).toHaveBeenCalledWith(expect.objectContaining({ enquiry_scope: 'agency', service_type: 'domestic', destination: 'Kerala' }));
+  await POST(request(lead));
+  expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toMatchObject({ enquiry_scope: 'religious', service_type: 'umrah', destination: null });
+ });
  it('saves validated enquiries before sending email, without a service key', async () => {
   fetchMock.mockResolvedValue(new Response(null, { status: 201 })); mail.send.mockResolvedValue('email-id');
   const response = await POST(request(lead));

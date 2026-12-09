@@ -41,6 +41,10 @@ export type Database = {
     Tables: {
       leads: {
         Row: {
+          enquiry_scope: "agency" | "religious" | "unspecified"
+          service_type: "umrah" | "hajj" | "domestic" | "international" | "honeymoon" | "corporate" | "flights" | "visa" | "transfers" | "general"
+          destination: string | null
+          page_path: string | null
           airline: string | null
           area: string | null
           created_at: string
@@ -61,6 +65,10 @@ export type Database = {
           travellers: number | null
         }
         Insert: {
+          enquiry_scope?: "agency" | "religious" | "unspecified"
+          service_type?: "umrah" | "hajj" | "domestic" | "international" | "honeymoon" | "corporate" | "flights" | "visa" | "transfers" | "general"
+          destination?: string | null
+          page_path?: string | null
           airline?: string | null
           area?: string | null
           created_at?: string
@@ -81,6 +89,10 @@ export type Database = {
           travellers?: number | null
         }
         Update: {
+          enquiry_scope?: "agency" | "religious" | "unspecified"
+          service_type?: "umrah" | "hajj" | "domestic" | "international" | "honeymoon" | "corporate" | "flights" | "visa" | "transfers" | "general"
+          destination?: string | null
+          page_path?: string | null
           airline?: string | null
           area?: string | null
           created_at?: string

@@ -26,9 +26,9 @@ import {
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
-const title = "Umrah & Hajj Packages | Zikhra Tours & Travels";
+const title = "Umrah Packages from Bangalore & Hajj Enquiries | Zikhra";
 const description =
-  "Explore Umrah packages, Hajj guidance and family travel with Zikhra Tours and Travels in Bangalore. Compare flights, prices and departure batches.";
+  "Explore Umrah packages from Bangalore with Zikhra. Compare stays, flights and departure dates, or enquire about Hajj. WhatsApp us for a personalised quote.";
 
 const keywords = uniqueKeywords(
   BANGALORE_CORE_KEYWORDS,

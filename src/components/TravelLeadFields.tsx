@@ -6,11 +6,11 @@ import { flightSchema, useTravelCatalogue } from "@/lib/travel-cms";
 import Link from "next/link";
 import DepartureDatesNotice from "@/components/DepartureDatesNotice";
 
-const journeys = ["Umrah", "Hajj enquiry", "Ramadan Umrah", "Family Umrah", "Group Umrah", "Private Umrah", "Muslim-friendly holiday", "Visa, flights & transfers"];
+const religiousJourneys = ["Umrah", "Hajj enquiry", "Ramadan Umrah", "Family Umrah", "Group Umrah", "Private Umrah", "Muslim-friendly holiday", "Visa, flights & transfers"];
 
 export type TravelLeadFormData = {
   name: string; phone: string; area: string; projectType: string;
-  travelDate: string; travellers: string; message: string;
+  travelDate: string; travellers: string; message: string; destination?: string;
   packageId?: string; packageName?: string;
   flightId?: string; airline?: string; sharing?: string; pricePerAdult?: number;
 };
@@ -20,14 +20,15 @@ export const emptyTravelLead: TravelLeadFormData = {
 
 /** Keeps the existing database columns compatible while recording travel preferences. */
 export function travelLeadMessage(data: TravelLeadFormData): string {
-  return [data.packageName ? `Selected package: ${data.packageName}` : "", data.airline ? `Airline: ${data.airline}` : "", data.sharing ? `Room sharing: ${data.sharing}` : "", data.travelDate ? `Preferred departure: ${data.travelDate}` : "Departure dates: flexible",
+  return [data.destination?.trim() ? `Destination: ${data.destination.trim()}` : "", data.packageName ? `Selected package: ${data.packageName}` : "", data.airline ? `Airline: ${data.airline}` : "", data.sharing ? `Room sharing: ${data.sharing}` : "", data.travelDate ? `Preferred departure: ${data.travelDate}` : "Departure dates: flexible",
     data.travellers ? `Number of travellers: ${data.travellers}` : "Traveller count: to discuss",
     data.message.trim()].filter(Boolean).join("\n");
 }
 
-export default function TravelLeadFields({ value, onChange, compact = false }: {
-  value: TravelLeadFormData; onChange: (value: TravelLeadFormData) => void; compact?: boolean;
+export default function TravelLeadFields({ value, onChange, compact = false, scope = "religious" }: {
+  value: TravelLeadFormData; onChange: (value: TravelLeadFormData) => void; compact?: boolean; scope?: "agency" | "religious";
 }) {
+  const journeys = scope === "agency" ? ["Domestic holidays", "International holidays", "Honeymoon", "Corporate travel", "Flights", "Visa assistance", "Hotels & transfers", ...religiousJourneys] : religiousJourneys;
   const { categories, packages, loading, error } = useTravelCatalogue();
   const [customDate, setCustomDate] = useState(false);
   const umrah = /umrah/i.test(value.projectType);
@@ -60,13 +61,14 @@ export default function TravelLeadFields({ value, onChange, compact = false }: {
     <label className="block space-y-2"><span className="text-sm font-medium text-[#444]">Departure city</span><input aria-label="Departure city" autoComplete="address-level2" placeholder="Departure city (e.g. Bangalore)" required maxLength={120} value={value.area} onChange={e => set("area", e.target.value)} className={field} /></label>
     <Select value={value.projectType} onValueChange={next => { if (!next || next === value.projectType) return; setCustomDate(false); onChange({ ...value, projectType: next, packageId: undefined, packageName: undefined, flightId: undefined, airline: undefined, sharing: undefined, pricePerAdult: undefined, travelDate: value.packageId ? "" : value.travelDate }); }} required name="journey">
       <SelectTrigger aria-label="Journey or package" className={field + " h-auto min-h-11 rounded-xl text-left focus:ring-2 focus:ring-[#b89b60]/20 focus:ring-offset-0 data-[placeholder]:text-muted-foreground/70"}>
-        <SelectValue placeholder="Choose a journey or package">{value.projectType || undefined}</SelectValue>
+        <SelectValue placeholder={scope === "agency" ? "Select a travel service" : "Choose a journey or package"}>{value.projectType || undefined}</SelectValue>
       </SelectTrigger>
       <SelectContent sideOffset={6} collisionPadding={12} className="z-[100] max-h-[min(360px,var(--radix-select-content-available-height))] rounded-2xl border-black/10 bg-white p-1.5 font-sans text-[#171717] shadow-[0_12px_40px_rgba(0,0,0,0.14)]">
         <div className="px-3 pb-2 pt-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#777]">Your journey</div>
         {journeyOptions.map(journey => <SelectItem key={journey} value={journey} className="min-h-11 cursor-pointer rounded-lg py-3 pr-4 text-sm focus:bg-[#f3efe6] focus:text-[#171717] data-[state=checked]:bg-[#f3efe6] data-[state=checked]:font-medium">{journey}</SelectItem>)}
       </SelectContent>
     </Select>
+    {scope === "agency" && <label className="block space-y-2"><span className="text-sm font-medium text-[#444]">Destination</span><input aria-label="Destination" placeholder="e.g. Kerala, Dubai or help me choose" maxLength={150} value={value.destination || ""} onChange={e => set("destination", e.target.value)} className={field} /></label>}
     {umrah && <div>
       <Select value={value.packageId || ""} disabled={loading || !!error || !umrahPackages.length} onValueChange={id => {
         const pkg = umrahPackages.find(p => p.id === id);

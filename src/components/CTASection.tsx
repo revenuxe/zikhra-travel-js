@@ -26,7 +26,7 @@ const CTASection = ({ market = "bangalore" }: Props) => {
             className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-full font-sans text-sm font-medium gold-gradient text-primary-foreground transition-all duration-300 hover:scale-105 gold-glow"
           ><img src={whatsappIcon.src} alt={copy.ctaWhatsappAlt} className="w-4 h-4 brightness-0 invert" /> Chat on WhatsApp</a>
           <Link
-            href="/contact"
+            href="/religious/umrah-hajj/contact"
             className="gold-gradient px-8 py-3.5 rounded-full font-sans text-sm font-medium text-primary-foreground transition-all duration-300 hover:scale-105 gold-glow"
           >
             Request a quotation

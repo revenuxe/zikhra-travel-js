@@ -17,9 +17,9 @@ import { BANGALORE_CORE_KEYWORDS, BANGALORE_COST_KEYWORDS, BANGALORE_SERVICE_KEY
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
-const homeTitle = "Umrah, Holidays & Corporate Travel | Zikhra Tours & Travels";
+const homeTitle = "Travel Agency in Bangalore | Umrah & Holidays | Zikhra";
 const homeDescription =
-  "Plan Umrah and Hajj journeys, domestic holidays, international escapes and corporate travel with Zikhra Tours & Travels in Bengaluru. Get a personalised travel quotation.";
+  "Plan Umrah, Hajj enquiries, India holidays, international trips and corporate travel with Zikhra in Bengaluru. WhatsApp us for a personalised travel quote.";
 
 
 
