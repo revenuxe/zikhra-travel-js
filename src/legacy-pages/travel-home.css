@@ -206,9 +206,9 @@
 }
 
 /* Short, single-line category titles at every card size. */
-.th-card-copy h3{white-space:nowrap}
-@media(max-width:700px){.th-card-copy h3{font-size:clamp(17px,4.3vw,27px);line-height:1.15;letter-spacing:-.035em}}
-@media(max-width:390px){.th-card-copy h3{font-size:clamp(15px,4.2vw,17px)}}
+.th-card{container-type:inline-size}
+.th-card-copy h3{white-space:nowrap;font-weight:600}
+@media(max-width:700px){.th-card-copy h3{font-size:20px;font-size:clamp(17px,12.5cqi,30px);line-height:1.15;letter-spacing:-.04em}}
 
 @media(max-width:700px){
 .th-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
