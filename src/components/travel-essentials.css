@@ -337,3 +337,7 @@
 @media(max-width:700px){.te-cards,.te-related .te-cards,.te-home-cards .te-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.te-service-card{height:285px;min-height:0;border-radius:18px}.te-card-content{padding:0 14px 14px}.te-card-content h3{font-size:25px;line-height:1.08;min-height:0;margin:8px 0}.te-card-content p{font-size:14px;line-height:1.5;min-height:0;margin-bottom:11px}.te-card-content .te-kicker{font-size:9px;letter-spacing:.08em}.te-card-badge{top:15px;left:12px;max-width:calc(100% - 57px);padding:6px 8px;font-size:9px}.te-card-save{width:34px;height:34px;right:10px;top:12px}.te-card-save svg{width:18px;height:18px}.te-card-cta{min-height:44px;font-size:12px;gap:6px;padding-top:12px}.te-card-arrow{width:28px;height:28px}.te-card-arrow svg{width:16px;height:16px}}
 @media(max-width:359px){.te-cards,.te-related .te-cards,.te-home-cards .te-cards{grid-template-columns:1fr}.te-service-card{height:310px;min-height:0}.te-card-content{padding:0 22px 20px}.te-card-content h3{font-size:34px;min-height:0}.te-card-content p{font-size:16px;min-height:0}.te-card-badge{font-size:11px}.te-card-cta{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.te-service-card,.te-card-image>img,.te-card-save,.te-card-arrow{transition:none}.te-service-card:hover{transform:none}}
+
+/* Scale titles against each card so full service names stay on one line. */
+.te-service-card{container-type:inline-size}
+.te-card-content h3{white-space:nowrap;font-size:20px;font-size:clamp(18px,10.5cqi,34px);letter-spacing:-.035em}
