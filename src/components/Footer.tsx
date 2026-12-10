@@ -14,7 +14,7 @@ export default function Footer() {
   const pathname = usePathname() || "";
   const religious = pathname.startsWith("/religious/umrah-hajj/bangalore");
   const base = religious ? "/religious/umrah-hajj/bangalore" : "";
-  const travelLinks = religious ? studioLinks.map(link => ({...link,to:link.to === "/about" || link.to === "/contact" ? base + link.to : link.to})) : [{label:"About us",to:"/about"},{label:"Services",to:"/services"},{label:"Explore destinations",to:"/#destinations"},{label:"Contact",to:"/contact"}];
+  const travelLinks = religious ? studioLinks.map(link => ({...link,to:link.to === "/contact" ? base + link.to : link.to})) : [{label:"About us",to:"/about"},{label:"Services",to:"/services"},{label:"Explore destinations",to:"/#destinations"},{label:"Contact",to:"/contact"}];
   const visibleResources = religious ? resourceLinks : [{label:"Travel journal",to:"/blog"},{label:"Plan your journey",to:"/contact"},{label:"About Zikhra",to:"/about"},{label:"Travel services",to:"/services"}];
   const agencyLinks = [{label:"Domestic holidays",to:"/contact?journey=Domestic+holidays"},{label:"International holidays",to:"/contact?journey=International+holidays"},{label:"Corporate travel",to:"/contact?journey=Corporate+travel"},{label:"Flight tickets",to:"/travel-essentials/flight-tickets"},{label:"Visa assistance",to:"/travel-essentials/visa-assistance"},{label:"Hotels & transfers",to:"/travel-essentials"}];
   return (

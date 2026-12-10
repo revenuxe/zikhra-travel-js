@@ -21,7 +21,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     essentialsBase,
     ...travelEssentials.map(service => `${essentialsBase}/${service.slug}`),
     "/religious/umrah-hajj/bangalore",
-    "/religious/umrah-hajj/bangalore/about",
     "/religious/umrah-hajj/bangalore/contact",
     "/contact",
     "/religious/umrah-hajj/bangalore/travel-package-guide",

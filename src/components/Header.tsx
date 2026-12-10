@@ -12,7 +12,7 @@ export default function Header() {
   const religious = pathname.startsWith("/religious/umrah-hajj/bangalore");
   const base = religious ? "/religious/umrah-hajj/bangalore" : "";
   const links = [
-    { label: "About", href: base + "/about" },
+    { label: "About", href: "/about" },
     { label: "Services", href: religious ? base + "/services" : "/services" },
     ...(!religious ? [{ label: "Travel essentials", href: "/travel-essentials" }] : []),
     { label: "Contact", href: base + "/contact" },

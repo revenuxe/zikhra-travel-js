@@ -122,7 +122,7 @@ const nextConfig: NextConfig = {
   { source: "/travel-package-guide", destination: "/religious/umrah-hajj/bangalore/travel-package-guide", permanent: true },
   { source: "/bangalore/:path*", destination: "/religious/umrah-hajj/bangalore/:path*", permanent: true },
   {"source":"/religious/umrah-hajj","destination":"/religious/umrah-hajj/bangalore","permanent":true},
-  {"source":"/religious/umrah-hajj/about/:path*","destination":"/religious/umrah-hajj/bangalore/about/:path*","permanent":true},
+  {"source":"/religious/umrah-hajj/about/:path*","destination":"/about","permanent":true},
   {"source":"/religious/umrah-hajj/contact/:path*","destination":"/religious/umrah-hajj/bangalore/contact/:path*","permanent":true},
   {"source":"/religious/umrah-hajj/destinations/:path*","destination":"/religious/umrah-hajj/bangalore/destinations/:path*","permanent":true},
   {"source":"/religious/umrah-hajj/family-umrah-package-guide/:path*","destination":"/religious/umrah-hajj/bangalore/family-umrah-package-guide/:path*","permanent":true},

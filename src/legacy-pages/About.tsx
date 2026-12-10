@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BottomNav from "@/components/BottomNav";
 import ContactForm from "@/components/ContactForm";
-import { Award, Users, Clock, Target, ArrowUpRight } from "lucide-react";
+import { Award, Users, Clock, Target } from "lucide-react";
 
 const stats = [
   { number: "Umrah", label: "Journey Planning" },
@@ -56,18 +56,6 @@ const About = () => {
         <h2 className="font-serif text-2xl gold-text mb-6">Our Philosophy</h2>
         <p className="font-sans text-foreground/80 text-sm leading-relaxed mb-4">Zikhra Tours & Travels focuses on thoughtful pilgrimage and travel planning from Bangalore. We help individuals, families, and groups explore Umrah itineraries, discuss Hajj enquiries, and plan journeys around their dates, budget, and preferences.</p>
         <p className="font-sans text-foreground/80 text-sm leading-relaxed">Our approach starts with listening. Accommodation, room sharing, transfers, meals, and travel pace are discussed together, with the confirmed arrangements set out in a written quotation before booking.</p>
-      </section>
-
-      <section aria-labelledby="revenuxe-heading" className="px-6 pb-12 sm:px-10 sm:pb-16">
-        <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 rounded-2xl border border-[#b89b60]/25 bg-gradient-to-br from-[#faf7ef] to-white px-6 py-7 text-center shadow-[0_8px_30px_rgba(184,155,96,0.08)] sm:flex-row sm:justify-between sm:px-8 sm:text-left">
-          <div>
-            <p className="mb-2 font-sans text-[10px] uppercase tracking-[0.25em] text-[#806631]">The company behind our journey</p>
-            <h2 id="revenuxe-heading" className="font-serif text-2xl text-[#171717]">A Venture of Revenuxe</h2>
-          </div>
-          <a href="https://www.revenuxe.com" target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#b89b60]/40 bg-white px-5 py-3 font-sans text-sm text-[#171717] transition-colors hover:border-[#b89b60] hover:bg-[#f7f4ed] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b89b60] focus-visible:ring-offset-2">
-            Visit Revenuxe <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-        </div>
       </section>
 
       <section className="section-padding bg-luxury-dark">
