@@ -19,10 +19,10 @@ export type CateringOption = { name: string; description: string; image: string;
 const options: Record<string, CateringOption[]> = {
   "nikah": [
     {
-      "name": "Intimate Nikah meal",
+      "name": "Nikah Catering Package",
       "description": "A small family meal with favourite dishes and serving arrangements suited to your ceremony.",
       "image": "/catering/nikah-service.webp",
-      "imageAlt": "Intimate Nikah meal catering inspiration"
+      "imageAlt": "Nikah Catering Package inspiration"
     },
     {
       "name": "Nikah biryani feast",
