@@ -1,0 +1,10 @@
+.events-home .events-brand{display:block;font-size:14px;letter-spacing:.24em;margin-bottom:20px;color:#eff5e9}
+.events-home .events-heading{white-space:normal}
+.events-home .events-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:45px;border-bottom:1px solid #e5e8e1}
+.events-details article{padding:10px}.events-details h3{font-family:'Cormorant Garamond',serif;font-size:28px;margin:12px 0}.events-details p{font-size:13px;line-height:1.8;color:#76816f}
+.events-home .events-card-title{white-space:normal}
+.events-home .th-card-photo>img{object-position:center 30%}
+.events-home .th-hero>img{object-position:65% center}
+.events-home .th-december-banner>img{object-position:center 65%}
+@media(min-width:701px){.events-home .th-search{grid-template-columns:1.3fr 1fr 1fr 1fr 1fr}}
+@media(max-width:700px){.events-home .events-details{grid-template-columns:1fr;gap:10px;padding-block:25px}.events-home .th-custom-trip{white-space:nowrap}.events-home .th-hero-caption{display:none}}

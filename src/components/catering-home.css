@@ -1,0 +1,4 @@
+.catering-home .th-card-photo>img{object-position:center 30%}
+.catering-home .th-spiritual>img{object-position:center 45%}
+.catering-home .th-hero>img{object-position:65% center}
+@media(min-width:701px) and (max-width:1050px){.catering-home .th-search{grid-template-columns:repeat(2,minmax(0,1fr))}.catering-home .th-search>button{grid-column:1/-1}}

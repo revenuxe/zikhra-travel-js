@@ -16,6 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/about",
     "/services",
+    "/events",
+    "/catering",
     essentialsBase,
     ...travelEssentials.map(service => `${essentialsBase}/${service.slug}`),
     "/religious/umrah-hajj/bangalore",

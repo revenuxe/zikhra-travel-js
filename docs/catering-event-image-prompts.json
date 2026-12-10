@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen",
+  "prompts": [
+    {
+      "asset": "/catering/nikah-event.webp",
+      "prompt": "An elegant Indian Muslim Nikah ceremony in Bengaluru, bride in modest ivory bridal dress with dupatta covering her head and groom in ivory sherwani seated together beneath a cream floral canopy, families respectfully gathered, beautiful intimate venue, focus on couple and ceremony setting, no food closeups."
+    },
+    {
+      "asset": "/catering/walima-event.webp",
+      "prompt": "A grand Indian Muslim Walima reception in Bengaluru, a beautifully dressed modest bride and groom greeting guests beside an elegant ivory and gold floral reception stage, warm chandeliers, professional sophisticated wedding event atmosphere, venue and people clearly visible, no food closeups."
+    },
+    {
+      "asset": "/catering/iftar-event.webp",
+      "prompt": "An authentic multigenerational Indian Muslim community Iftar gathering in a tasteful garden courtyard at dusk, families seated together at long tables with dates and water visible as small details, warm lanterns and string lights, guests conversing, focus on togetherness and event atmosphere rather than food."
+    }
+  ]
+}

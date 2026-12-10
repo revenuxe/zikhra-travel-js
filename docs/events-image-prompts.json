@@ -1,0 +1,55 @@
+{
+  "tool": "Built-in image_gen",
+  "style": "Photorealistic editorial Indian event photography; portrait cards with focal subjects in upper half, no text or logos.",
+  "hero": "Wide Bengaluru garden celebration at dusk with floral stage, set tables and warm fairy lights; darker left area for heading.",
+  "cards": [
+    {
+      "asset": "/events/birthdays.webp",
+      "prompt": "A beautifully styled children's birthday party in Bengaluru: a full pastel balloon arch framing a birthday cake on a pedestal, small party table and wrapped gifts. Show the complete party setup, not a close-up of balloons."
+    },
+    {
+      "asset": "/events/corporate.webp",
+      "prompt": "An active corporate conference in Bengaluru, Indian business audience seated facing a professionally lit stage with a presenter, large unbranded screen and elegant event lighting. Real people attending an event, not an empty meeting room."
+    },
+    {
+      "asset": "/events/haldi.webp",
+      "prompt": "An unmistakable Indian Haldi ceremony setup: abundant yellow and orange marigold garlands, yellow fabric canopy, brass bowls of turmeric paste and flower petals, ornate low yellow seat in a sunny garden. Authentic Indian celebration styling."
+    },
+    {
+      "asset": "/events/anniversaries.webp",
+      "prompt": "An Indian married couple in their forties smiling together behind a beautiful ivory anniversary cake with two champagne-free sparkling juice glasses, candlelit floral dinner table, warm fairy lights. Clearly a romantic anniversary celebration indoors, not a wedding portrait."
+    },
+    {
+      "asset": "/events/weddings.webp",
+      "prompt": "A grand Indian wedding reception stage: ornate ivory sofa, elaborate red and ivory floral arch, golden hanging lights and richly decorated reception venue. Wide view of the beautiful complete stage."
+    },
+    {
+      "asset": "/events/mehendi-sangeet.webp",
+      "prompt": "A joyful Indian Mehendi and Sangeet evening, Indian woman in emerald festive clothing with intricate henna on raised hands in foreground, softly focused friends and colourful magenta and orange drapes, marigold strings and festive lights behind."
+    },
+    {
+      "asset": "/events/engagements.webp",
+      "prompt": "An Indian engagement ceremony: close medium view of a couple's hands exchanging an engagement ring above a decorated ring tray, festive Indian attire and softly focused blush floral backdrop."
+    },
+    {
+      "asset": "/events/baby-showers.webp",
+      "prompt": "An elegant baby shower setup, sage green and cream balloon arch, teddy bear decoration, little baby booties on a gift table and a small pastel cake. Complete recognizable baby shower decor."
+    },
+    {
+      "asset": "/events/housewarmings.webp",
+      "prompt": "An Indian housewarming gathering at a beautiful new home entrance decorated with mango leaf toran and marigold garlands, welcoming brass lamps and flower rangoli, an Indian family welcoming guests in festive clothing."
+    },
+    {
+      "asset": "/events/product-launches.webp",
+      "prompt": "A polished technology product launch event in Bengaluru, a sleek unbranded device on a lit display plinth, a presenter on stage and photographers and Indian business guests watching. Dramatic modern stage lighting, no readable text."
+    },
+    {
+      "asset": "/events/family-gatherings.webp",
+      "prompt": "A joyful multigenerational Indian family gathering around a long festive dinner table in a garden with fairy lights, grandparents parents and children laughing together. Natural candid event photography."
+    },
+    {
+      "asset": "/events/private-parties.webp",
+      "prompt": "A chic private rooftop dinner party in Bengaluru at dusk, well dressed Indian friends around a beautifully styled table, candles, florals and warm string lights, city skyline softly in background."
+    }
+  ]
+}

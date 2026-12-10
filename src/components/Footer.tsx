@@ -40,6 +40,8 @@ export default function Footer() {
             <Link prefetch={false} href={religious ? "/religious/umrah-hajj/bangalore/services" : "/services"} className="mt-6 inline-flex rounded-lg bg-[#171717] px-4 py-3 font-sans text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:bg-black">Explore more services</Link>
           </div>
           <div>
+            <Link prefetch={false} href="/events" className="mb-5 inline-flex font-sans text-sm font-medium text-[#171717] hover:underline">Zikhra Events</Link>
+            <Link prefetch={false} href="/catering" className="mb-5 flex font-sans text-sm font-medium text-[#171717] hover:underline">Zikhra Catering</Link>
             <h4 className="mb-5 font-sans text-sm font-medium text-[#171717]">Resources</h4>
             <ul className="space-y-3">{visibleResources.map((link) => <li key={link.label}><Link prefetch={false} href={link.to} className={linkClass}>{link.label}</Link></li>)}</ul>
           </div>

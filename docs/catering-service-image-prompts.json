@@ -1,0 +1,54 @@
+{
+  "tool": "Built-in image_gen",
+  "style": "Professional event-and-catering photography; portrait 2:3 compositions combining occasion decor, guests and visible service; no text or logos.",
+  "prompts": [
+    {
+      "asset": "/catering/nikah-service.webp",
+      "prompt": "Intimate Indian Muslim Nikah lunch in a cream floral marquee: modestly dressed newlywed couple and family seated at an elegant table while a uniformed catering server offers a platter of starters. Ceremony decor clearly visible behind, beautifully set dining tables."
+    },
+    {
+      "asset": "/catering/walima-service.webp",
+      "prompt": "Grand Indian Muslim Walima reception in an ivory and gold ballroom: wedding guests in festive modest clothing mingling beside an elegant buffet, two smart uniformed caterers serving guests, floral stage softly visible in background."
+    },
+    {
+      "asset": "/catering/corporate-service.webp",
+      "prompt": "Modern Bengaluru office team lunch: Indian colleagues in business casual clothes chatting at communal tables, professional catering staff serving lunch from a stylish buffet station, office windows and green plants behind."
+    },
+    {
+      "asset": "/catering/birthdays-service.webp",
+      "prompt": "Stylish children's birthday celebration in an Indian garden venue: pastel balloon arch and cake table behind, family guests seated at small tables, uniformed catering server offering neat party snacks to smiling parents."
+    },
+    {
+      "asset": "/catering/weddings-service.webp",
+      "prompt": "Large Indian wedding reception in a lush garden at dusk: long dressed guest tables, wedding floral decor, uniformed catering team carrying plates between the tables, lively elegant celebration under fairy lights."
+    },
+    {
+      "asset": "/catering/engagements-service.webp",
+      "prompt": "Intimate Indian engagement lunch: newly engaged couple and relatives laughing around an elegant blush floral dining table, a catering waiter offering welcome refreshments, tasteful engagement flower backdrop behind."
+    },
+    {
+      "asset": "/catering/conferences-service.webp",
+      "prompt": "Business conference tea break in a premium Bengaluru hotel foyer: Indian delegates wearing blank lanyards conversing, professional caterer handing a coffee cup at an attractive refreshment counter, auditorium doorway in background."
+    },
+    {
+      "asset": "/catering/anniversaries-service.webp",
+      "prompt": "Elegant Indian anniversary dinner: middle-aged couple smiling at a candlelit table with small anniversary cake and flowers, server presenting dinner plates, warm fairy lights and close family in background."
+    },
+    {
+      "asset": "/catering/housewarmings-service.webp",
+      "prompt": "Indian housewarming gathering at a new house with marigold toran and rangoli at the door, family welcoming guests, professional caterer arranging a neat lunch serving station beside the patio, welcoming daytime atmosphere."
+    },
+    {
+      "asset": "/catering/family-service.webp",
+      "prompt": "Multigenerational Indian family reunion on a garden terrace: grandparents parents and children talking at a long table, professional caterer serving a shared meal, charming string lights and festive floral decor."
+    },
+    {
+      "asset": "/catering/baby-showers-service.webp",
+      "prompt": "Tasteful Indian baby shower afternoon gathering: expectant mother and family seated under sage and cream balloon decor, teddy bear display, catering server offering a tray of petite desserts and refreshments."
+    },
+    {
+      "asset": "/catering/iftar-service.webp",
+      "prompt": "Indian Muslim Iftar gathering in an elegant courtyard at blue hour: modestly dressed families seated at long communal tables, dates and water as small table details, catering staff distributing meal plates, glowing lanterns and warm festive lights."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "tool": "Built-in image_gen",
+  "style": "Photorealistic Indian catering photography; no text, logos or watermark.",
+  "prompts": [
+    {
+      "asset": "/catering/hero.webp",
+      "prompt": "Wide landscape photograph of a beautiful Indian catering buffet in Bengaluru, polished brass chafing dishes filled with fragrant biryani, curries, breads and salads, elegant floral accents, warm banquet lighting. Food clearly visible and appetizing. Quieter darker left third for website heading."
+    },
+    {
+      "asset": "/catering/nikah.webp",
+      "prompt": "Portrait food photograph of a festive Nikah meal: aromatic chicken dum biryani in a beautiful brass serving vessel, raita and kebabs on a refined ivory table setting, elegant cream floral background. Focus on catered meal, no people or ceremony."
+    },
+    {
+      "asset": "/catering/walima.webp",
+      "prompt": "Portrait photograph of a lavish Walima wedding reception buffet: rich Indian curries, biryani, grilled kebabs and naan neatly presented in elegant brass serving dishes, warm golden lights, festive banquet ambiance."
+    },
+    {
+      "asset": "/catering/corporate.webp",
+      "prompt": "Portrait photograph of professionally catered Indian corporate lunches, neat individual meal trays with rice, dal, vegetable curry, roti and salad arranged on a modern office catering table, a server in clean uniform softly blurred behind."
+    },
+    {
+      "asset": "/catering/celebrations.webp",
+      "prompt": "Portrait photograph of a colourful birthday catering spread: mini sandwiches, paneer skewers, bite-sized starters, fruit cups and a small celebration cake on a beautifully styled buffet table with softly blurred pastel balloons."
+    },
+    {
+      "asset": "/catering/family.webp",
+      "prompt": "Portrait photograph of a welcoming Indian family catering spread: vegetarian curries, dal, steamed rice, rotis, vegetable starters and colourful salads in attractive serving bowls on an outdoor festive table."
+    },
+    {
+      "asset": "/catering/desserts.webp",
+      "prompt": "Portrait photograph of Indian desserts served at a catered celebration: gulab jamun, kheer in small cups, fruit desserts and elegant bite-sized sweets, beautiful tiered buffet display with warm light."
+    }
+  ]
+}
