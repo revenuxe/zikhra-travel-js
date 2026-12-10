@@ -45,10 +45,10 @@ const options: Record<string, CateringOption[]> = {
   ],
   "walima": [
     {
-      "name": "Walima reception feast",
+      "name": "Walima Catering Package",
       "description": "A reception spread shaped around your family traditions, menu preferences and guest count.",
       "image": "/catering/walima-service.webp",
-      "imageAlt": "Walima reception feast catering inspiration"
+      "imageAlt": "Walima Catering Package inspiration"
     },
     {
       "name": "Walima biryani buffet",

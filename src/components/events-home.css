@@ -2,7 +2,7 @@
 .events-home .events-heading{white-space:normal}
 .events-home .events-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:45px;border-bottom:1px solid #e5e8e1}
 .events-details article{padding:10px}.events-details h3{font-family:'Cormorant Garamond',serif;font-size:28px;margin:12px 0}.events-details p{font-size:13px;line-height:1.8;color:#76816f}
-.events-home .events-card-title{white-space:normal}
+.events-home .th-card-copy .events-card-title{display:block;max-width:100%;white-space:nowrap;overflow:hidden}
 .events-home .th-card-photo>img{object-position:center 30%}
 .events-home .th-hero>img{object-position:65% center}
 .events-home .th-december-banner>img{object-position:center 65%}
