@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import OccasionSections from "@/components/OccasionSections";
 import OccasionCardTitle from "@/components/OccasionCardTitle";
 import { CalendarDays, Check, MapPin, MessageCircle } from "lucide-react";
 import TravelHeader from "@/components/TravelHeader";
@@ -11,7 +12,9 @@ import "./events-home.css";
 import "./catering-home.css";
 
 export function CateringCards({ exclude, limit }: { exclude?: string; limit?: number }) {
-  return <div className="th-grid">{cateringServices.filter(item => item.slug !== exclude).slice(0, limit).map(item => <article className="th-card" key={item.slug}><Link href={`/catering/${item.slug}`} className="th-card-photo"><img src={item.image} alt={`${item.name} celebration inspiration`} loading="lazy"/><span>{item.tag}</span></Link><div className="th-card-copy"><span>{item.category}</span><OccasionCardTitle>{item.name}</OccasionCardTitle><p>{item.description}</p><Link href={`/catering/${item.slug}`}>Explore {item.name.toLowerCase()} <span aria-hidden="true">↗</span></Link></div></article>)}</div>;
+  const items = cateringServices.filter(item => item.slug !== exclude).slice(0, limit);
+  const renderCard = (item: typeof items[number]) => <article className="th-card" key={item.slug}><Link href={`/catering/${item.slug}`} className="th-card-photo"><img src={item.image} alt={`${item.name} celebration inspiration`} loading="lazy"/><span>{item.tag}</span></Link><div className="th-card-copy"><span>{item.category}</span><OccasionCardTitle as={exclude ? "h3" : "h4"}>{item.name}</OccasionCardTitle><p>{item.description}</p><Link href={`/catering/${item.slug}`}>Explore {item.name.toLowerCase()} <span aria-hidden="true">↗</span></Link></div></article>;
+  return exclude ? <div className="th-grid">{items.map(renderCard)}</div> : <OccasionSections kind="catering" items={items} renderCard={renderCard}/>;
 }
 
 export default function CateringServicePage({ service, booking = false, selectedOption }: { service?: CateringService; booking?: boolean; selectedOption?: CateringOption }) {

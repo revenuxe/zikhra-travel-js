@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-export default function OccasionCardTitle({ children }: { children: string }) {
+export default function OccasionCardTitle({ children, as: Tag = "h3" }: { children: string; as?: "h3" | "h4" }) {
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -39,5 +39,5 @@ export default function OccasionCardTitle({ children }: { children: string }) {
     };
   }, [children]);
 
-  return <h3 ref={heading} className="events-card-title" title={children}>{children}</h3>;
+  return <Tag ref={heading} className="events-card-title" title={children}>{children}</Tag>;
 }
