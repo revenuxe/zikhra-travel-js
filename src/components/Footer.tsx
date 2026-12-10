@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Facebook, Instagram } from "lucide-react";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { COMPANY, MAPS_URL } from "@/lib/company";
 const logo = { src: "/travel/zikhra-travel-company-logo.webp" };
 
@@ -31,6 +31,9 @@ export default function Footer() {
               </a>
               <a href="https://www.facebook.com/people/Zikhra/61597409756853/" target="_blank" rel="noopener noreferrer" aria-label="Zikhra on Facebook" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#5e5e5e] transition-colors hover:border-[#b89b60] hover:bg-[#f7f4ed] hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b89b60] focus-visible:ring-offset-2">
                 <Facebook size={20} aria-hidden="true" />
+              </a>
+              <a href="https://www.linkedin.com/company/zikhra/" target="_blank" rel="noopener noreferrer" aria-label="Zikhra on LinkedIn" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-[#5e5e5e] transition-colors hover:border-[#b89b60] hover:bg-[#f7f4ed] hover:text-[#171717] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#b89b60] focus-visible:ring-offset-2">
+                <Linkedin size={20} aria-hidden="true" />
               </a>
             </nav>
           </div>
