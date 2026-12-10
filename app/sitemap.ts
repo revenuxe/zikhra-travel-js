@@ -1,3 +1,4 @@
+import { cateringServices } from "@/lib/catering-services";
 import { eventServices } from "@/lib/event-services";
 import type { MetadataRoute } from "next";
 import { services } from "@/lib/services-data";
@@ -21,6 +22,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/events/services",
     ...eventServices.map(service => `/events/${service.slug}`),
     "/catering",
+    "/catering/services",
+    ...cateringServices.map(service => `/catering/${service.slug}`),
     essentialsBase,
     ...travelEssentials.map(service => `${essentialsBase}/${service.slug}`),
     "/religious/umrah-hajj/bangalore",
