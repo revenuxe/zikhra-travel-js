@@ -17,8 +17,8 @@ export default function TravelHeader({ essentials = false, events = false, cater
   return <header className="th-header">
     <Link href="/" aria-label="Zikhra home"><img src="/travel/zikhra-travel-company-logo.webp" alt="Zikhra - The Travel Company" width={1080} height={410} /></Link>
     <nav id="travel-navigation" aria-label="Main navigation" className={open ? "th-nav open" : "th-nav"}>
-      <Link href={catering ? "/catering#occasions" : events ? "/events#occasions" : "/services"} onClick={() => setOpen(false)}>{catering ? "Catering occasions" : events ? "Our events" : "Our services"}</Link>
-      <Link href={catering ? "/catering#services" : events ? "/events#services" : "/travel-essentials"} aria-current={essentials ? "page" : undefined} onClick={() => setOpen(false)}>{catering ? "Plan your menu" : events ? "Plan an event" : "Travel essentials"}</Link>
+      <Link href={catering ? "/catering#occasions" : events ? "/events/services" : "/services"} onClick={() => setOpen(false)}>{catering ? "Catering occasions" : events ? "Our events" : "Our services"}</Link>
+      <Link href={catering ? "/catering#services" : events ? "/events" : "/travel-essentials"} aria-current={essentials ? "page" : undefined} onClick={() => setOpen(false)}>{catering ? "Plan your menu" : events ? "Events home" : "Travel essentials"}</Link>
       <Link href="/about" onClick={() => setOpen(false)}>About Zikhra</Link>
       <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
     </nav>
