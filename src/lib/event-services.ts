@@ -14,173 +14,247 @@ export const eventServices = [
   { slug: "private-parties", name: "Private parties", category: "More celebrations", tag: "Just because, beautifully done", description: "Dinner parties, graduation celebrations and personal occasions worth making time for.", image: eventImage("private-parties") },
 ];
 
-const options: Record<string, {name: string; description: string}[]> = {
+export type EventOption = { name: string; description: string; image: string; imageAlt: string };
+
+const options: Record<string, EventOption[]> = {
   "birthdays": [
     {
       "name": "First birthday",
-      "description": "Gentle colours, a cake-table backdrop and a welcoming space for family."
+      "description": "Gentle colours, a cake-table backdrop and a welcoming space for family.",
+      "image": "/events/options/birthdays-1.webp",
+      "imageAlt": "First birthday event styling inspiration"
     },
     {
-      "name": "Kids? theme party",
-      "description": "A favourite theme, playful decor and activities suited to the age group."
+      "name": "Kids' theme party",
+      "description": "A favourite theme, playful decor and activities suited to the age group.",
+      "image": "/events/options/birthdays-2.webp",
+      "imageAlt": "Kids' theme party event styling inspiration"
     },
     {
       "name": "Milestone birthday",
-      "description": "Personal styling, a photo corner and an evening built around the guest of honour."
+      "description": "Personal styling, a photo corner and an evening built around the guest of honour.",
+      "image": "/events/options/birthdays-3.webp",
+      "imageAlt": "Milestone birthday event styling inspiration"
     }
   ],
   "corporate-events": [
     {
       "name": "Conferences & meetings",
-      "description": "Discuss seating, stage, sound and a practical programme for your delegates."
+      "description": "Discuss seating, stage, sound and a practical programme for your delegates.",
+      "image": "/events/options/corporate-events-1.webp",
+      "imageAlt": "Conferences & meetings event styling inspiration"
     },
     {
       "name": "Annual days & awards",
-      "description": "A stage, recognition moments and a celebration for your whole team."
+      "description": "A stage, recognition moments and a celebration for your whole team.",
+      "image": "/events/options/corporate-events-2.webp",
+      "imageAlt": "Annual days & awards event styling inspiration"
     },
     {
       "name": "Team gatherings",
-      "description": "Informal settings, shared activities and time to connect beyond work."
+      "description": "Informal settings, shared activities and time to connect beyond work.",
+      "image": "/events/options/corporate-events-3.webp",
+      "imageAlt": "Team gatherings event styling inspiration"
     }
   ],
   "haldi": [
     {
       "name": "Garden Haldi",
-      "description": "Marigold-inspired styling and a relaxed outdoor setting."
+      "description": "Marigold-inspired styling and a relaxed outdoor setting.",
+      "image": "/events/options/haldi-1.webp",
+      "imageAlt": "Garden Haldi event styling inspiration"
     },
     {
       "name": "Intimate Haldi",
-      "description": "A colourful home or small-venue celebration with your closest people."
+      "description": "A colourful home or small-venue celebration with your closest people.",
+      "image": "/events/options/haldi-2.webp",
+      "imageAlt": "Intimate Haldi event styling inspiration"
     },
     {
       "name": "Haldi & welcome lunch",
-      "description": "Bring the ceremony and a welcoming meal into one considered schedule."
+      "description": "Bring the ceremony and a welcoming meal into one considered schedule.",
+      "image": "/events/options/haldi-3.webp",
+      "imageAlt": "Haldi & welcome lunch event styling inspiration"
     }
   ],
   "anniversaries": [
     {
       "name": "Intimate anniversary",
-      "description": "A styled dinner and personal touches for a small gathering."
+      "description": "A styled dinner and personal touches for a small gathering.",
+      "image": "/events/options/anniversaries-1.webp",
+      "imageAlt": "Intimate anniversary event styling inspiration"
     },
     {
       "name": "Milestone celebration",
-      "description": "Bring family and friends together to celebrate a special year."
+      "description": "Bring family and friends together to celebrate a special year.",
+      "image": "/events/options/anniversaries-2.webp",
+      "imageAlt": "Milestone celebration event styling inspiration"
     },
     {
       "name": "Surprise celebration",
-      "description": "Discuss the reveal, decor and coordination around your surprise."
+      "description": "Discuss the reveal, decor and coordination around your surprise.",
+      "image": "/events/options/anniversaries-3.webp",
+      "imageAlt": "Surprise celebration event styling inspiration"
     }
   ],
   "weddings": [
     {
       "name": "Wedding ceremony",
-      "description": "Discuss venue styling, guest flow and coordination for your ceremony."
+      "description": "Discuss venue styling, guest flow and coordination for your ceremony.",
+      "image": "/events/options/weddings-1.webp",
+      "imageAlt": "Wedding ceremony event styling inspiration"
     },
     {
       "name": "Wedding reception",
-      "description": "A welcoming entrance, stage styling and an evening programme."
+      "description": "A welcoming entrance, stage styling and an evening programme.",
+      "image": "/events/options/weddings-2.webp",
+      "imageAlt": "Wedding reception event styling inspiration"
     },
     {
       "name": "Multi-day celebrations",
-      "description": "Bring pre-wedding occasions, the wedding and reception into one plan."
+      "description": "Bring pre-wedding occasions, the wedding and reception into one plan.",
+      "image": "/events/options/weddings-3.webp",
+      "imageAlt": "Multi-day celebrations event styling inspiration"
     }
   ],
   "mehendi-sangeet": [
     {
       "name": "Mehendi afternoon",
-      "description": "Comfortable seating, colourful details and time with your favourite people."
+      "description": "Comfortable seating, colourful details and time with your favourite people.",
+      "image": "/events/options/mehendi-sangeet-1.webp",
+      "imageAlt": "Mehendi afternoon event styling inspiration"
     },
     {
       "name": "Sangeet evening",
-      "description": "A lively programme with stage, sound and performance coordination."
+      "description": "A lively programme with stage, sound and performance coordination.",
+      "image": "/events/options/mehendi-sangeet-2.webp",
+      "imageAlt": "Sangeet evening event styling inspiration"
     },
     {
       "name": "Mehendi & Sangeet",
-      "description": "Plan both celebrations with a connected theme and a thoughtful schedule."
+      "description": "Plan both celebrations with a connected theme and a thoughtful schedule.",
+      "image": "/events/options/mehendi-sangeet-3.webp",
+      "imageAlt": "Mehendi & Sangeet event styling inspiration"
     }
   ],
   "engagements": [
     {
       "name": "Intimate ring ceremony",
-      "description": "A personal setting for the ceremony and your closest family."
+      "description": "A personal setting for the ceremony and your closest family.",
+      "image": "/events/options/engagements-1.webp",
+      "imageAlt": "Intimate ring ceremony event styling inspiration"
     },
     {
       "name": "Engagement party",
-      "description": "Decor, a photo setting and a celebration to mark your next chapter."
+      "description": "Decor, a photo setting and a celebration to mark your next chapter.",
+      "image": "/events/options/engagements-2.webp",
+      "imageAlt": "Engagement party event styling inspiration"
     },
     {
       "name": "Engagement & dinner",
-      "description": "Connect the ring ceremony with a welcoming meal and guest arrangements."
+      "description": "Connect the ring ceremony with a welcoming meal and guest arrangements.",
+      "image": "/events/options/engagements-3.webp",
+      "imageAlt": "Engagement & dinner event styling inspiration"
     }
   ],
   "baby-showers": [
     {
       "name": "At-home baby shower",
-      "description": "Soft styling and a comfortable gathering in a familiar space."
+      "description": "Soft styling and a comfortable gathering in a familiar space.",
+      "image": "/events/options/baby-showers-1.webp",
+      "imageAlt": "At-home baby shower event styling inspiration"
     },
     {
       "name": "Themed baby shower",
-      "description": "A colour palette, cake table and photo corner around your chosen theme."
+      "description": "A colour palette, cake table and photo corner around your chosen theme.",
+      "image": "/events/options/baby-showers-2.webp",
+      "imageAlt": "Themed baby shower event styling inspiration"
     },
     {
       "name": "Garden celebration",
-      "description": "A relaxed outdoor gathering with seating and weather plans to discuss."
+      "description": "A relaxed outdoor gathering with seating and weather plans to discuss.",
+      "image": "/events/options/baby-showers-3.webp",
+      "imageAlt": "Garden celebration event styling inspiration"
     }
   ],
   "housewarmings": [
     {
       "name": "At-home welcome",
-      "description": "Welcoming decor, guest flow and practical arrangements for your new home."
+      "description": "Welcoming decor, guest flow and practical arrangements for your new home.",
+      "image": "/events/options/housewarmings-1.webp",
+      "imageAlt": "At-home welcome event styling inspiration"
     },
     {
       "name": "Housewarming lunch",
-      "description": "Bring a shared meal and a relaxed gathering into one plan."
+      "description": "Bring a shared meal and a relaxed gathering into one plan.",
+      "image": "/events/options/housewarmings-2.webp",
+      "imageAlt": "Housewarming lunch event styling inspiration"
     },
     {
       "name": "Evening gathering",
-      "description": "Warm lighting, a welcoming entrance and time to enjoy your new space."
+      "description": "Warm lighting, a welcoming entrance and time to enjoy your new space.",
+      "image": "/events/options/housewarmings-3.webp",
+      "imageAlt": "Evening gathering event styling inspiration"
     }
   ],
   "product-launches": [
     {
       "name": "Product reveal",
-      "description": "A reveal moment, display styling and a programme around your product."
+      "description": "A reveal moment, display styling and a programme around your product.",
+      "image": "/events/options/product-launches-1.webp",
+      "imageAlt": "Product reveal event styling inspiration"
     },
     {
       "name": "Store opening",
-      "description": "Discuss entrance decor, visitor flow and opening-day coordination."
+      "description": "Discuss entrance decor, visitor flow and opening-day coordination.",
+      "image": "/events/options/product-launches-2.webp",
+      "imageAlt": "Store opening event styling inspiration"
     },
     {
       "name": "Brand gathering",
-      "description": "A setting and event schedule shaped around your audience and goals."
+      "description": "A setting and event schedule shaped around your audience and goals.",
+      "image": "/events/options/product-launches-3.webp",
+      "imageAlt": "Brand gathering event styling inspiration"
     }
   ],
   "family-gatherings": [
     {
       "name": "Family reunion",
-      "description": "A welcoming space and a flexible plan for different generations."
+      "description": "A welcoming space and a flexible plan for different generations.",
+      "image": "/events/options/family-gatherings-1.webp",
+      "imageAlt": "Family reunion event styling inspiration"
     },
     {
       "name": "Festive gathering",
-      "description": "Seasonal styling, shared meals and activities to discuss together."
+      "description": "Seasonal styling, shared meals and activities to discuss together.",
+      "image": "/events/options/family-gatherings-2.webp",
+      "imageAlt": "Festive gathering event styling inspiration"
     },
     {
       "name": "Retirement celebration",
-      "description": "Personal touches and a programme to celebrate a meaningful milestone."
+      "description": "Personal touches and a programme to celebrate a meaningful milestone.",
+      "image": "/events/options/family-gatherings-3.webp",
+      "imageAlt": "Retirement celebration event styling inspiration"
     }
   ],
   "private-parties": [
     {
       "name": "Private dinner",
-      "description": "Table styling, seating and a relaxed evening with your chosen guests."
+      "description": "Table styling, seating and a relaxed evening with your chosen guests.",
+      "image": "/events/options/private-parties-1.webp",
+      "imageAlt": "Private dinner event styling inspiration"
     },
     {
       "name": "Graduation party",
-      "description": "A personal theme and a celebration to mark the next chapter."
+      "description": "A personal theme and a celebration to mark the next chapter.",
+      "image": "/events/options/private-parties-2.webp",
+      "imageAlt": "Graduation party event styling inspiration"
     },
     {
       "name": "Theme party",
-      "description": "Bring your idea, preferred music and atmosphere into a tailored plan."
+      "description": "Bring your idea, preferred music and atmosphere into a tailored plan.",
+      "image": "/events/options/private-parties-3.webp",
+      "imageAlt": "Theme party event styling inspiration"
     }
   ]
 };

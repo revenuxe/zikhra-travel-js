@@ -1,0 +1,173 @@
+{
+  "generator": "Built-in image_gen",
+  "images": [
+    {
+      "slug": "birthdays",
+      "index": 1,
+      "name": "Kids' theme party",
+      "prompt": "Photorealistic dinosaur-themed kids birthday party in a Bengaluru garden, sage and orange balloons, cake and activity tables. Portrait 4:5, no people, text, logos or watermarks.",
+      "image": "/events/options/birthdays-2.webp"
+    },
+    {
+      "slug": "birthdays",
+      "index": 2,
+      "name": "Milestone birthday",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of an elegant adult fortieth birthday evening, black and gold balloons, sculptural cake, candlelit banquet tables under warm fairy lights, sophisticated indoor celebration. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Milestone birthday.",
+      "image": "/events/options/birthdays-3.webp"
+    },
+    {
+      "slug": "haldi",
+      "index": 1,
+      "name": "Intimate Haldi",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of an intimate Indian haldi ceremony setting on a sunny home terrace, low wooden seating with yellow cushions, brass bowls of turmeric and dense marigold garlands, cozy scale. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Intimate Haldi.",
+      "image": "/events/options/haldi-2.webp"
+    },
+    {
+      "slug": "haldi",
+      "index": 2,
+      "name": "Haldi and welcome lunch",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of an Indian haldi welcome lunch with long communal tables draped in yellow and white, marigold runners, brass tableware, banana-leaf plates in a shaded garden. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Haldi and welcome lunch.",
+      "image": "/events/options/haldi-3.webp"
+    },
+    {
+      "slug": "corporate-events",
+      "index": 2,
+      "name": "Team gatherings",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a relaxed corporate team retreat garden with comfortable lounge seating, outdoor games, picnic tables, subtle festive bunting, bright natural daylight. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Team gatherings.",
+      "image": "/events/options/corporate-events-3.webp"
+    },
+    {
+      "slug": "anniversaries",
+      "index": 0,
+      "name": "Intimate anniversary",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a romantic anniversary dinner table for two on a garden terrace at dusk, burgundy roses, ivory candles, elegant plates, glowing bistro lights. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Intimate anniversary.",
+      "image": "/events/options/anniversaries-1.webp"
+    },
+    {
+      "slug": "corporate-events",
+      "index": 1,
+      "name": "Annual days and awards",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a corporate awards night in Bengaluru, beautifully lit stage with abstract blank gold LED panels, award trophies on a side table, round gala dinner tables, deep blue and gold lighting. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Annual days and awards.",
+      "image": "/events/options/corporate-events-2.webp"
+    },
+    {
+      "slug": "weddings",
+      "index": 1,
+      "name": "Wedding reception",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of an elegant Indian wedding reception ballroom, magnificent cream floral stage with upholstered loveseat, chandeliers, round tables, emerald and gold accents. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Wedding reception.",
+      "image": "/events/options/weddings-2.webp"
+    },
+    {
+      "slug": "anniversaries",
+      "index": 2,
+      "name": "Surprise celebration",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a surprise anniversary party in a warmly lit living room, rose gold balloons, heart-shaped balloon accents, roses, cake on a decorated console, intimate cozy atmosphere. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Surprise celebration.",
+      "image": "/events/options/anniversaries-3.webp"
+    },
+    {
+      "slug": "engagements",
+      "index": 1,
+      "name": "Engagement party",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a contemporary Indian engagement party venue, lavender and ivory floral arch, elegant ring display on a pedestal, small cake and tasteful cocktail tables, afternoon. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Engagement party.",
+      "image": "/events/options/engagements-2.webp"
+    },
+    {
+      "slug": "weddings",
+      "index": 2,
+      "name": "Multi-day celebrations",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a sprawling Indian wedding venue courtyard with distinct decorated pavilion areas, colourful festive drapes and lanterns, florals, a relaxed luxury multi-day celebration setting at twilight. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Multi-day celebrations.",
+      "image": "/events/options/weddings-3.webp"
+    },
+    {
+      "slug": "engagements",
+      "index": 2,
+      "name": "Engagement and dinner",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of an intimate Indian engagement dinner, long table with blush flowers, gold-rimmed plates and candles, small ring ceremony loveseat in the background, warm evening lighting. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Engagement and dinner.",
+      "image": "/events/options/engagements-3.webp"
+    },
+    {
+      "slug": "mehendi-sangeet",
+      "index": 1,
+      "name": "Sangeet evening",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a vibrant Indian sangeet evening stage with purple and magenta lighting, dance floor, decorative musical motifs and lanterns, colourful silk drapes, party atmosphere. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Sangeet evening.",
+      "image": "/events/options/mehendi-sangeet-2.webp"
+    },
+    {
+      "slug": "baby-showers",
+      "index": 1,
+      "name": "Themed baby shower",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a woodland-themed baby shower dessert table, sage green and cream balloons, teddy bear props, playful forest animal cutouts, cake and tiny wrapped gifts, beautiful soft indoor light. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Themed baby shower.",
+      "image": "/events/options/baby-showers-2.webp"
+    },
+    {
+      "slug": "baby-showers",
+      "index": 2,
+      "name": "Garden celebration",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a garden baby shower with peach and ivory balloons, a wicker peacock chair, delicate flowers, picnic seating and a canopy under a leafy tree, natural daylight. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Garden celebration.",
+      "image": "/events/options/baby-showers-3.webp"
+    },
+    {
+      "slug": "housewarmings",
+      "index": 1,
+      "name": "Housewarming lunch",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a welcoming Indian housewarming lunch in a bright modern dining room, banana leaf place settings, bowls of Indian food, marigolds, brass lamp and green mango leaf garlands near the doorway. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Housewarming lunch.",
+      "image": "/events/options/housewarmings-2.webp"
+    },
+    {
+      "slug": "mehendi-sangeet",
+      "index": 2,
+      "name": "Mehendi and Sangeet",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of an Indian pre-wedding courtyard combining colourful mehendi lounge seating with a small illuminated performance stage, jewel-toned cushions, umbrella decor, pink flowers, twilight. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Mehendi and Sangeet.",
+      "image": "/events/options/mehendi-sangeet-3.webp"
+    },
+    {
+      "slug": "housewarmings",
+      "index": 2,
+      "name": "Evening gathering",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a stylish Indian home's terrace housewarming party at dusk, warm string lights, potted palms, low lounge seating, small snack tables with flowers, glowing lanterns. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Evening gathering.",
+      "image": "/events/options/housewarmings-3.webp"
+    },
+    {
+      "slug": "product-launches",
+      "index": 1,
+      "name": "Store opening",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of an elegant new boutique storefront in Bengaluru prepared for its opening, red ribbon across doorway, white and green balloon garlands, flower arrangements, blank signage, bright morning. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Store opening.",
+      "image": "/events/options/product-launches-2.webp"
+    },
+    {
+      "slug": "product-launches",
+      "index": 2,
+      "name": "Brand gathering",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a sophisticated brand networking reception in a modern Bengaluru venue, clean unbranded display plinths, small conversation tables, tropical florals and warm architectural lighting, no logos. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Brand gathering.",
+      "image": "/events/options/product-launches-3.webp"
+    },
+    {
+      "slug": "private-parties",
+      "index": 2,
+      "name": "Theme party",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a tropical themed private party rooftop at dusk, vibrant coral and teal decor, palm leaves, pineapple centerpieces, festive lanterns, colourful mocktails on tables. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Theme party.",
+      "image": "/events/options/private-parties-3.webp"
+    },
+    {
+      "slug": "family-gatherings",
+      "index": 1,
+      "name": "Festive gathering",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of an Indian festive family gathering setting at home with rich colourful cushions, brass lamps, floral rangoli, a table laden with festive sweets, marigold decor, warm light. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Festive gathering.",
+      "image": "/events/options/family-gatherings-2.webp"
+    },
+    {
+      "slug": "family-gatherings",
+      "index": 2,
+      "name": "Retirement celebration",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a dignified retirement celebration in a warmly lit garden venue, elegant table with cake, bouquets, a framed blank photo stand, tasteful gold and cream balloons, banquet seating. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Retirement celebration.",
+      "image": "/events/options/family-gatherings-3.webp"
+    },
+    {
+      "slug": "private-parties",
+      "index": 1,
+      "name": "Graduation party",
+      "prompt": "Use case: photorealistic-natural. Asset type: event-planning website option card. Create ONE distinct professional editorial photograph of a graduation celebration with a black mortarboard and diploma tied with ribbon on a styled table, gold and navy balloons, cake, modern terrace setting, golden hour. Authentic polished Indian event styling where applicable. Portrait 4:5 framing, main visual in upper two thirds, quieter lower third for text overlay. Natural realistic materials and photography, inviting atmosphere. No people, no readable text, no brand logos, no watermarks, no collage. Specific occasion: Graduation party.",
+      "image": "/events/options/private-parties-2.webp"
+    }
+  ]
+}
