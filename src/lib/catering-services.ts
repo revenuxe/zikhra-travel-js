@@ -12,6 +12,8 @@ export const cateringServices = [
   { slug: "family-gatherings", name: "Family gatherings", category: "Family & festive", tag: "Come together over good food", description: "Reunions, festive meals and family get-togethers with dishes everyone can enjoy.", image: cateringImage("family-service") },
   { slug: "baby-showers", name: "Baby showers", category: "Celebrations", tag: "Sweet beginnings", description: "Light bites, a shared meal and delightful desserts for a warm celebration with loved ones.", image: cateringImage("baby-showers-service") },
   { slug: "iftar-gatherings", name: "Iftar gatherings", category: "Family & festive", tag: "An evening of togetherness", description: "Discuss dates, refreshments, starters and dinner options for your Iftar gathering.", image: cateringImage("iftar-service") },
+  { slug: "private-parties", name: "Private parties", category: "Celebrations", tag: "Your people. Your favourite flavours.", description: "Party bites, shared dinners and sweet finishes for private celebrations with your favourite people.", image: cateringImage("celebrations") },
+  { slug: "festive-gatherings", name: "Festive gatherings", category: "Family & festive", tag: "A feast for time together", description: "Bring family and friends together over festive favourites, generous sharing dishes and welcoming service.", image: cateringImage("family") },
 ];
 
 export type CateringService = typeof cateringServices[number];
@@ -327,6 +329,58 @@ const options: Record<string, CateringOption[]> = {
       "description": "Plan a sweet selection and refreshing drinks to complement your evening gathering.",
       "image": "/catering/desserts.webp",
       "imageAlt": "Iftar sweets & refreshments catering inspiration"
+    }
+  ],
+  "private-parties": [
+    {
+      "name": "Private Party Catering Package",
+      "description": "A personal party menu with starters, a shared meal and service planned around your guests.",
+      "image": "/catering/celebrations.webp",
+      "imageAlt": "Private Party Catering Package catering inspiration"
+    },
+    {
+      "name": "Private dinner buffet",
+      "description": "Discuss favourite mains, sides and portions for a relaxed dinner with your chosen guests.",
+      "image": "/catering/family.webp",
+      "imageAlt": "Private dinner buffet catering inspiration"
+    },
+    {
+      "name": "Garden party lunch",
+      "description": "A welcoming daytime meal and serving arrangements suited to an outdoor gathering.",
+      "image": "/catering/engagements-service.webp",
+      "imageAlt": "Garden party lunch catering inspiration"
+    },
+    {
+      "name": "Party desserts & refreshments",
+      "description": "A sweet selection and refreshments to complement your private celebration.",
+      "image": "/catering/desserts.webp",
+      "imageAlt": "Party desserts & refreshments catering inspiration"
+    }
+  ],
+  "festive-gatherings": [
+    {
+      "name": "Festive Catering Package",
+      "description": "A festive menu of familiar favourites, sharing dishes and service for your gathering.",
+      "image": "/catering/family.webp",
+      "imageAlt": "Festive Catering Package catering inspiration"
+    },
+    {
+      "name": "Festive family buffet",
+      "description": "Bring generations together over a generous buffet with dishes and quantities agreed in advance.",
+      "image": "/catering/family-service.webp",
+      "imageAlt": "Festive family buffet catering inspiration"
+    },
+    {
+      "name": "Festive lunch gathering",
+      "description": "Plan a relaxed celebration lunch with practical serving arrangements for your venue.",
+      "image": "/catering/housewarmings-service.webp",
+      "imageAlt": "Festive lunch gathering catering inspiration"
+    },
+    {
+      "name": "Festive sweets & snacks",
+      "description": "Discuss festive sweets, savoury bites and refreshments for visitors and loved ones.",
+      "image": "/catering/desserts.webp",
+      "imageAlt": "Festive sweets & snacks catering inspiration"
     }
   ]
 };

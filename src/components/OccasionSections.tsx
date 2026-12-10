@@ -11,8 +11,8 @@ const sections = {
   catering: [
     { id: "weddings", title: "Wedding & reception feasts", intro: "Nikah, Walima and the celebrations around them. A thoughtful menu for every shared moment.", icon: UtensilsCrossed, slugs: ["nikah", "walima", "weddings", "engagements"] },
     { id: "business", title: "Catering for your working day", intro: "From team lunches to conference breaks. Good food, served around your schedule.", icon: BriefcaseBusiness, slugs: ["corporate-lunches", "conferences"] },
-    { id: "milestones", title: "Parties & sweet milestones", intro: "Favourite flavours and a little something special for the moments you love to celebrate.", icon: Heart, slugs: ["birthday-parties", "anniversaries", "baby-showers"] },
-    { id: "together", title: "Family & festive tables", intro: "A warm welcome, a familiar favourite and room for everyone at the table.", icon: Users, slugs: ["housewarmings", "family-gatherings", "iftar-gatherings"] },
+    { id: "milestones", title: "Parties & sweet milestones", intro: "Favourite flavours and a little something special for the moments you love to celebrate.", icon: Heart, slugs: ["birthday-parties", "anniversaries", "baby-showers", "private-parties"] },
+    { id: "together", title: "Family & festive tables", intro: "A warm welcome, a familiar favourite and room for everyone at the table.", icon: Users, slugs: ["housewarmings", "family-gatherings", "iftar-gatherings", "festive-gatherings"] },
   ],
 };
 
