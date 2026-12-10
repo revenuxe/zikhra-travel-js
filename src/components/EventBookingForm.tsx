@@ -7,8 +7,8 @@ import { insertLead } from "@/lib/lead-insert";
 import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { validDeparture } from "@/lib/travel-enquiry";
 
-export default function EventBookingForm({ service }: { service: EventService }) {
-  const [values, setValues] = useState({ option:"Help me choose", venue:"", date:"", guests:"", budget:"Still deciding", name:"", phone:"", city:"Bengaluru", notes:"" });
+export default function EventBookingForm({ service, initialOption }: { service: EventService; initialOption?: string }) {
+  const [values, setValues] = useState({ option:initialOption || "Help me choose", venue:"", date:"", guests:"", budget:"Still deciding", name:"", phone:"", city:"Bengaluru", notes:"" });
   const [step,setStep]=useState(1), [pending,setPending]=useState(false), [success,setSuccess]=useState(false), [error,setError]=useState("");
   const [services,setServices]=useState<string[]>([]);
   const id=useRef<string | null>(null), heading=useRef<HTMLHeadingElement>(null), lock=useRef(false);

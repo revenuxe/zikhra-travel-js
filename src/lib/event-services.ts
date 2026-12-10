@@ -35,6 +35,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Personal styling, a photo corner and an evening built around the guest of honour.",
       "image": "/events/options/birthdays-3.webp",
       "imageAlt": "Milestone birthday event styling inspiration"
+    },
+    {
+      "name": "Birthday lunch party",
+      "description": "Bring family and friends together with a birthday meal, a cake table and relaxed guest arrangements.",
+      "image": "/events/options/birthdays-4.webp",
+      "imageAlt": "Birthday lunch party event styling inspiration"
     }
   ],
   "corporate-events": [
@@ -55,6 +61,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Informal settings, shared activities and time to connect beyond work.",
       "image": "/events/options/corporate-events-3.webp",
       "imageAlt": "Team gatherings event styling inspiration"
+    },
+    {
+      "name": "Corporate dinner",
+      "description": "A hosted dinner with thoughtful seating, a suitable menu and time for your team to connect.",
+      "image": "/events/options/corporate-events-4.webp",
+      "imageAlt": "Corporate dinner event styling inspiration"
     }
   ],
   "haldi": [
@@ -75,6 +87,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Bring the ceremony and a welcoming meal into one considered schedule.",
       "image": "/events/options/haldi-3.webp",
       "imageAlt": "Haldi & welcome lunch event styling inspiration"
+    },
+    {
+      "name": "Haldi celebration bites",
+      "description": "Welcome your guests with a styled refreshment table, light bites and colourful touches for your Haldi.",
+      "image": "/events/options/haldi-4.webp",
+      "imageAlt": "Haldi celebration bites event styling inspiration"
     }
   ],
   "anniversaries": [
@@ -95,6 +113,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Discuss the reveal, decor and coordination around your surprise.",
       "image": "/events/options/anniversaries-3.webp",
       "imageAlt": "Surprise celebration event styling inspiration"
+    },
+    {
+      "name": "Anniversary banquet",
+      "description": "Celebrate another chapter with a shared meal, welcoming tables and a personalised setting.",
+      "image": "/events/options/anniversaries-4.webp",
+      "imageAlt": "Anniversary banquet event styling inspiration"
     }
   ],
   "weddings": [
@@ -115,6 +139,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Bring pre-wedding occasions, the wedding and reception into one plan.",
       "image": "/events/options/weddings-3.webp",
       "imageAlt": "Multi-day celebrations event styling inspiration"
+    },
+    {
+      "name": "Wedding banquet",
+      "description": "Bring your wedding meal, guest seating and service arrangements together around your celebrations.",
+      "image": "/events/options/weddings-4.webp",
+      "imageAlt": "Wedding banquet event styling inspiration"
     }
   ],
   "mehendi-sangeet": [
@@ -135,6 +165,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Plan both celebrations with a connected theme and a thoughtful schedule.",
       "image": "/events/options/mehendi-sangeet-3.webp",
       "imageAlt": "Mehendi & Sangeet event styling inspiration"
+    },
+    {
+      "name": "Mehendi treats & refreshments",
+      "description": "Keep your afternoon gathering relaxed with a colourful dessert table and refreshments for your guests.",
+      "image": "/events/options/mehendi-sangeet-4.webp",
+      "imageAlt": "Mehendi treats & refreshments event styling inspiration"
     }
   ],
   "engagements": [
@@ -155,6 +191,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Connect the ring ceremony with a welcoming meal and guest arrangements.",
       "image": "/events/options/engagements-3.webp",
       "imageAlt": "Engagement & dinner event styling inspiration"
+    },
+    {
+      "name": "Engagement lunch",
+      "description": "Mark your ring ceremony with a relaxed family lunch and thoughtful table styling.",
+      "image": "/events/options/engagements-4.webp",
+      "imageAlt": "Engagement lunch event styling inspiration"
     }
   ],
   "baby-showers": [
@@ -175,6 +217,12 @@ const options: Record<string, EventOption[]> = {
       "description": "A relaxed outdoor gathering with seating and weather plans to discuss.",
       "image": "/events/options/baby-showers-3.webp",
       "imageAlt": "Garden celebration event styling inspiration"
+    },
+    {
+      "name": "Baby shower brunch",
+      "description": "A welcoming daytime gathering with a shared meal, soft styling and space for your closest people.",
+      "image": "/events/options/baby-showers-4.webp",
+      "imageAlt": "Baby shower brunch event styling inspiration"
     }
   ],
   "housewarmings": [
@@ -195,6 +243,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Warm lighting, a welcoming entrance and time to enjoy your new space.",
       "image": "/events/options/housewarmings-3.webp",
       "imageAlt": "Evening gathering event styling inspiration"
+    },
+    {
+      "name": "Housewarming buffet",
+      "description": "Welcome everyone to your new home with a buffet, practical guest flow and warm personal touches.",
+      "image": "/events/options/housewarmings-4.webp",
+      "imageAlt": "Housewarming buffet event styling inspiration"
     }
   ],
   "product-launches": [
@@ -215,6 +269,12 @@ const options: Record<string, EventOption[]> = {
       "description": "A setting and event schedule shaped around your audience and goals.",
       "image": "/events/options/product-launches-3.webp",
       "imageAlt": "Brand gathering event styling inspiration"
+    },
+    {
+      "name": "Launch networking reception",
+      "description": "Bring guests, partners and your team together over refreshments after your brand or product reveal.",
+      "image": "/events/options/product-launches-4.webp",
+      "imageAlt": "Launch networking reception event styling inspiration"
     }
   ],
   "family-gatherings": [
@@ -235,6 +295,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Personal touches and a programme to celebrate a meaningful milestone.",
       "image": "/events/options/family-gatherings-3.webp",
       "imageAlt": "Retirement celebration event styling inspiration"
+    },
+    {
+      "name": "Family celebration lunch",
+      "description": "Bring generations together over a shared meal with seating and service planned around your family.",
+      "image": "/events/options/family-gatherings-4.webp",
+      "imageAlt": "Family celebration lunch event styling inspiration"
     }
   ],
   "private-parties": [
@@ -255,6 +321,12 @@ const options: Record<string, EventOption[]> = {
       "description": "Bring your idea, preferred music and atmosphere into a tailored plan.",
       "image": "/events/options/private-parties-3.webp",
       "imageAlt": "Theme party event styling inspiration"
+    },
+    {
+      "name": "Private dining celebration",
+      "description": "Plan a personal gathering around your favourite food, a styled table and a relaxed pace.",
+      "image": "/events/options/private-parties-4.webp",
+      "imageAlt": "Private dining celebration event styling inspiration"
     }
   ]
 };
