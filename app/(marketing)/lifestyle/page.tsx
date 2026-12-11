@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Moon, Sparkles, Flower2 } from "lucide-react";
-import TravelHeader from "@/components/TravelHeader";
+import { ArrowDown, ArrowUpRight, Moon, Sparkles, Flower2, ShoppingBag } from "lucide-react";
 import Footer from "@/components/Footer";
 import "@/legacy-pages/travel-home.css";
 import "./lifestyle.css";
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 const milestones = [
-  { month: "Rajab", title: "Let’s begin.", detail: "The wait ends here. Zikhra Lifestyle launches and orders open this Rajab.", icon: Sparkles, label: "Orders open" },
+  { month: "Rajab", title: "Let’s begin.", detail: "The wait ends here. Zikhra Lifestyle launches and orders open this Rajab.", icon: ShoppingBag, label: "Orders open" },
   { month: "Sha’ban", title: "Find the flow.", detail: "The journey gathers momentum. Keep discovering, keep ordering, and bloom with us through Sha’ban.", icon: Flower2, label: "The momentum grows" },
   { month: "Ramadan", title: "Bring on the boom.", detail: "A season of celebration. Order your favourites and make Zikhra Lifestyle part of your Ramadan.", icon: Moon, label: "The Ramadan celebration" },
 ];
@@ -21,7 +20,6 @@ const milestones = [
 export default function LifestylePage() {
   return (
     <div className="travel-home lifestyle-home">
-      <TravelHeader />
       <main>
         <section className="th-hero lifestyle-hero" aria-labelledby="lifestyle-title">
           <img src="/travel/december-escape-1280.webp" alt="Golden sunlight over a peaceful tropical coast" fetchPriority="high" />
