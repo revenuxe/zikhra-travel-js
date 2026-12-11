@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowDown, ArrowUpRight, Moon, Sparkles, Flower2 } from "lucide-react";
 import TravelHeader from "@/components/TravelHeader";
 import Footer from "@/components/Footer";
 import "@/legacy-pages/travel-home.css";
+import "./lifestyle.css";
 
 export const metadata: Metadata = {
   title: "Zikhra Lifestyle | Coming Soon",
@@ -11,37 +13,58 @@ export const metadata: Metadata = {
 };
 
 const milestones = [
-  { month: "Rajab", title: "A new beginning", detail: "Our story unfolds. Zikhra Lifestyle launches this Rajab." },
-  { month: "Sha’ban", title: "Something beautiful blooms", detail: "Discover what’s taking shape as we bloom through Sha’ban." },
-  { month: "Ramadan", title: "Make it yours", detail: "Bookings open in Ramadan. Begin your next chapter with us." },
+  { month: "Rajab", title: "A new beginning.", detail: "Our story unfolds. Zikhra Lifestyle launches this Rajab.", icon: Sparkles, label: "The unveiling" },
+  { month: "Sha’ban", title: "Watch it bloom.", detail: "Something beautiful takes shape. Discover more as we bloom through Sha’ban.", icon: Flower2, label: "The discovery" },
+  { month: "Ramadan", title: "Make it yours.", detail: "Bookings open in Ramadan. Begin your next chapter with Zikhra Lifestyle.", icon: Moon, label: "The next chapter" },
 ];
 
 export default function LifestylePage() {
   return (
-    <>
+    <div className="travel-home lifestyle-home">
       <TravelHeader />
-      <main className="bg-[#faf8f3] px-5 pb-20 pt-32 text-[#242820] sm:px-8 sm:pt-40">
-        <section aria-labelledby="lifestyle-title" className="mx-auto max-w-5xl text-center">
-          <p className="font-sans text-xs font-medium uppercase tracking-[0.3em] text-[#71634b]">A new chapter from Zikhra</p>
-          <div className="mx-auto my-10 max-w-2xl rounded-[2rem] border border-[#d9d2c4] bg-white px-7 py-12 sm:px-14 sm:py-16">
-            <img src="/travel/zikhra-lifestyle-logo.webp" alt="Zikhra — The Lifestyle Company" width={2048} height={788} className="mx-auto h-auto w-full" />
+      <main>
+        <section className="th-hero lifestyle-hero" aria-labelledby="lifestyle-title">
+          <img src="/travel/december-escape-1280.webp" alt="Golden sunlight over a peaceful tropical coast" fetchPriority="high" />
+          <div className="th-hero-shade" />
+          <div className="th-hero-copy">
+            <span className="th-eyebrow lifestyle-coming"><span aria-hidden="true" /> ZIKHRA LIFESTYLE · COMING SOON</span>
+            <h1 id="lifestyle-title">A new chapter.<br />A beautiful way of <em>living.</em></h1>
+            <p>Launching this Rajab. Blooming through Sha’ban.<br />Bookings open in Ramadan.</p>
+            <a href="#the-unveiling">Discover what’s coming <ArrowDown size={17} /></a>
           </div>
-          <p className="mb-4 font-sans text-xs uppercase tracking-[0.28em] text-[#71634b]">Coming soon</p>
-          <h1 id="lifestyle-title" className="text-5xl leading-tight sm:text-7xl">A beautiful beginning.<br /><span className="italic text-[#776746]">Launching this Rajab.</span></h1>
-          <p className="mx-auto mt-6 max-w-xl font-sans text-base leading-8 text-[#64665d]">Blooming through Sha’ban. Bookings open in Ramadan.<br />Thoughtfully unfolding, one beautiful moment at a time.</p>
-          <ol className="mt-14 grid gap-5 text-left md:grid-cols-3">
+          <span className="th-hero-caption"><Sparkles size={16} /> Something beautiful is on its way.</span>
+        </section>
+
+        <section id="the-unveiling" className="th-planner lifestyle-brand" aria-label="Introducing Zikhra Lifestyle">
+          <div className="lifestyle-brand-top"><span className="th-kicker">INTRODUCING</span><span className="lifestyle-status">Coming soon</span></div>
+          <img src="/travel/zikhra-lifestyle-logo.webp" alt="Zikhra — The Lifestyle Company" width={2032} height={788} className="lifestyle-logo" />
+          <div className="lifestyle-brand-bottom"><span>A new expression of Zikhra.</span><span>Thoughtfully unfolding. Beautifully yours.</span></div>
+        </section>
+
+        <section className="th-container lifestyle-launch" aria-labelledby="launch-title">
+          <div className="th-section-heading">
+            <div><span className="th-kicker">GOOD THINGS TAKE SHAPE</span><h2 id="launch-title">Three months.<br /><em>One beautiful beginning.</em></h2></div>
+            <p>From the first reveal to a chapter of your own.<br />Here’s how our story unfolds.</p>
+          </div>
+          <ol className="lifestyle-milestones">
             {milestones.map((milestone, index) => (
-              <li key={milestone.month} className="rounded-2xl border border-[#ded8cb] bg-white/70 p-7">
-                <p className="font-sans text-xs uppercase tracking-[0.2em] text-[#776746]">0{index + 1} / {milestone.month}</p>
-                <h2 className="mt-5 text-3xl">{milestone.title}</h2>
-                <p className="mt-3 font-sans text-sm leading-7 text-[#64665d]">{milestone.detail}</p>
+              <li key={milestone.month}>
+                <div className="lifestyle-milestone-top"><milestone.icon size={25} strokeWidth={1.3} /><span>0{index + 1}</span></div>
+                <span className="lifestyle-month">{milestone.month}</span>
+                <h3>{milestone.title}</h3>
+                <p>{milestone.detail}</p>
+                <div className="lifestyle-stage"><span>{milestone.label}</span><ArrowUpRight size={17} aria-hidden="true" /></div>
               </li>
             ))}
           </ol>
-          <Link href="/contact?journey=Zikhra+Lifestyle" className="mt-10 inline-flex min-h-12 items-center justify-center rounded-full bg-[#283025] px-8 py-3 font-sans text-sm text-white transition-colors hover:bg-[#414c3b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#776746]">Enquire about Zikhra Lifestyle</Link>
+        </section>
+
+        <section className="th-container lifestyle-invitation" aria-labelledby="invitation-title">
+          <div><span className="th-kicker">THE NEXT CHAPTER STARTS WITH YOU</span><h2 id="invitation-title">A little anticipation.<br /><em>Something worth waiting for.</em></h2><p>We’re preparing something special. Get in touch to enquire about Zikhra Lifestyle and our upcoming launch.</p></div>
+          <Link href="/contact?journey=Zikhra+Lifestyle" className="th-dark-button">Enquire about Lifestyle <ArrowUpRight size={18} /></Link>
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
