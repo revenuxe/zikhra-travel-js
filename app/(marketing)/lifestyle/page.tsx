@@ -8,14 +8,14 @@ import "./lifestyle.css";
 
 export const metadata: Metadata = {
   title: "Zikhra Lifestyle | Coming Soon",
-  description: "Zikhra — The Lifestyle Company. Launching this Rajab, blooming through Sha’ban, with bookings opening in Ramadan. A new chapter is coming soon.",
+  description: "Zikhra — The Lifestyle Company. Orders open in Rajab. Momentum blooms in Sha’ban. Ramadan brings the boom. A new chapter is coming soon.",
   alternates: { canonical: "/lifestyle" },
 };
 
 const milestones = [
-  { month: "Rajab", title: "A new beginning.", detail: "Our story unfolds. Zikhra Lifestyle launches this Rajab.", icon: Sparkles, label: "The unveiling" },
-  { month: "Sha’ban", title: "Watch it bloom.", detail: "Something beautiful takes shape. Discover more as we bloom through Sha’ban.", icon: Flower2, label: "The discovery" },
-  { month: "Ramadan", title: "Make it yours.", detail: "Bookings open in Ramadan. Begin your next chapter with Zikhra Lifestyle.", icon: Moon, label: "The next chapter" },
+  { month: "Rajab", title: "Let’s begin.", detail: "The wait ends here. Zikhra Lifestyle launches and orders open this Rajab.", icon: Sparkles, label: "Orders open" },
+  { month: "Sha’ban", title: "Find the flow.", detail: "The journey gathers momentum. Keep discovering, keep ordering, and bloom with us through Sha’ban.", icon: Flower2, label: "The momentum grows" },
+  { month: "Ramadan", title: "Bring on the boom.", detail: "A season of celebration. Order your favourites and make Zikhra Lifestyle part of your Ramadan.", icon: Moon, label: "The Ramadan celebration" },
 ];
 
 export default function LifestylePage() {
@@ -29,7 +29,7 @@ export default function LifestylePage() {
           <div className="th-hero-copy">
             <span className="th-eyebrow lifestyle-coming"><span aria-hidden="true" /> ZIKHRA LIFESTYLE · COMING SOON</span>
             <h1 id="lifestyle-title">A new chapter.<br />A beautiful way of <em>living.</em></h1>
-            <p>Launching this Rajab. Blooming through Sha’ban.<br />Bookings open in Ramadan.</p>
+            <p>Orders open in Rajab. Momentum blooms in Sha’ban.<br />Ramadan brings the boom.</p>
             <a href="#the-unveiling">Discover what’s coming <ArrowDown size={17} /></a>
           </div>
           <span className="th-hero-caption"><Sparkles size={16} /> Something beautiful is on its way.</span>
@@ -44,7 +44,7 @@ export default function LifestylePage() {
         <section className="th-container lifestyle-launch" aria-labelledby="launch-title">
           <div className="th-section-heading">
             <div><span className="th-kicker">GOOD THINGS TAKE SHAPE</span><h2 id="launch-title">Three months.<br /><em>One beautiful beginning.</em></h2></div>
-            <p>From the first reveal to a chapter of your own.<br />Here’s how our story unfolds.</p>
+            <p>First we begin. Then we flow. Then we boom.<br />Your Lifestyle journey starts with orders in Rajab.</p>
           </div>
           <ol className="lifestyle-milestones">
             {milestones.map((milestone, index) => (
@@ -60,7 +60,7 @@ export default function LifestylePage() {
         </section>
 
         <section className="th-container lifestyle-invitation" aria-labelledby="invitation-title">
-          <div><span className="th-kicker">THE NEXT CHAPTER STARTS WITH YOU</span><h2 id="invitation-title">A little anticipation.<br /><em>Something worth waiting for.</em></h2><p>We’re preparing something special. Get in touch to enquire about Zikhra Lifestyle and our upcoming launch.</p></div>
+          <div><span className="th-kicker">THE NEXT CHAPTER STARTS WITH YOU</span><h2 id="invitation-title">A little anticipation.<br /><em>Something worth waiting for.</em></h2><p>Something special is on its way. Orders open this Rajab — get in touch to enquire about the launch and plan your first order.</p></div>
           <Link href="/contact?journey=Zikhra+Lifestyle" className="th-dark-button">Enquire about Lifestyle <ArrowUpRight size={18} /></Link>
         </section>
       </main>
